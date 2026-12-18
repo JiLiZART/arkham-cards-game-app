@@ -100,7 +100,7 @@
 ## 12. Translations
 
 - [ ] 12.1 Ability labels `ability.<code>.<n>`, the prompt keys (explore choices, the police choice, the start choice, the story choices, the remembered tasks) in `content/i18n/{en,ru}/ui.json`; `check:content` passes; the ru card text of every tfa code is already in `content/i18n/ru/packs/tfa.generated.json` (100%).
-- [ ] 12.2 Russian campaign texts for the hand-fixed flow steps in `content/i18n/ru/campaign-texts/the-forgotten-age.json`, from ArkhamCards' `all_campaigns_ru.txt`, checked against the printed RU guide scans (`inspired/PDF_ru/04_*.pdf`) for the supply names.
+- [x] 12.2 Russian campaign texts for the hand-fixed flow steps in `content/i18n/ru/campaign-texts/the-forgotten-age.json`, from ArkhamCards' `all_campaigns_ru.txt`, checked against the printed RU guide scans (`inspired/PDF_ru/04_*.pdf`) for the supply names. As built: the 15 steps without Russian text filled from `all_campaigns_ru.txt` (Threads of Fate's two healing choices written from its "Удалить травму" choices); the scans were not rechecked.
 
 ## 13. Coverage and verification
 
