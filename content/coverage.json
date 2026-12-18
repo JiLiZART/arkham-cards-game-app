@@ -1450,21 +1450,14 @@
   "tdoy": {
    "encounter": {
     "total": 26,
-    "works": 0,
-    "rest": {
-     "act": 1,
-     "agenda": 7,
-     "enemy": 3,
-     "location": 10,
-     "scenario": 1,
-     "treachery": 4
-    }
+    "works": 26,
+    "rest": {}
    },
    "player": {
     "total": 13,
-    "works": 0,
+    "works": 1,
     "rest": {
-     "asset": 10,
+     "asset": 9,
      "event": 3
     }
    }
@@ -2026,16 +2019,16 @@
   "return-to-the-forgotten-age": {
    "cards": {
     "total": 342,
-    "works": 221,
+    "works": 248,
     "rest": {
-     "act": 17,
-     "agenda": 10,
-     "asset": 5,
-     "enemy": 16,
-     "location": 52,
-     "scenario": 4,
+     "act": 16,
+     "agenda": 3,
+     "asset": 4,
+     "enemy": 13,
+     "location": 42,
+     "scenario": 3,
      "story": 2,
-     "treachery": 15
+     "treachery": 11
     }
    },
    "unscripted": [
@@ -2538,20 +2531,19 @@
   "the-forgotten-age": {
    "cards": {
     "total": 273,
-    "works": 214,
+    "works": 241,
     "rest": {
-     "act": 7,
-     "agenda": 10,
-     "asset": 2,
-     "enemy": 7,
-     "location": 21,
-     "scenario": 2,
+     "act": 6,
+     "agenda": 3,
+     "asset": 1,
+     "enemy": 4,
+     "location": 11,
+     "scenario": 1,
      "story": 2,
-     "treachery": 8
+     "treachery": 4
     }
    },
    "unscripted": [
-    "the-depths-of-yoth",
     "shattered-aeons"
    ],
    "complete": false
@@ -4144,18 +4136,13 @@
    "campaign": "return-to-the-forgotten-age",
    "cards": {
     "total": 42,
-    "works": 9,
+    "works": 36,
     "rest": {
-     "act": 1,
-     "agenda": 7,
-     "asset": 1,
-     "enemy": 5,
-     "location": 10,
-     "scenario": 1,
-     "treachery": 8
+     "enemy": 2,
+     "treachery": 4
     }
    },
-   "tokens": false,
+   "tokens": true,
    "scripted": false,
    "complete": false
   },
@@ -4583,20 +4570,12 @@
    "campaign": "the-forgotten-age",
    "cards": {
     "total": 40,
-    "works": 13,
-    "rest": {
-     "act": 1,
-     "agenda": 7,
-     "asset": 1,
-     "enemy": 3,
-     "location": 10,
-     "scenario": 1,
-     "treachery": 4
-    }
+    "works": 40,
+    "rest": {}
    },
-   "tokens": false,
-   "scripted": false,
-   "complete": false
+   "tokens": true,
+   "scripted": true,
+   "complete": true
   },
   "the-devourer-below": {
    "campaign": "night-of-the-zealot",

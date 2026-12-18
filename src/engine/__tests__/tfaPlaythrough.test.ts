@@ -50,6 +50,7 @@ const SCENARIOS: [string, Record<string, unknown>?][] = [
   ["heart-of-the-elders-part-2"],
   ["the-city-of-archives"],
   ["the-city-of-archives", { resistedCaptivity: true }],
+  ["the-depths-of-yoth"],
   ["turn-back-time"],
 ];
 

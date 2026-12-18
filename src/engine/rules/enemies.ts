@@ -143,6 +143,7 @@ export const spawnHandler: Handler<"Spawn"> = (game, step) => {
   let among = step.among;
   if (!at) {
     const redirect = fireScenarioHook(game, "spawnRedirect", step.enemy, step.inv);
+    if (redirect === false) return;
     if (Array.isArray(redirect)) among = redirect;
     else at = (redirect as InstId | null | undefined) ?? null;
   }

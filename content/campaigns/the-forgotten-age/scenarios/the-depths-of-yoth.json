@@ -27,80 +27,334 @@
   "setupCards": [],
   "setup": [
     {
-      "do": "putIntoPlay",
+      "do": "remove",
       "codes": [
-        "04287"
+        "04296",
+        "04297"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "max": 0
+        }
+      }
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04278"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 6
+        }
+      }
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04279"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 11
+        }
+      }
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04280"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 15
+        }
+      }
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04281"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 18
+        }
+      }
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04282"
+      ],
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 21
+        }
+      }
+    },
+    {
+      "do": "script",
+      "fn": "agendaByFury"
+    },
+    {
+      "do": "setAside",
+      "codes": [
+        "04286",
+        "04287",
+        "04288",
+        "04289",
+        "04290",
+        "04291",
+        "04292",
+        "04293",
+        "04294",
+        "04295"
       ]
+    },
+    {
+      "do": "putRandomIntoPlay",
+      "from": [
+        "04287",
+        "04288",
+        "04289",
+        "04290",
+        "04291",
+        "04292",
+        "04293",
+        "04294",
+        "04295"
+      ],
+      "count": 1,
+      "removeRest": false
+    },
+    {
+      "do": "script",
+      "fn": "firstDepth"
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04286"
+      ],
+      "pick": [
+        {
+          "from": [
+            "04287",
+            "04288",
+            "04289",
+            "04290",
+            "04291",
+            "04292",
+            "04293",
+            "04294",
+            "04295"
+          ],
+          "count": 4
+        }
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "harbinger",
+      "when": {
+        "logHas": "harbingerAlive"
+      }
     },
     {
       "do": "setAside",
       "codes": [
         "04296",
-        "04286",
-        "04303",
-        "04102"
+        "04303"
       ]
     },
     {
-      "do": "startAt",
-      "code": "04287"
+      "do": "script",
+      "fn": "yigInPursuit",
+      "when": {
+        "logCount": {
+          "key": "yigsFury",
+          "min": 21
+        }
+      }
+    },
+    {
+      "do": "setAsidePoisoned"
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth",
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth",
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     }
   },
@@ -153,21 +407,7 @@
     }
   },
   "i18nId": "the_depths_of_yoth",
-  "connections": [
-    [
-      "04287",
-      "04286"
-    ]
-  ],
+  "connections": [],
   "oneWay": [],
-  "layout": {
-    "04287": [
-      0,
-      0
-    ],
-    "04286": [
-      1,
-      0
-    ]
-  }
+  "layout": {}
 }

@@ -339,29 +339,33 @@ export function explorationReach(db: ContentDb, s: ScenarioDef, file: string): C
   const isLocation = (c: string) => db.cards[c]?.type === "location";
   const explored = [...new Set(deck.filter(isLocation))];
   if (!explored.length) return [];
-  const reached = new Set(
-    s.setup.flatMap((st) =>
-      st.do === "putIntoPlay" ? st.codes : st.do === "placeLocation" ? [st.code] : [],
-    ),
+  const fixed = s.setup.flatMap((st) =>
+    st.do === "putIntoPlay" ? st.codes : st.do === "placeLocation" ? [st.code] : [],
   );
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const c of explored) {
-      const symbol = db.cards[c].symbol;
-      if (reached.has(c) || !symbol) continue;
-      if ([...reached].some((r) => db.cards[r]?.connectsTo?.includes(symbol))) {
-        reached.add(c);
-        grew = true;
+  // a start picked at random (The Depths of Yoth): the deck is walked from each candidate
+  const random = s.setup.flatMap((st) => (st.do === "putRandomIntoPlay" ? st.from : []));
+  const starts = random.length ? random.map((c) => [...fixed, c]) : [fixed];
+  const unreached = new Set<string>();
+  for (const start of starts) {
+    const reached = new Set(start);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const c of explored) {
+        const symbol = db.cards[c].symbol;
+        if (reached.has(c) || !symbol) continue;
+        if ([...reached].some((r) => db.cards[r]?.connectsTo?.includes(symbol))) {
+          reached.add(c);
+          grew = true;
+        }
       }
     }
+    for (const c of explored) if (!reached.has(c)) unreached.add(c);
   }
-  return explored
-    .filter((c) => !reached.has(c))
-    .map((c) => ({
-      file,
-      path: "setup",
-      message: `${c} in the exploration deck is reached from no start location by connection symbols`,
-    }));
+  return [...unreached].map((c) => ({
+    file,
+    path: "setup",
+    message: `${c} in the exploration deck is reached from no start location by connection symbols`,
+  }));
 }
 
 /** dangling references between content files */

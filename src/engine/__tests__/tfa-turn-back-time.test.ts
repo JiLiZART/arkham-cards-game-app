@@ -213,8 +213,9 @@ describe("the acts", () => {
     );
   });
 
+  // Yig: 6 health, +6 per investigator (one here): 9 damage on it, the Relic deals the last 3
   it("Yig defeated: Yig's Fall, R1", () => {
-    let x = use(momentOf(["+1"], 3), "04347");
+    let x = use(momentOf(["+1"], 9), "04347");
     x = until(pick(x, /willpower/i), (y) => !y.state.pending);
     expect(x.state.resolution).toBe("R1");
   });

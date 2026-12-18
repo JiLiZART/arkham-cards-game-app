@@ -52,58 +52,170 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth",
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "scenarioCounter",
+        "xCounter": "depth",
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentsHeal"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "placeTokens",
+            "on": "yourLocation",
+            "clues": 1
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "instead": {
+          "when": {
+            "vengeanceInVictory": {
+              "min": 3
+            }
+          },
+          "autoFail": true
+        }
       }
     }
   },

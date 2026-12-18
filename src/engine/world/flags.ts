@@ -89,6 +89,8 @@ export const dying = family<true, InstId>("dying", "dying");
 export const costMod = counts<InstId>("costMod", "costMod");
 /** an enemy of this card code has been defeated this scenario */
 export const defeated = family<true, string>("defeated");
+/** the enemy is set aside in the pursuit area, its tokens and attachments kept (The Depths of Yoth) */
+export const pursuit = family<true, InstId>("pursuit");
 
 // ---------- about an investigator ----------
 /** opening-hand weaknesses set aside until the mulligan is done */
