@@ -75,7 +75,7 @@ Status comes from `openspec/changes/` (and `archive/`): *not written*, *being wr
 | `campaign-the-path-to-carcosa` | implemented (63/63) | campaign `the-path-to-carcosa`: its encounter cards, scenario scripts, token effects, flow |
 | `campaign-return-to-the-path-to-carcosa` | implemented (35/35) | campaign `return-to-the-path-to-carcosa`: its encounter cards, scenario scripts, token effects, flow |
 | `campaign-side-enthralling-encore` | being written | campaign `side-enthralling-encore`: its encounter cards, scenario scripts, token effects, flow |
-| `campaign-the-forgotten-age` | ready (0/71) | campaign `the-forgotten-age`: its encounter cards, scenario scripts, token effects, flow |
+| `campaign-the-forgotten-age` | implemented (71/71) | campaign `the-forgotten-age`: its encounter cards, scenario scripts, token effects, flow |
 | `campaign-return-to-the-forgotten-age` | ready (0/38) | campaign `return-to-the-forgotten-age`: its encounter cards, scenario scripts, token effects, flow |
 | `campaign-side-bad-blood` | being written | campaign `side-bad-blood`: its encounter cards, scenario scripts, token effects, flow |
 | `campaign-side-relics-of-the-past` | being written | campaign `side-relics-of-the-past`: its encounter cards, scenario scripts, token effects, flow |
@@ -151,13 +151,13 @@ Status comes from `openspec/changes/` (and `archive/`): *not written*, *being wr
 | [x] | `bsr` | return-to-the-path-to-carcosa, the-path-to-carcosa | 0 of 32 | 0 of 11 | `campaign-the-path-to-carcosa`, `player-cards-ptc` |
 | [x] | `dca` | return-to-the-path-to-carcosa, the-path-to-carcosa | 0 of 46 | 0 of 13 | `campaign-the-path-to-carcosa`, `player-cards-ptc` |
 | [x] | `rtptc` | return-to-the-path-to-carcosa | 0 of 69 | 0 of 15 | `campaign-return-to-the-path-to-carcosa`, `player-cards-ptc` |
-| [ ] | `tfa` | return-to-the-forgotten-age, side-bad-blood, side-relics-of-the-past, the-forgotten-age | 57 of 57 | 39 of 40 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `tof` | return-to-the-forgotten-age, side-bad-blood, the-forgotten-age | 41 of 41 | 13 of 15 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `tbb` | return-to-the-forgotten-age, the-forgotten-age | 30 of 30 | 13 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `hote` | return-to-the-forgotten-age, the-forgotten-age | 25 of 26 | 13 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `tcoa` | return-to-the-forgotten-age, the-forgotten-age | 25 of 25 | 10 of 10 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `tdoy` | the-forgotten-age | 26 of 26 | 13 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
-| [ ] | `sha` | return-to-the-forgotten-age, the-forgotten-age | 35 of 35 | 11 of 11 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `tfa` | return-to-the-forgotten-age, side-bad-blood, side-relics-of-the-past, the-forgotten-age | 0 of 57 | 37 of 40 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `tof` | return-to-the-forgotten-age, side-bad-blood, the-forgotten-age | 0 of 41 | 8 of 15 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `tbb` | return-to-the-forgotten-age, the-forgotten-age | 0 of 30 | 12 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `hote` | return-to-the-forgotten-age, the-forgotten-age | 0 of 26 | 13 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `tcoa` | return-to-the-forgotten-age, the-forgotten-age | 0 of 25 | 8 of 10 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `tdoy` | the-forgotten-age | 0 of 26 | 12 of 13 | `campaign-the-forgotten-age`, `player-cards-tfa` |
+| [ ] | `sha` | return-to-the-forgotten-age, the-forgotten-age | 0 of 35 | 10 of 11 | `campaign-the-forgotten-age`, `player-cards-tfa` |
 | [ ] | `rttfa` | return-to-the-forgotten-age | 59 of 67 | 18 of 18 | `campaign-return-to-the-forgotten-age`, `player-cards-tfa` |
 | [ ] | `tcu` | return-to-the-circle-undone, side-laid-to-rest, the-circle-undone | 64 of 64 | 26 of 36 | `campaign-the-circle-undone`, `player-cards-tcu` |
 | [ ] | `tsn` | return-to-the-circle-undone, the-circle-undone | 30 of 30 | 12 of 12 | `campaign-the-circle-undone`, `player-cards-tcu` |

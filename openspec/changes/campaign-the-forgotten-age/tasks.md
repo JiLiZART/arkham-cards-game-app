@@ -104,6 +104,6 @@
 
 ## 13. Coverage and verification
 
-- [ ] 13.1 `pnpm coverage`: `campaigns["the-forgotten-age"].complete` true; `docs/campaign-program.md` rows tfa, tof, tbb, hote, tcoa, tdoy, sha at 0 encounter cards left.
-- [ ] 13.2 Bot playthrough of each of the 10 scenarios to a resolution, 0 errors; a browser run of The Untamed Wilds on `pnpm dev --port 5174` in English and Russian with an exploration and a supplies screen, 0 console errors, screenshots under `.playwright-mcp/`.
-- [ ] 13.3 `pnpm lint:fix`, `pnpm format:fix`, `pnpm typecheck`, `pnpm coverage`, `pnpm check:content`, `pnpm test`; `openspec validate campaign-the-forgotten-age --strict`.
+- [x] 13.1 `pnpm coverage`: `campaigns["the-forgotten-age"].complete` true; `docs/campaign-program.md` rows tfa, tof, tbb, hote, tcoa, tdoy, sha at 0 encounter cards left.
+- [x] 13.2 Bot playthrough of each of the 10 scenarios to a resolution, 0 errors; a browser run of The Untamed Wilds on `pnpm dev --port 5174` in English and Russian with an exploration and a supplies screen, 0 console errors, screenshots under `.playwright-mcp/`. As built: `src/engine/__tests__/tfaPlaythrough.test.ts`, the 10 scenarios (and the City's second setup) on seeds 1–3; the browser run on the prologue's supplies page and an Explore of The Untamed Wilds, `.playwright-mcp/tfa-{en,ru}-*.png`; the only console errors are `/net/health` 502s (no Worker in dev).
+- [x] 13.3 `pnpm lint:fix`, `pnpm format:fix`, `pnpm typecheck`, `pnpm coverage`, `pnpm check:content`, `pnpm test`; `openspec validate campaign-the-forgotten-age --strict`.

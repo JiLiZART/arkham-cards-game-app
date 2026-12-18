@@ -264,6 +264,7 @@ describe("filtering the campaign list", () => {
       "return-to-the-dunwich-legacy",
       "return-to-the-path-to-carcosa",
       "the-dunwich-legacy",
+      "the-forgotten-age",
       "the-path-to-carcosa",
     ]);
   });
@@ -289,26 +290,28 @@ describe("filtering the campaign list", () => {
     expect(ids({ rules: "complete" }).length + ids({ rules: "partial" }).length).toBe(ids().length);
   });
 
-  it("Night of the Zealot, Brethren of Ash, The Dunwich Legacy and The Path to Carcosa with their Returns are the campaigns the Complete filter shows", () => {
+  it("Night of the Zealot, Brethren of Ash, The Dunwich Legacy and The Path to Carcosa with their Returns, and The Forgotten Age, are the campaigns the Complete filter shows", () => {
     expect(ids({ rules: "complete" }).sort()).toEqual([
       "brethren-of-ash",
       "night-of-the-zealot",
       "return-to-the-dunwich-legacy",
       "return-to-the-path-to-carcosa",
       "the-dunwich-legacy",
+      "the-forgotten-age",
       "the-path-to-carcosa",
     ]);
     expect(campaignComplete(db, "night-of-the-zealot")).toBe(true);
   });
 
-  it("the mark follows the numbers: Night of the Zealot until its cards all work, Dunwich and Carcosa complete, The Forgotten Age partial", () => {
+  it("the mark follows the numbers: Night of the Zealot until its cards all work, Dunwich, Carcosa and The Forgotten Age complete, Return to The Forgotten Age partial", () => {
     const zealot = db.coverage!.campaigns["night-of-the-zealot"];
     expect(campaignComplete(db, "night-of-the-zealot")).toBe(
       zealot.cards.works === zealot.cards.total && !zealot.unscripted.length,
     );
     expect(campaignComplete(db, "the-dunwich-legacy")).toBe(true);
     expect(campaignComplete(db, "the-path-to-carcosa")).toBe(true);
-    expect(ids({ rules: "partial" })).toContain("the-forgotten-age");
+    expect(campaignComplete(db, "the-forgotten-age")).toBe(true);
+    expect(ids({ rules: "partial" })).toContain("return-to-the-forgotten-age");
   });
 
   it("says how far a campaign is: the cards that work, and the scenarios without a script", () => {
@@ -387,7 +390,7 @@ describe("filtering the campaign list", () => {
     expect(ids({ kind: "side", rules: "complete" }).every((id) => id.startsWith("side-"))).toBe(
       true,
     );
-    expect(ids({ kind: "campaign", rules: "partial" })).toContain("the-forgotten-age");
+    expect(ids({ kind: "return", rules: "partial" })).toContain("return-to-the-forgotten-age");
   });
 });
 
