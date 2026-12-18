@@ -104,6 +104,11 @@ export function addExtraReveal(game: GameContext) {
   const t = game.s.skillTest;
   if (t) t.extraReveal = (t.extraReveal ?? 0) + 1;
 }
+/** the token just revealed gains "Reveal another token" (Mu) */
+export function revealAnotherToken(game: GameContext) {
+  const t = game.s.skillTest;
+  if (t) t.revealAnother = true;
+}
 /** the test succeeds or fails whatever its total (Wendy's Amulet, a Ritual Site's tablet) */
 export function forceResult(game: GameContext, result: "succeed" | "fail") {
   const t = game.s.skillTest;
@@ -787,7 +792,8 @@ function resolveTokensStage(game: GameContext) {
     testId: t.id,
     enemy: t.kind !== "investigate" ? t.target : t.ctx.enemy,
   };
-  let revealAnother = false;
+  let revealAnother = !!t.revealAnother;
+  delete t.revealAnother;
   // each token's unconditional effects, in reveal order: they resolve before the result (Grimoire, ST.4)
   const onReveal: Step[] = [];
   while (t.resolvedTokens < t.tokens.length) {

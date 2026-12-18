@@ -50,6 +50,7 @@ import {
   nextKey,
   placeInvestigator,
   currentActs,
+  currentAgendas,
   currentRound,
   currentTest,
   setVehicle,
@@ -70,7 +71,7 @@ import type { InstId, InvId, Step, StepOf } from "../world/types";
 import { win } from "./cards";
 import { preyCandidates } from "./enemies";
 import { EVENT } from "../events/event";
-import { ZONE, CHOICE, INV_STATUS, isOneOf } from "../world/constants";
+import { ZONE, CHOICE, EXPLORE_MOVE, INV_STATUS, isOneOf } from "../world/constants";
 import { STEP } from "../steps/step";
 import { fireCardHook, fireGameEnd, fireScenarioHook } from "./scripts";
 
@@ -505,6 +506,10 @@ export const defeatedHandler: Handler<"Defeated"> = (game, step) => {
           true,
     );
   if (me.location && me.clues && !taken) addCounter(game, me.location, "clues", me.clues);
+  // an agenda's "if an investigator … is eliminated" (Shattered Aeons: the Relic's holder), before their cards leave play
+  for (const agenda of Object.values(currentAgendas(game)))
+    if (agenda)
+      fireCardHook(game, card(game, agenda).code, "eliminated", { source: agenda }, me.id, 0);
   setCounter(game, me.id, "clues", 0);
   // engaged enemies stay at the location, unengaged
   for (const e of enemies(game)) if (e.engagedWith === step.inv) setEngaged(game, e.id, null);
@@ -689,8 +694,11 @@ export const arriveHandler: Handler<"Arrive"> = (game, step) => {
   const loc = card(game, step.to);
   if (!loc.revealed) steps.push({ t: STEP.RevealLocation, location: step.to, by: step.inv });
   // "after an investigator leaves …" (Endless Bridge), once they are gone
-  if (from && from !== step.to) steps.push(win("leftLocation", { inv: step.inv, location: from }));
-  steps.push(win("enterLocation", { inv: step.inv, location: step.to, from }));
+  // a move made by exploring says so ("Do not take horror … when moving via this effect": Nexus of N'kai)
+  const via = step.key?.startsWith(EXPLORE_MOVE) ? { via: "explore" as const } : {};
+  if (from && from !== step.to)
+    steps.push(win("leftLocation", { inv: step.inv, location: from, ...via }));
+  steps.push(win("enterLocation", { inv: step.inv, location: step.to, from, ...via }));
   steps.push({ t: STEP.CheckEngagement, inv: step.inv });
   steps.push({ t: STEP.CheckObjectives });
   push(game, ...steps);

@@ -1256,22 +1256,14 @@
   "sha": {
    "encounter": {
     "total": 35,
-    "works": 4,
-    "rest": {
-     "act": 6,
-     "agenda": 3,
-     "enemy": 4,
-     "location": 11,
-     "scenario": 1,
-     "story": 2,
-     "treachery": 4
-    }
+    "works": 35,
+    "rest": {}
    },
    "player": {
     "total": 11,
-    "works": 0,
+    "works": 1,
     "rest": {
-     "asset": 7,
+     "asset": 6,
      "event": 3,
      "skill": 1
     }
@@ -2019,16 +2011,14 @@
   "return-to-the-forgotten-age": {
    "cards": {
     "total": 342,
-    "works": 248,
+    "works": 280,
     "rest": {
-     "act": 16,
-     "agenda": 3,
-     "asset": 4,
-     "enemy": 13,
-     "location": 42,
-     "scenario": 3,
-     "story": 2,
-     "treachery": 11
+     "act": 10,
+     "asset": 3,
+     "enemy": 9,
+     "location": 31,
+     "scenario": 2,
+     "treachery": 7
     }
    },
    "unscripted": [
@@ -2531,22 +2521,11 @@
   "the-forgotten-age": {
    "cards": {
     "total": 273,
-    "works": 241,
-    "rest": {
-     "act": 6,
-     "agenda": 3,
-     "asset": 1,
-     "enemy": 4,
-     "location": 11,
-     "scenario": 1,
-     "story": 2,
-     "treachery": 4
-    }
+    "works": 273,
+    "rest": {}
    },
-   "unscripted": [
-    "shattered-aeons"
-   ],
-   "complete": false
+   "unscripted": [],
+   "complete": true
   },
   "the-innsmouth-conspiracy": {
    "cards": {
@@ -4086,19 +4065,14 @@
    "campaign": "return-to-the-forgotten-age",
    "cards": {
     "total": 46,
-    "works": 8,
+    "works": 40,
     "rest": {
-     "act": 6,
-     "agenda": 3,
-     "asset": 1,
-     "enemy": 5,
-     "location": 14,
-     "scenario": 1,
-     "story": 2,
-     "treachery": 6
+     "enemy": 1,
+     "location": 3,
+     "treachery": 2
     }
    },
-   "tokens": false,
+   "tokens": true,
    "scripted": false,
    "complete": false
   },
@@ -4466,22 +4440,13 @@
   "shattered-aeons": {
    "campaign": "the-forgotten-age",
    "cards": {
-    "total": 41,
-    "works": 9,
-    "rest": {
-     "act": 6,
-     "agenda": 3,
-     "asset": 1,
-     "enemy": 4,
-     "location": 11,
-     "scenario": 1,
-     "story": 2,
-     "treachery": 4
-    }
+    "total": 44,
+    "works": 44,
+    "rest": {}
    },
-   "tokens": false,
-   "scripted": false,
-   "complete": false
+   "tokens": true,
+   "scripted": true,
+   "complete": true
   },
   "smoke-and-mirrors": {
    "campaign": "brethren-of-ash",

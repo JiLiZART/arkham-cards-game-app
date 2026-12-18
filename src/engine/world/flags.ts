@@ -3,7 +3,7 @@
  * hold, and a few facts about the whole scenario. This module owns every key format; engine modules and scripts read
  * and write flags only through it. Each family is `prefix:id` (or `prefix:id:id`); a global is a fixed name.
  */
-import type { ChaosToken, Effect, Skill } from "../../content/schema";
+import type { CardDef, ChaosToken, Effect, Skill } from "../../content/schema";
 import type { EffCtx, FlagTables, GameState, InstId, InvId, SupplyTable } from "./types";
 
 /** anything holding a game state: the engine context, or `{ s }` around a state */
@@ -163,6 +163,14 @@ export const peril = global<true>("peril");
 export const atTurnEnd = global<{ inv: InvId; effects: Effect[]; ctx: EffCtx }[]>("atTurnEnd");
 /** how many cards each investigator discards at random from the opening hand */
 export const discardFromOpeningHands = global<number>("discardFromOpeningHands");
+/** how many fewer cards each investigator's opening hand holds (Shattered Aeons with the braziers unlit) */
+export const openingHandFewer = global<number>("openingHandFewer");
+/**
+ * card instances read as another card while they stay in one zone, by instance: the fields that read otherwise (Ruins of
+ * New York's facedown player cards as Flying Polyp enemies; Between Worlds, a treachery in play as a location)
+ */
+export const treatedAs =
+  global<Record<InstId, { zone: string; def: Partial<CardDef> }>>("treatedAs");
 /** the codes an investigator exiled this scenario: out of their campaign deck */
 export const exiled = family<string[]>("exiled");
 /** no vehicle may be entered: anywhere (true), or at these locations */

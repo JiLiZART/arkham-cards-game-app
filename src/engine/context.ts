@@ -34,6 +34,7 @@ import type {
   PileName,
 } from "./world/types";
 import { EVENT } from "./events/event";
+import { treatedAs } from "./world/flags";
 import { PHASE, CHOICE, PILE, type FixedPile } from "./world/constants";
 
 /** The engine context's accessors, counters and setters, events and the step queue: what every rule builds on (ADR-0022, ADR-0025). */
@@ -45,7 +46,13 @@ export const LOG_LIMIT = 300;
 // ---------- basic accessors ----------
 /** a card instance, read-only (ADR-0022): change it through the setters below */
 export const card = (game: GameContext, id: InstId): CardView => cardRec(game, id);
-export const def = (game: GameContext, id: InstId): CardDef => defOf(game, card(game, id).code);
+/** a card's definition: its code's, read as another card's while the scenario treats it as one (`flags.treatedAs`) */
+export const def = (game: GameContext, id: InstId): CardDef => {
+  const c = card(game, id);
+  const d = defOf(game, c.code);
+  const as = treatedAs.get(game)?.[id];
+  return as && as.zone === c.zone ? { ...d, ...as.def } : d;
+};
 export const defOf = (game: GameContext, code: string): CardDef => {
   const d = game.db.cards[code];
   if (!d) throw new Error(`no card def ${code}`);

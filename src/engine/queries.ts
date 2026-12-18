@@ -9,6 +9,7 @@ import {
   role,
   supplies as suppliesFlag,
   scenarioCounter as scenarioCounterFlag,
+  treatedAs,
 } from "./world/flags";
 import { keywordName, type Keyword } from "../content/schema";
 import type {
@@ -522,6 +523,9 @@ export function abilitiesOf(
 ): (Ability & { run?: string })[] {
   if (isBlank(game, id, blanked)) return [];
   const c = card(game, id);
+  // a card treated as another has that card's abilities, not its own script's (a facedown card as a Flying Polyp)
+  const as = treatedAs.get(game)?.[id];
+  if (as?.zone === c.zone && as.def.abilities) return as.def.abilities;
   return [...def(game, id).abilities, ...(scriptOf(game.db, c.code)?.abilities ?? [])];
 }
 

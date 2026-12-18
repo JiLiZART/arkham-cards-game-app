@@ -51,6 +51,7 @@ const SCENARIOS: [string, Record<string, unknown>?][] = [
   ["the-city-of-archives"],
   ["the-city-of-archives", { resistedCaptivity: true }],
   ["the-depths-of-yoth"],
+  ["shattered-aeons"],
   ["turn-back-time"],
 ];
 

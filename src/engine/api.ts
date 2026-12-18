@@ -155,6 +155,7 @@ export {
   ignoreToken,
   redrawTokens,
   repeatSuccess,
+  revealAnotherToken,
   setOnChoose,
   startTest,
   treatTokenAs,

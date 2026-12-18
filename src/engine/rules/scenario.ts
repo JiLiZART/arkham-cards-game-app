@@ -32,6 +32,7 @@ import {
   isCancelled,
   leadInvestigator,
   logLength,
+  nextKey,
   periodCounter,
   pile,
   placeInvestigator,
@@ -55,7 +56,15 @@ import {
 import type { EffCtx, InstId, InvId, Step, StepOf } from "../world/types";
 import { win } from "./cards";
 import { EVENT } from "../events/event";
-import { CHOICE, PILE, SCENARIO_CARD, ZONE, isOneOf, type Zone } from "../world/constants";
+import {
+  CHOICE,
+  EXPLORE_MOVE,
+  PILE,
+  SCENARIO_CARD,
+  ZONE,
+  isOneOf,
+  type Zone,
+} from "../world/constants";
 import type { ExplorationSpec } from "../../content/schema";
 import { STEP } from "../steps/step";
 import { scriptOf } from "../world/scripts";
@@ -354,7 +363,9 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
       push(
         game,
         { t: STEP.RevealLocation, location: id, by: step.inv },
-        ...(stacked ? [] : [{ t: STEP.Move, inv: step.inv, to: id } as Step]),
+        ...(stacked
+          ? []
+          : [{ t: STEP.Move, inv: step.inv, to: id, key: nextKey(game, EXPLORE_MOVE) } as Step]),
         { ...step, ended: { ok: true, location: id, from: here } },
       );
       return;

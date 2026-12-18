@@ -38,7 +38,12 @@ import { drawOpeningCards, revealLocation } from "./rules/investigators";
 import { buildExploration, setAsidePoisoned } from "./rules/scenario";
 import { run } from "./steps/dispatch";
 import { fireCardHook, runScript } from "./rules/scripts";
-import { actionStart, discardFromOpeningHands, supplies as suppliesFlag } from "./world/flags";
+import {
+  actionStart,
+  discardFromOpeningHands,
+  openingHandFewer,
+  supplies as suppliesFlag,
+} from "./world/flags";
 import { randInt, shuffle } from "./world/rng";
 import { deckPile, newWorld, pileRec } from "./world/store";
 import type {
@@ -80,6 +85,11 @@ export function checkLog(
   if ("any" in c) return c.any.some((x) => checkLog(log, x, players, bag));
   if ("not" in c) return !checkLog(log, c.not, players, bag);
   if ("bagHas" in c) return bag.filter((t) => t === c.bagHas.token).length >= c.bagHas.min;
+  if ("bagCompare" in c) {
+    const count = (token: string) => bag.filter((t) => t === token).length;
+    const [a, b] = [count(c.bagCompare.a), count(c.bagCompare.b)];
+    return { gt: a > b, lt: a < b, eq: a === b }[c.bagCompare.op];
+  }
   if ("playerCount" in c) return players === c.playerCount;
   if ("playersAtLeast" in c) return players >= c.playersAtLeast;
   if ("logCount" in c) {
@@ -397,6 +407,9 @@ function applySetupStep(game: GameContext, st: SetupStep) {
       // applied after opening hands are drawn
       discardFromOpeningHands.set(game, st.amount);
       return;
+    case "fewerOpeningCards":
+      openingHandFewer.set(game, st.amount);
+      return;
     case "setAsidePoisoned":
       setAsidePoisoned(game, st.copies);
       return;
@@ -552,7 +565,8 @@ export function createGame(db: ContentDb, setup: GameSetup): Result {
     // the investigator's own setup, before the deck is shuffled (Joe Diamond's hunch deck)
     fireCardHook(game, i, "setup", { you: i, source: inv(game, i).cardId });
     shuffleDeck(game, i);
-    if (!before(i).length) drawOpeningCards(game, i, scriptOf(db, i)?.openingHand?.draw ?? 5);
+    const draw = (scriptOf(db, i)?.openingHand?.draw ?? 5) - (openingHandFewer.get(game) ?? 0);
+    if (!before(i).length) drawOpeningCards(game, i, Math.max(0, draw));
   }
   const discardN = discardFromOpeningHands.get(game) ?? 0;
   for (const i of s.order) {

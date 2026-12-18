@@ -296,14 +296,16 @@ export interface SkillTestState {
   ignoredSymbols?: ChaosToken[];
   /** the token just revealed is to be ignored and another revealed in its place (Lucky Dice) */
   ignoreLast?: boolean;
+  /** the token just revealed gains "Reveal another token" (Mu): one more is revealed once the tokens resolve */
+  revealAnother?: boolean;
   /** steps that run once the test has ended ("after it resolves": Quick Thinking) */
   afterEnd?: Step[];
 }
 
 export interface EffCtx {
   source?: InstId | null;
-  /** the keyword an enemy was defeated through (a predator's attack) */
-  via?: "predator";
+  /** the keyword an enemy was defeated through (a predator's attack); a move made by exploring (`explore`) */
+  via?: "predator" | "explore";
   /** card from the triggering event (e.g. the treachery drawn, the card played) */
   card?: InstId | null;
   /** "you": controller of the source / investigator resolving the effect */
@@ -626,8 +628,8 @@ export interface EventData {
   defeated?: InstId;
   /** the card whose effect caused the event (horrorHealed) */
   by?: InstId | null;
-  /** the keyword an enemy was defeated through (a predator's attack) */
-  via?: "predator";
+  /** the keyword an enemy was defeated through (a predator's attack); a move made by exploring (`explore`: Nexus of N'kai) */
+  via?: "predator" | "explore";
   /** what would defeat an investigator or enemy (a wouldBeDefeated window) */
   cause?: "damage" | "horror" | "both" | "effect";
   /** an attack of opportunity (an enemyAttacks window) */
