@@ -62,6 +62,7 @@ const MEMBERS: Record<keyof CardScript, true> = {
   extraPlayable: true,
   blanks: true,
   extraActionCost: true,
+  extraResourceCost: true,
   wouldPlaceDoom: true,
   hooks: true,
   cancelsSearch: true,

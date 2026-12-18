@@ -705,6 +705,89 @@
       "original": "cathedral.ogg",
       "loop": true
     },
+    "bed:wilds": {
+      "file": "bed-devourer-below",
+      "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+      "author": "congusbongus",
+      "license": "CC0",
+      "original": "cathedral.ogg",
+      "loop": true
+    },
+    "bed:eztli": {
+      "file": "bed-gathering",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "sector.mp3",
+      "loop": true
+    },
+    "bed:threads-of-fate": {
+      "file": "bed-midnight-masks",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "airy.mp3",
+      "loop": true,
+      "loopStart": 10
+    },
+    "bed:the-boundary-beyond": {
+      "file": "bed-devourer-below",
+      "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+      "author": "congusbongus",
+      "license": "CC0",
+      "original": "cathedral.ogg",
+      "loop": true
+    },
+    "bed:heart-of-the-elders-part-1": {
+      "file": "bed-gathering",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "sector.mp3",
+      "loop": true
+    },
+    "bed:heart-of-the-elders-part-2": {
+      "file": "bed-midnight-masks",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "airy.mp3",
+      "loop": true,
+      "loopStart": 10
+    },
+    "bed:the-city-of-archives": {
+      "file": "bed-devourer-below",
+      "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+      "author": "congusbongus",
+      "license": "CC0",
+      "original": "cathedral.ogg",
+      "loop": true
+    },
+    "bed:the-depths-of-yoth": {
+      "file": "bed-gathering",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "sector.mp3",
+      "loop": true
+    },
+    "bed:shattered-aeons": {
+      "file": "bed-midnight-masks",
+      "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+      "author": "SRG774",
+      "license": "CC0",
+      "original": "airy.mp3",
+      "loop": true,
+      "loopStart": 10
+    },
+    "bed:turn-back-time": {
+      "file": "bed-devourer-below",
+      "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+      "author": "congusbongus",
+      "license": "CC0",
+      "original": "cathedral.ogg",
+      "loop": true
+    },
     "fight": {
       "file": "music-fight",
       "author": "Nikolay Kostyurin",
@@ -880,7 +963,7 @@
     "open": "pop",
     "close": "click",
     "screen": "none",
-  "readerPage": "tome",
+    "readerPage": "tome",
     "turn": "none",
     "victory": "sting-end",
     "resource": "clink",

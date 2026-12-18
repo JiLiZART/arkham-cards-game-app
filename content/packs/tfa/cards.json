@@ -1,11 +1,481 @@
 {
   "04103": { "abilities": [
-    { "kind": "onPlay", "aoo": false, "condition": { "firstAction": true }, "effects": [{ "op": "chooseOne", "options": [
-      { "label": "Discover 2 clues (an enemy is here)", "condition": { "enemyAtYourLocation": true }, "effects": [{ "op": "discoverClues", "amount": 2 }] },
-      { "label": "Discover 1 clue", "condition": { "not": { "enemyAtYourLocation": true } }, "effects": [{ "op": "discoverClues", "amount": 1 }] }
-    ] }] }
+    { "kind": "onPlay", "aoo": false, "condition": { "firstAction": true }, "effects": [{ "op": "chooseOne", "options": [{ "label": "Discover 2 clues (an enemy is here)", "condition": { "enemyAtYourLocation": true }, "effects": [{ "op": "discoverClues", "amount": 2 }] }, { "label": "Discover 1 clue", "condition": { "not": { "enemyAtYourLocation": true } }, "effects": [{ "op": "discoverClues", "amount": 1 }] }] }] }
   ] },
   "04107": { "abilities": [
     { "kind": "reaction", "trigger": "skillTestSucceeded", "label": "Lucky Cigarette Case: draw 1 card", "cost": { "exhaust": true }, "condition": { "all": [{ "eventInvestigatorIsYou": true }, { "succeededBy": { "min": 2 } }] }, "effects": [{ "op": "drawCards", "amount": 1 }] }
-  ] }
+  ] },
+  "04044": { "script": true, "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "serpentsAttack" }, { "op": "forInvestigator", "target": "each", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "onFail": [{ "op": "chooseOne", "options": [{ "label": "Take 1 damage and 1 horror", "condition": { "poisoned": true }, "effects": [{ "op": "takeDamage", "amount": 1 }, { "op": "takeHorror", "amount": 1 }] }, { "label": "Put a set-aside Poisoned into play in your threat area", "condition": { "not": { "poisoned": true } }, "effects": [{ "op": "poison" }] }] }] }] }] }
+  ] },
+  "04045": { "script": true, "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "endlessMeandering" }] }
+  ] },
+  "04046": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "script", "fn": "roundEndAdvance" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "theNatives" }] }
+  ] },
+  "04047": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "ichtacasResponse" }] }
+  ] },
+  "04048": { "script": true, "actSpendAt": "Ruins of Eztli", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R1" }] }
+  ] },
+  "04049": { "script": true, "actSpendAt": "Ruins of Eztli", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R2" }] }
+  ] },
+  "04050": { "symbol": "circle", "connectsTo": ["square", "diamond", "moon"], "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Expedition Camp: resign", "effects": [{ "op": "resign" }] },
+    { "kind": "action", "label": "Expedition Camp: look at the top 3 cards of the exploration deck (map)", "condition": { "hasSupply": { "supply": "map", "who": "you" } }, "effects": [{ "op": "lookAtExploration", "top": 3, "then": "reorder" }] }
+  ] },
+  "04051": { "abilities": [
+    { "kind": "constant", "condition": { "yourLocationIs": { "trait": "Ancient" } }, "modifiers": [{ "stat": "testValue", "value": 1, "when": "investigating" }] },
+    { "kind": "action", "label": "Alejandro Vela: draw 2 cards", "cost": { "exhaust": true }, "condition": { "yourLocationIs": { "trait": "Ancient" } }, "effects": [{ "op": "drawCards", "amount": 2 }] }
+  ] },
+  "04052": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Ichtaca: parley (intellect 4)", "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 4, "onSuccess": [{ "op": "placeTokens", "on": "self", "clues": 1 }], "onFail": [{ "op": "enemyAttack", "enemy": "self", "onlyReady": true }] }] }
+  ] },
+  "04053": { "symbol": "hourglass", "connectsTo": ["triangle", "heart"], "abilities": [
+    { "kind": "forced", "trigger": "skillTestFailed", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "drawEncounterCard" }] }
+  ] },
+  "04055": { "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "doomThreshold", "value": 1, "perInvestigator": true, "scope": "self" }] },
+    { "kind": "forced", "trigger": "agendaAdvances", "effects": [{ "op": "script", "fn": "keepLocationDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "ruinsAwaken" }] }
+  ] },
+  "04056": { "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "doomThreshold", "value": 1, "perInvestigator": true, "scope": "self" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "catastrophicRuin" }] }
+  ] },
+  "04057": { "script": true, "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "hiddenCorridors" }] }
+  ] },
+  "04058": { "script": true, "actSpendAt": "Chamber of Time", "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "theRelic" }] }
+  ] },
+  "04059": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "avoidingDoom" }] }
+  ] },
+  "04060": { "symbol": "circle", "connectsTo": ["square", "star"], "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Entryway: resign", "effects": [{ "op": "resign" }] },
+    { "kind": "action", "label": "Entryway: look at the top 2 cards of the exploration deck, discarding the treacheries (torches)", "condition": { "hasSupply": { "supply": "torches", "who": "you" } }, "effects": [{ "op": "lookAtExploration", "top": 2, "then": "discardTreacheries" }] }
+  ] },
+  "04062": { "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "flag": "retaliatesWhileExhausted", "scope": "self" }] },
+    { "kind": "forced", "trigger": "successfulAttack", "effects": [{ "op": "script", "fn": "sinisterHiss" }] },
+    { "kind": "forced", "trigger": "enemyEvaded", "effects": [{ "op": "script", "fn": "sinisterHiss" }] }
+  ] },
+  "04063": { "symbol": "square", "connectsTo": ["circle", "diamond", "star"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "script", "fn": "crumble" }] }
+  ] },
+  "04064": { "symbol": "star", "connectsTo": ["circle", "square", "triangle"], "abilities": [
+    { "kind": "forced", "trigger": "wouldSucceedSkillTest", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }, { "not": { "succeededBy": { "min": 2 } } }] }, "effects": [{ "op": "flipClueToDoom", "at": "self" }] },
+    { "kind": "forced", "trigger": "skillTestFailed", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "flipClueToDoom", "at": "self" }] }
+  ] },
+  "04065": { "symbol": "triangle", "connectsTo": ["star", "diamond", "squiggle"], "abilities": [
+    { "kind": "forced", "trigger": "explored", "condition": { "all": [{ "explored": { "ok": true } }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "chooseOne", "options": [{ "label": "Draw the top card of the encounter deck", "effects": [{ "op": "drawEncounterCard" }] }, { "label": "Place 1 doom on Burial Pit", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }] }, { "op": "chooseOne", "options": [{ "label": "Draw the top card of the encounter deck", "effects": [{ "op": "drawEncounterCard" }] }, { "label": "Place 1 doom on Burial Pit", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }] }] }
+  ] },
+  "04066": { "symbol": "diamond", "connectsTo": ["square", "triangle", "squiggle"], "script": true, "abilities": [
+    { "kind": "constant", "condition": { "enemyAtThisLocation": {} }, "modifiers": [{ "flag": "consideredInVictory", "scope": "self" }] },
+    { "kind": "forced", "trigger": "enemyDefeated", "effects": [{ "op": "script", "fn": "enemyLeft" }] }
+  ] },
+  "04067": { "symbol": "squiggle", "connectsTo": ["diamond", "triangle", "hourglass"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "not": { "hasSupply": { "supply": "rope", "who": "atYourLocation" } } }, "effects": [{ "op": "chooseOne", "options": [{ "label": "Take 1 horror and 1 damage", "effects": [{ "op": "takeHorror", "amount": 1 }, { "op": "takeDamage", "amount": 1 }] }, { "label": "Place 1 doom on Secret Passage", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }] }] }
+  ] },
+  "04068": { "symbol": "hourglass", "connectsTo": ["squiggle"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "script", "fn": "relicAttached" }, { "op": "placeDoom", "amount": 1, "on": "self" }] }
+  ] },
+  "04069": { "symbol": "square", "connectsTo": ["circle", "diamond", "triangle", "squiggle"], "abilities": [
+    { "kind": "forced", "trigger": "skillTestFailed", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "takeDamage", "amount": 1 }] },
+    { "kind": "forced", "trigger": "explored", "condition": { "all": [{ "explored": { "ok": false } }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "takeDamage", "amount": 1 }] }
+  ] },
+  "04070": { "symbol": "diamond", "connectsTo": ["circle", "moon", "heart", "triangle", "square"], "abilities": [
+    { "kind": "action", "label": "River Canyon: heal 1 damage (3 with a canteen)", "limit": { "per": "game", "count": 1, "group": true }, "effects": [{ "op": "heal", "damage": { "base": 1, "plus": 2, "if": { "hasSupply": { "supply": "canteen", "who": "you" } } }, "target": "chooseAtLocation" }] }
+  ] },
+  "04071": { "symbol": "moon", "connectsTo": ["circle", "diamond", "heart", "t"], "script": true },
+  "04072": { "symbol": "triangle", "connectsTo": ["squiggle", "square", "diamond", "hourglass"], "script": true },
+  "04073": { "symbol": "heart", "connectsTo": ["hourglass", "diamond", "moon", "t"], "script": true },
+  "04074": { "symbol": "squiggle", "connectsTo": ["square", "triangle", "slashes"], "script": true },
+  "04075": { "symbol": "t", "connectsTo": ["moon", "heart", "slashes"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "poisoned": true }, "effects": [{ "op": "loseActions", "amount": "all" }, { "op": "endTurn" }] }
+  ] },
+  "04076": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "attachToLocation", "where": "yours", "limitOnePerLocation": true }] },
+    { "kind": "constant", "modifiers": [{ "flag": "cannotExplore", "scope": "attachedLocation" }] },
+    { "kind": "action", "usableBy": "atLocation", "label": "Overgrowth: test combat or intellect (4) to discard it", "effects": [{ "op": "skillTest", "skill": ["combat", "intellect"], "difficulty": 4, "onSuccess": [{ "op": "discardSelf" }] }] }
+  ] },
+  "04077": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "putInThreatArea" }] },
+    { "kind": "forced", "trigger": "turnEnds", "condition": { "all": [{ "eventInvestigatorIsYou": true }, { "not": { "explored": { "ok": true, "thisTurn": true } } }] }, "effects": [{ "op": "takeHorror", "amount": 1 }] },
+    { "kind": "action", "label": "Voice of the Jungle: test willpower (3) to discard it", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "onSuccess": [{ "op": "discardSelf" }] }] }
+  ] },
+  "04078": { "abilities": [
+    { "kind": "forced", "trigger": "attackDealsDamage", "effects": [{ "op": "poison" }] }
+  ] },
+  "04079": { "script": true },
+  "04080": { "script": true },
+  "04081": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "onFail": [{ "op": "takeHorror", "amount": "failBy" }, { "op": "putInThreatArea" }] }] },
+    { "kind": "constant", "modifiers": [{ "flag": "cannotMove", "scope": "controller" }, { "flag": "cannotExplore", "scope": "controller" }] },
+    { "kind": "forced", "trigger": "turnEnds", "condition": { "eventInvestigatorIsYou": true }, "effects": [{ "op": "discardSelf" }] }
+  ] },
+  "04082": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "chooseOne", "options": [{ "label": "Each investigator loses 2 resources", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "loseResources", "amount": 2 }] }] }, { "label": "Each investigator takes 1 damage", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "takeDamage", "amount": 1 }] }] }, { "label": "Each investigator chooses and discards an asset they control", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "discardAsset" }] }] }] }] }
+  ] },
+  "04083": { "script": true },
+  "04084": { "abilities": [
+    { "kind": "constant", "condition": { "vengeanceInVictory": { "min": 1 } }, "modifiers": [{ "keyword": "retaliate", "scope": "self" }] },
+    { "kind": "constant", "condition": { "vengeanceInVictory": { "min": 2 } }, "modifiers": [{ "keyword": "hunter", "scope": "self" }] },
+    { "kind": "forced", "trigger": "dealDamage", "condition": { "all": [{ "vengeanceInVictory": { "min": 3 } }, { "testKind": "fight" }] }, "effects": [{ "op": "addDamage", "amount": -1 }] }
+  ] },
+  "04085": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "putInThreatArea" }] },
+    { "kind": "constant", "modifiers": [{ "stat": "combat", "value": -1, "scope": "controller" }, { "stat": "health", "value": -1, "scope": "controller" }] },
+    { "kind": "action", "label": "Curse of Yig: test willpower (2, +1 per vengeance point) to discard it", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": { "add": 2, "to": "vengeanceInVictory" }, "onSuccess": [{ "op": "discardSelf" }] }] }
+  ] },
+  "04086": { "script": true, "spawn": { "empty": true, "traitIfAble": "Ancient" } },
+  "04087": { "script": true },
+  "04088": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "agility", "difficulty": { "add": 2, "to": "doomOnYourLocation" }, "onFail": [{ "op": "takeDamage", "amount": 2 }] }] }
+  ] },
+  "04089": { "script": true },
+  "04090": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "perPointFailed": [{ "op": "chooseOne", "options": [{ "label": "Lose 1 action", "effects": [{ "op": "loseActions", "amount": 1 }] }, { "label": "Take 1 horror", "effects": [{ "op": "takeHorror", "amount": 1 }] }] }] }] }
+  ] },
+  "04091": { "script": true },
+  "04092": { "script": true },
+  "04093": { "script": true },
+  "04094": { "script": true },
+  "04095": { "script": true },
+  "04096": { "script": true },
+  "04097": { "script": true },
+  "04098": { "script": true, "prey": "poisoned" },
+  "04099": { "script": true },
+  "04100": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "chooseOne", "options": [{ "label": "Put a set-aside Poisoned into play in your threat area", "condition": { "not": { "poisoned": true } }, "effects": [{ "op": "poison" }] }, { "label": "Draw the top 2 cards of the encounter deck", "effects": [{ "op": "drawEncounterCard" }, { "op": "drawEncounterCard" }] }] }] }
+  ] },
+  "04101": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "chooseOne", "options": [{ "label": "Take 1 damage (poisoned)", "condition": { "poisoned": true }, "effects": [{ "op": "takeDamage", "amount": 1 }] }] }] }] }
+  ] },
+  "04114": { "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Resign", "effects": [{ "op": "resign" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "sunsPeak" }] }
+  ] },
+  "04115": { "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Resign", "effects": [{ "op": "resign" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "sunSets" }] }
+  ] },
+  "04116": { "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Resign", "effects": [{ "op": "resign" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "nightPasses" }] }
+  ] },
+  "04117a": { "actSpendAt": "Miskatonic University", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "relicIsMissing" }] }
+  ] },
+  "04118a": { "actSpendAt": "Miskatonic University", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "harlanInDanger" }] }
+  ] },
+  "04119": { "actSpendAt": "Eztli Exhibit", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "relicsLocation" }] }
+  ] },
+  "04120": { "actSpendAt": "Eztli Exhibit", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "brotherhoodsPlot" }] }
+  ] },
+  "04121": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "safekeeping" }] }
+  ] },
+  "04122": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "harlansCurse" }] }
+  ] },
+  "04123": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "relicIsFound" }] }
+  ] },
+  "04124": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "relicIsRecovered" }] },
+    { "kind": "forced", "trigger": "enemyDefeated", "effects": [{ "op": "script", "fn": "rememberedEnemyLeft" }] }
+  ] },
+  "04125a": { "actSpendAt": "Easttown", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "searchForAlejandro" }] }
+  ] },
+  "04126a": { "actSpendAt": "Easttown", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "missingPersons" }] }
+  ] },
+  "04127": { "actSpendAt": "Arkham Police Station", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "inShadowedTalons" }] }
+  ] },
+  "04128a": { "actSpendAt": "Arkham Police Station", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "trainTracks" }] }
+  ] },
+  "04129": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "henrysInformation" }] }
+  ] },
+  "04130a": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "henryTheKidnapper" }] }
+  ] },
+  "04131": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "alejandroIsFound" }] }
+  ] },
+  "04132": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "alejandroIsRescued" }] },
+    { "kind": "forced", "trigger": "enemyDefeated", "effects": [{ "op": "script", "fn": "rememberedEnemyLeft" }] }
+  ] },
+  "04133a": { "actSpendAt": "Rivertown", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "trialOfTheHuntress" }] }
+  ] },
+  "04134a": { "actSpendAt": "Northside", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "guardiansInquiry" }] }
+  ] },
+  "04135": { "actSpendAt": "Black Cave", "actSpendAtCleared": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "embroiledInBattle" }] }
+  ] },
+  "04136": { "actSpendAt": "Black Cave", "actSpendAtCleared": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "tunnelsInTheDark" }] }
+  ] },
+  "04137a": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "mariaKnowsMore" }] }
+  ] },
+  "04138": { "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "mariasInformation" }] }
+  ] },
+  "04139": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "uncoveringTheConspiracy" }] },
+    { "kind": "forced", "trigger": "treacheryDrawn", "effects": [{ "op": "script", "fn": "strangeOccurrence" }] }
+  ] },
+  "04140": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "closeCall" }] },
+    { "kind": "forced", "trigger": "enemyDefeated", "effects": [{ "op": "script", "fn": "rememberedEnemyLeft" }] }
+  ] },
+  "04117b": { "abilities": [
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }, { "tokenIs": ["skull", "cultist", "tablet", "elderThing", "autoFail"] }] }, "effects": [{ "op": "takeHorror", "amount": 1 }] }
+  ] },
+  "04118b": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Harlan Earnstone: discard the top 3 cards of your deck to parley (willpower 4)", "effects": [{ "op": "discardDeckTop", "amount": 3 }, { "op": "skillTest", "skill": "willpower", "difficulty": 4, "onSuccess": [{ "op": "placeTokens", "on": "self", "clues": 1 }] }] }
+  ] },
+  "04122b": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "harlansCurse" }] },
+    { "kind": "forced", "trigger": "enemyEvaded", "condition": { "succeededBy": { "min": 3 } }, "effects": [{ "op": "addSelfToVictory" }] }
+  ] },
+  "04125b": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Henry Deveau: discard a card from your hand to parley (intellect 3)", "cost": { "discardFromHand": 1 }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 3, "onSuccess": [{ "op": "placeTokens", "on": "self", "clues": 1 }] }] }
+  ] },
+  "04126b": { "abilities": [
+    { "kind": "action", "label": "Arkham Police Station: search the top 6 cards of your deck for a Weapon", "effects": [{ "op": "searchDeck", "top": 6, "filter": { "trait": "Weapon" } }] }
+  ] },
+  "04128b": { "abilities": [
+    { "kind": "action", "label": "Train Tracks: spend 1 clue to draw 4 cards", "cost": { "clues": 1 }, "limit": { "per": "game", "count": 1, "group": true }, "effects": [{ "op": "drawCards", "amount": 4 }] }
+  ] },
+  "04130b": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "henryTheKidnapper" }] }
+  ] },
+  "04133b": { "abilities": [
+    { "kind": "forced", "trigger": "turnEnds", "condition": { "eventAtThisLocation": true }, "effects": [{ "op": "chooseOne", "options": [{ "label": "Take 1 horror", "effects": [{ "op": "takeHorror", "amount": 1 }] }, { "label": "Choose and discard 2 cards from your hand", "condition": { "cardsInHand": { "min": 2 } }, "effects": [{ "op": "discardFromHand", "amount": 2 }] }] }] }
+  ] },
+  "04134b": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Maria DeSilva: spend 1 resource to parley (intellect 3)", "cost": { "resources": 1 }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 3, "onSuccess": [{ "op": "placeTokens", "on": "self", "clues": 1 }] }] }
+  ] },
+  "04137b": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "mariaKnowsMore" }] }
+  ] },
+  "04141": { "abilities": [
+    { "kind": "action", "actionCost": 3, "label": "Velma's Diner: gain 2 clues (3 actions)", "limit": { "per": "game", "count": 1, "group": true }, "effects": [{ "op": "gainClues", "amount": 2 }] }
+  ] },
+  "04142": { "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "cost", "value": -2, "scope": "investigatorsAtLocation", "filter": { "type": "asset", "trait": "Relic" } }] }
+  ] },
+  "04143": { "script": true, "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "cardsInHand": { "min": 4 } }, "effects": [{ "op": "script", "fn": "downToThree" }] }
+  ] },
+  "04144": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "theSecretMustBeKept" }] }
+  ] },
+  "04145": { "script": true },
+  "04146": { "script": true },
+  "04147": { "script": true },
+  "04148": { "abilities": [
+    { "kind": "forced", "trigger": "turnBegins", "condition": { "eventInvestigatorIsYou": true }, "effects": [{ "op": "gainActions", "amount": 1, "onlyFor": "explore" }] }
+  ] },
+  "04161": { "script": true },
+  "04162": { "abilities": [
+    { "kind": "forced", "trigger": "cluesDiscovered", "effects": [{ "op": "script", "fn": "handsTakeDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "harbingersPursuit" }] }
+  ] },
+  "04163": { "abilities": [
+    { "kind": "forced", "trigger": "cluesDiscovered", "effects": [{ "op": "script", "fn": "handsTakeDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "visionOfTheFuture", "args": "agenda" }] }
+  ] },
+  "04164": { "abilities": [
+    { "kind": "forced", "trigger": "cluesDiscovered", "effects": [{ "op": "script", "fn": "handsTakeDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R2" }] }
+  ] },
+  "04165": { "abilities": [
+    { "kind": "forced", "trigger": "explored", "condition": { "explored": { "ok": true } }, "effects": [{ "op": "script", "fn": "crossingTheThreshold" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "intoThePast" }] }
+  ] },
+  "04166": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "visionOfTheFuture", "args": "act" }] }
+  ] },
+  "04167": { "actSpendAt": "Templo Mayor", "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "gatewayHome" }, { "op": "resolution", "id": "R1" }] }
+  ] },
+  "04168": { "symbol": "circle", "connectsTo": ["diamond", "star"], "abilities": [
+    { "kind": "action", "designator": "explore", "actionCost": 2, "label": "Temple Ruins: explore", "condition": { "not": { "script": "handOfTheBrotherhood" } }, "effects": [{ "op": "explore", "match": { "stack": true } }] }
+  ] },
+  "04169": { "symbol": "square", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "action", "label": "Metropolitan Cathedral: take 1 horror to draw 2 cards", "cost": { "takeHorror": 1 }, "condition": { "not": { "script": "handOfTheBrotherhood" } }, "effects": [{ "op": "drawCards", "amount": 2 }] },
+    { "kind": "action", "designator": "explore", "label": "Metropolitan Cathedral: explore (6 or more cards in hand)", "condition": { "all": [{ "cardsInHand": { "min": 6 } }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "explore", "match": { "stack": true } }] }
+  ] },
+  "04170": { "symbol": "triangle", "connectsTo": ["star"], "abilities": [
+    { "kind": "forced", "trigger": "skillTestFailed", "condition": { "all": [{ "testSkill": "willpower" }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "takeHorror", "amount": 1 }] },
+    { "kind": "action", "designator": "explore", "label": "Chapultepec Park: test willpower (3) to explore", "condition": { "not": { "script": "handOfTheBrotherhood" } }, "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "onSuccess": [{ "op": "explore", "match": { "stack": true } }] }] }
+  ] },
+  "04171": { "symbol": "diamond", "connectsTo": ["heart", "square", "star", "circle"], "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Zócalo: discard cards costing 5 or more to explore", "condition": { "all": [{ "script": "handCostsFive" }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "script", "fn": "discardForCost" }] }
+  ] },
+  "04172": { "symbol": "heart", "connectsTo": ["diamond", "star"], "abilities": [
+    { "kind": "constant", "modifiers": [{ "flag": "cannotGainResources", "scope": "investigatorsAtLocation" }] },
+    { "kind": "action", "designator": "explore", "label": "Xochimilco: spend 3 resources to explore", "cost": { "resources": 3 }, "condition": { "not": { "script": "handOfTheBrotherhood" } }, "effects": [{ "op": "explore", "match": { "stack": true } }] }
+  ] },
+  "04173": { "symbol": "star", "connectsTo": ["diamond", "triangle", "circle", "heart"], "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Coyoacán: take 1 damage or 1 horror to explore", "condition": { "not": { "script": "handOfTheBrotherhood" } }, "effects": [{ "op": "chooseOne", "options": [{ "label": "Take 1 damage", "effects": [{ "op": "takeDamage", "amount": 1 }] }, { "label": "Take 1 horror", "effects": [{ "op": "takeHorror", "amount": 1 }] }] }, { "op": "explore", "match": { "stack": true } }] }
+  ] },
+  "04174": { "symbol": "circle", "connectsTo": ["square", "triangle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "script", "fn": "serpentFromTheDeck" }] },
+    { "kind": "reaction", "trigger": "enemyDefeated", "label": "Templo Mayor: discover 1 clue (a Serpent defeated)", "limit": { "per": "phase", "count": 1, "group": true }, "condition": { "all": [{ "eventEnemy": { "trait": "Serpent" } }, { "eventInvestigatorIsYou": true }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "discoverClues", "amount": 1, "at": "yourLocation" }] },
+    { "kind": "reaction", "trigger": "enemyEvaded", "label": "Templo Mayor: discover 1 clue (a Serpent evaded)", "limit": { "per": "phase", "count": 1, "group": true }, "condition": { "all": [{ "eventEnemy": { "trait": "Serpent" } }, { "eventInvestigatorIsYou": true }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "discoverClues", "amount": 1, "at": "yourLocation" }] }
+  ] },
+  "04175": { "symbol": "circle", "connectsTo": ["square", "triangle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "script", "fn": "weaknessFromYourDeck" }] },
+    { "kind": "action", "label": "Templo Mayor: shuffle a weakness from your discard pile into your deck to discover 2 clues", "limit": { "per": "round", "count": 1, "group": true }, "condition": { "all": [{ "script": "weaknessInDiscard" }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "script", "fn": "shuffleWeaknessBack" }, { "op": "discoverClues", "amount": 2, "at": "yourLocation" }] }
+  ] },
+  "04176": { "symbol": "square", "connectsTo": ["diamond", "circle"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "takeDamage", "amount": 1, "direct": true }] }] }
+  ] },
+  "04177": { "symbol": "square", "connectsTo": ["diamond", "circle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "placeDoom", "amount": 1, "on": "nearestEnemy" }] },
+    { "kind": "action", "label": "Temples of Tenochtitlán: place 1 doom on an enemy to discover 2 clues", "limit": { "per": "round", "count": 1, "group": true }, "condition": { "all": [{ "enemyInPlay": {} }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "script", "fn": "doomOnAnEnemy" }, { "op": "discoverClues", "amount": 2, "at": "yourLocation" }] }
+  ] },
+  "04178": { "symbol": "triangle", "connectsTo": ["star", "circle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "discardFromHand", "amount": 2, "random": true }] }] },
+    { "kind": "action", "label": "Chapultepec Hill: discard your hand (3 or more cards) to discover 2 clues", "limit": { "per": "round", "count": 1, "group": true }, "condition": { "all": [{ "cardsInHand": { "min": 3 } }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "script", "fn": "discardHand" }, { "op": "discoverClues", "amount": 2, "at": "yourLocation" }] }
+  ] },
+  "04179": { "symbol": "triangle", "connectsTo": ["star", "circle"], "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "willpower", "value": -2, "scope": "investigatorsAtLocation" }] },
+    { "kind": "reaction", "trigger": "treacheryDrawn", "label": "Chapultepec Hill: discover 1 clue (a Hex card drawn)", "limit": { "per": "phase", "count": 1, "group": true }, "condition": { "all": [{ "eventCard": { "trait": "Hex" } }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "discoverClues", "amount": 1, "at": "yourLocation" }] }
+  ] },
+  "04180": { "symbol": "diamond", "connectsTo": ["heart", "square"], "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "evade", "value": 2, "scope": "enemiesAtLocation" }] }
+  ] },
+  "04181": { "symbol": "diamond", "connectsTo": ["heart", "square"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "placeTokens", "on": "self", "resources": 4 }] },
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "script", "fn": "canalsDrain" }] }
+  ] },
+  "04182": { "symbol": "heart", "connectsTo": ["diamond", "star"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "loseActions", "amount": "all" }] }] }
+  ] },
+  "04183": { "symbol": "heart", "connectsTo": ["diamond", "star"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "takeHorror", "amount": 1, "direct": true }] }] }
+  ] },
+  "04184": { "symbol": "star", "connectsTo": ["heart", "triangle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "discardDeckTop", "amount": 10 }] }] },
+    { "kind": "action", "label": "Sacred Woods: discover all of its clues (no cards in your deck)", "condition": { "all": [{ "script": "deckEmpty" }, { "not": { "script": "handOfTheBrotherhood" } }] }, "effects": [{ "op": "discoverClues", "amount": 99, "at": "yourLocation" }] }
+  ] },
+  "04185": { "symbol": "star", "connectsTo": ["heart", "triangle"], "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "cost", "value": 2, "scope": "investigatorsAtLocation" }] }
+  ] },
+  "04186": { "script": true, "abilities": [
+    { "kind": "forced", "trigger": "enemyAttacked", "effects": [{ "op": "script", "fn": "padmasEmbrace" }] }
+  ] },
+  "04187": { "abilities": [
+    { "kind": "constant", "condition": { "script": "atAncientWithClues" }, "modifiers": [{ "keyword": "retaliate", "scope": "self" }, { "keyword": "alert", "scope": "self" }] },
+    { "kind": "constant", "condition": { "not": { "script": "atAncientWithClues" } }, "modifiers": [{ "keyword": "hunter", "scope": "self" }] },
+    { "kind": "forced", "trigger": "attackDealsDamage", "condition": { "not": { "poisoned": true } }, "effects": [{ "op": "poison" }] }
+  ] },
+  "04188": { "script": true, "spawn": { "empty": true } },
+  "04189": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "chooseOne", "options": [{ "label": "Shuffle an Ancient location back into the exploration deck", "condition": { "script": "ancientInPlay" }, "effects": [{ "op": "script", "fn": "ancientBack" }] }, { "label": "Place 1 doom on the current agenda", "effects": [{ "op": "placeDoom", "amount": 1, "on": "agenda" }, { "op": "checkDoom" }] }] }] }
+  ] },
+  "04190": { "script": true },
+  "04191": { "script": true },
+  "04205": { "script": true },
+  "04206": { "symbol": "slashes", "connectsTo": ["squiggle", "t", "hourglass"], "abilities": [
+    { "kind": "action", "designator": "resign", "label": "Mouth of K'n-yan: resign", "effects": [{ "op": "resign" }] },
+    { "kind": "action", "label": "Mouth of K'n-yan: look at the top 3 cards of the exploration deck (compass)", "condition": { "hasSupply": { "supply": "compass", "who": "you" } }, "effects": [{ "op": "lookAtExploration", "top": 3, "then": "reorder" }] }
+  ] },
+  "04206b": { "symbol": "slashes", "connectsTo": ["circle", "triangle", "diamond"], "abilities": [
+    { "kind": "action", "label": "Mouth of K'n-yan: look at the top 2 cards of the exploration deck, discarding the treacheries (map)", "condition": { "hasSupply": { "supply": "map", "who": "you" } }, "effects": [{ "op": "lookAtExploration", "top": 2, "then": "discardTreacheries" }] }
+  ] },
+  "04207": { "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "areWeAlone" }] }
+  ] },
+  "04208": { "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "nightFalls" }] }
+  ] },
+  "04209": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "wingedSerpentArrives" }] }
+  ] },
+  "04209b": { "script": true, "spawn": { "name": "Mouth of K'n-yan" } },
+  "04210": { "abilities": [
+    { "kind": "action", "label": "Opening the Maw: investigators at the Mouth spend 1 clue per investigator to place a pillar token", "usableBy": "anyone", "condition": { "script": "canSolvePiece" }, "effects": [{ "op": "script", "fn": "solvePiece" }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R1" }] }
+  ] },
+  "04211": { "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "condition": { "cluesOnYourLocation": "none" }, "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "forced", "trigger": "agendaAdvances", "effects": [{ "op": "script", "fn": "keepLocationDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "serpentsRevenge" }] }
+  ] },
+  "04212": { "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "condition": { "cluesOnYourLocation": "none" }, "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "constant", "modifiers": [{ "stat": "doomThreshold", "value": 1, "perInvestigator": true, "scope": "self" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "crumblingCaverns" }] }
+  ] },
+  "04213": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "inCircles" }] }
+  ] },
+  "04214": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "toYoth" }] }
+  ] },
+  "04215": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "chooseOne", "options": [{ "label": "Test agility (3) to jump the gap", "effects": [{ "op": "skillTest", "skill": "agility", "difficulty": 3, "perPointFailed": [{ "op": "takeDamage", "amount": 1 }] }] }, { "label": "Shuffle Pitfall into the exploration deck", "condition": { "not": { "script": "fromExplorationDeck" } }, "effects": [{ "op": "shuffleIntoExploration", "card": "self" }] }] }] }
+  ] },
+  "04216": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "attachToLocation", "where": "yours" }] },
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "forInvestigator", "target": "eachAtAttachedLocation", "effects": [{ "op": "chooseOne", "options": [{ "label": "Take 2 horror (poisoned)", "condition": { "poisoned": true }, "effects": [{ "op": "takeHorror", "amount": 2 }] }, { "label": "Put a set-aside Poisoned into play in your threat area", "condition": { "not": { "poisoned": true } }, "effects": [{ "op": "poison" }] }] }] }, { "op": "discardSelf" }] }
+  ] },
+  "04217": { "symbol": "circle", "connectsTo": ["square", "diamond", "moon"], "abilities": [
+    { "kind": "action", "actionCost": 2, "label": "Time-Wracked Woods: a non-Elite vengeance card from the victory display to the encounter discard pile", "limit": { "per": "game", "count": 1, "group": true }, "effects": [{ "op": "returnVengeanceCard" }] }
+  ] },
+  "04218": { "symbol": "hourglass", "connectsTo": ["triangle", "heart", "slashes"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "effects": [{ "op": "script", "fn": "stoneAltar" }] }
+  ] },
+  "04219": { "abilities": [
+    { "kind": "forced", "trigger": "enemyAttacked", "condition": { "all": [{ "attackOfOpportunity": true }, { "not": { "hasSupply": { "supply": "pocketknife", "who": "you" } } }] }, "effects": [{ "op": "loseActions", "amount": "all" }, { "op": "endTurn" }] }
+  ] },
+  "04220": { "script": true, "prey": { "nearestTo": { "code": ["04206", "04206b"] } } },
+  "04221": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "agility", "difficulty": 4, "perPointFailed": [{ "op": "chooseOne", "options": [{ "label": "Discard a random card from your hand", "condition": { "cardsInHand": { "min": 1 } }, "effects": [{ "op": "discardFromHand", "amount": 1, "random": true }] }, { "label": "Discard a card from your play area", "effects": [{ "op": "discardAsset" }] }] }] }] }
+  ] },
+  "04222": { "symbol": "circle", "connectsTo": ["slashes", "triangle", "diamond", "square", "moon"], "script": true },
+  "04223": { "symbol": "square", "connectsTo": ["heart", "triangle", "circle"], "abilities": [
+    { "kind": "forced", "trigger": "explored", "condition": { "all": [{ "explored": { "ok": true } }, { "script": "exploredHere" }] }, "effects": [{ "op": "script", "fn": "hallOfIdolatry" }] }
+  ] },
+  "04224": { "symbol": "triangle", "connectsTo": ["slashes", "circle", "square"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "condition": { "not": { "hasSupply": { "supply": "map", "who": "any" } } }, "effects": [{ "op": "placeTokens", "on": "self", "clues": { "perInvestigator": 1 } }] }
+  ] },
+  "04225": { "symbol": "diamond", "connectsTo": ["slashes", "circle", "moon"], "abilities": [
+    { "kind": "forced", "trigger": "skillTestFailed", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }, { "not": { "hasSupply": { "supply": "rope", "who": "atYourLocation" } } }] }, "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }
+  ] },
+  "04226": { "symbol": "moon", "connectsTo": ["heart", "diamond", "circle"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": { "add": 1, "to": "vengeanceInVictory" }, "onFail": [{ "op": "takeDamage", "amount": 1 }, { "op": "takeHorror", "amount": 1 }] }] }
+  ] },
+  "04227": { "symbol": "heart", "connectsTo": ["square", "moon"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "chooseOne", "options": [{ "label": "Place 1 doom on Descent to Yoth", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }, { "label": "Draw the top 2 cards of the encounter deck", "effects": [{ "op": "drawEncounterCard" }, { "op": "drawEncounterCard" }] }] }] }] },
+    { "kind": "reaction", "trigger": "wouldDiscoverClues", "label": "Descent to Yoth: flip 1 doom to its clue side instead of discovering clues", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }, { "selfHasDoom": true }, { "eventInvestigatorIsYou": true }] }, "effects": [{ "op": "cancel" }, { "op": "script", "fn": "flipDoomToClue" }] }
+  ] },
+  "04228": { "script": true }
 }

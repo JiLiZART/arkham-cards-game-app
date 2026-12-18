@@ -83,6 +83,7 @@ describe("the script registry", () => {
         "difficulty",
         "extraActionCost",
         "extraPlayable",
+        "extraResourceCost",
         "fns",
         "hooks",
         "icons",

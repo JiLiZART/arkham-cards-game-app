@@ -1,4 +1,4 @@
-import { explored, logEntry, peril, surge as surgeFlag } from "../world/flags";
+import { explored, fromExploration, logEntry, peril, surge as surgeFlag } from "../world/flags";
 import {
   abilitiesOf,
   actClueCost,
@@ -7,6 +7,7 @@ import {
   gainsKeyword,
   hasKeyword,
   connectsBySymbol,
+  doomThreshold,
   POISONED,
   invsAt,
 } from "../queries";
@@ -42,7 +43,15 @@ import {
   setCounter,
   tapToDraw,
 } from "../context";
-import { createCard, flip, link, moveCard, passBeneath, reshuffleDiscard } from "../movement";
+import {
+  createCard,
+  flip,
+  link,
+  moveCard,
+  passBeneath,
+  reshuffleDiscard,
+  stackLocation,
+} from "../movement";
 import type { EffCtx, InstId, InvId, Step, StepOf } from "../world/types";
 import { win } from "./cards";
 import { EVENT } from "../events/event";
@@ -256,6 +265,9 @@ function explorationMatch(game: GameContext, step: StepOf<"Explore">, id: InstId
   if ("any" in m) return true;
   if ("trait" in m) return def(game, id).traits.includes(m.trait);
   const here = inv(game, step.inv).location;
+  // "a location with a matching location symbol in the upper-left corner" (The Boundary Beyond)
+  if ("stack" in m)
+    return !!here && !!def(game, id).symbol && def(game, id).symbol === def(game, here).symbol;
   return !!here && connectsBySymbol(game, here, id);
 }
 
@@ -268,10 +280,11 @@ function explorationMatch(game: GameContext, step: StepOf<"Explore">, id: InstId
 export const exploreHandler: Handler<"Explore"> = (game, step) => {
   if (currentPhase(game) === "ended") return;
   if (step.ended) {
+    fromExploration.clear(game);
     for (const id of step.drawn)
       if (cardIf(game, id)?.zone === ZONE.Limbo) moveCard(game, id, ZONE.Exploration);
     if (step.drawn.length) shuffleDeck(game, "exploration");
-    const { ok, location } = step.ended;
+    const { ok, location, from } = step.ended;
     if (ok !== undefined) {
       const turn = periodCounter(game, "turn");
       const rec = explored.get(game, step.inv);
@@ -283,7 +296,12 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
     const after = ok ? (game.db.scenarios[scenarioIdOf(game)].afterExplore ?? []) : [];
     push(
       game,
-      win("explored", { inv: step.inv, location, ...(ok !== undefined ? { ok } : {}) }),
+      win("explored", {
+        inv: step.inv,
+        location,
+        from: from ?? location,
+        ...(ok !== undefined ? { ok } : {}),
+      }),
       ...(after.length
         ? [
             {
@@ -297,6 +315,25 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
     return;
   }
   const here = inv(game, step.inv).location;
+  // "when you attempt to explore while at …" (Rope Bridge): a window first, while a card in play has such an ability;
+  // cancelling its key cancels the exploration, which is then neither successful nor not
+  if (step.would && isCancelled(game, step.would)) return;
+  if (
+    !step.would &&
+    !step.drawn.length &&
+    allCards(game).some(
+      (c) =>
+        (c.zone === ZONE.Location || c.zone === ZONE.Threat || c.zone === ZONE.Attached) &&
+        abilitiesOf(game, c.id).some((a) => a.trigger === "wouldExplore"),
+    )
+  ) {
+    const would = `explore:${step.inv}:${logLength(game)}`;
+    push(game, win("wouldExplore", { inv: step.inv, location: here, key: would }), {
+      ...step,
+      would,
+    });
+    return;
+  }
   const id = pile(game, PILE.Exploration)[0];
   if (!id) {
     emit(game, EVENT.Look, `The exploration deck is empty`, { inv: step.inv });
@@ -306,7 +343,10 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
   const d = def(game, id);
   if (d.type === "location") {
     if (explorationMatch(game, step, id)) {
-      moveCard(game, id, ZONE.Location);
+      // placed on top of the explorer's location, it takes its place: no one moves (The Boundary Beyond)
+      const stacked = "stack" in step.match && !!here;
+      if (stacked) stackLocation(game, id, here);
+      else moveCard(game, id, ZONE.Location);
       emit(game, EVENT.Location, `${invName(game, step.inv)} explores and finds ${d.name}`, {
         inv: step.inv,
         card: id,
@@ -314,8 +354,8 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
       push(
         game,
         { t: STEP.RevealLocation, location: id, by: step.inv },
-        { t: STEP.Move, inv: step.inv, to: id },
-        { ...step, ended: { ok: true, location: id } },
+        ...(stacked ? [] : [{ t: STEP.Move, inv: step.inv, to: id } as Step]),
+        { ...step, ended: { ok: true, location: id, from: here } },
       );
       return;
     }
@@ -330,6 +370,7 @@ export const exploreHandler: Handler<"Explore"> = (game, step) => {
   }
   // a treachery or an enemy resolves as an encounter card drawn (a discarded one to the encounter discard pile)
   moveCard(game, id, ZONE.Limbo);
+  fromExploration.set(game, id);
   push(
     game,
     { t: STEP.DrawEncounter, inv: step.inv, card: id },
@@ -398,7 +439,7 @@ export const checkDoomHandler: Handler<"CheckDoom"> = (game, step) => {
   // each agenda deck whose threshold is met advances, in deck order
   const due = agendaDecks(game).filter(
     ([, id]) =>
-      doomFor(game, id) >= (def(game, id).doom ?? Infinity) &&
+      doomFor(game, id) >= doomThreshold(game, id) &&
       // "when this agenda would advance by reaching its doom threshold: instead, …"
       !fireCardHook(game, card(game, id).code, "doomThreshold", {
         source: id,

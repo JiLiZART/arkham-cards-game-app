@@ -77,6 +77,7 @@ export {
   locationByName,
   locations,
   maxSanity,
+  poisoned,
   remainingHealth,
   remainingSanity,
   rememberedCount,
@@ -86,6 +87,7 @@ export {
   stepsToward,
   threatArea,
   uniqueInPlay,
+  vengeanceInVictory,
 } from "./queries";
 export { canPlay, playCost } from "./rules/cards";
 export { attackKey, canEnemyEnter, exhaustEnemy, randomLocation } from "./rules/enemies";
@@ -128,6 +130,7 @@ export {
   reshuffleDiscard,
   setCell,
   shuffleIntoDeck,
+  stackLocation,
   unlink,
 } from "./movement";
 export {

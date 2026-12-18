@@ -52,58 +52,162 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -3
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnACultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -3
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnACultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnEachCultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "eachSerpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnEachCultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "eachSerpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     }
   },

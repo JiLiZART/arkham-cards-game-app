@@ -101,29 +101,23 @@ export type FixedPile = (typeof PILE)[keyof typeof PILE];
 
 /**
  * The connection symbols printed on locations (The Forgotten Age): a location's own symbol, and the symbols of the
- * locations it connects to. The five the Return-to box names, and the base cycle's glyphs; `campaign-the-forgotten-age`
- * extends the set as it transcribes the scans.
+ * locations it connects to. The twelve glyphs the cycle's scans print, each always in its one colour (circle yellow,
+ * square red, triangle blue, diamond green, heart orange, star purple, moon crimson, hourglass maroon, t navy, squiggle
+ * and spiral brown, slashes dark green: the two parallel bars).
  */
 export const CONNECTION_SYMBOLS = [
-  "purpleMoon",
-  "blueTriangle",
-  "redSquare",
-  "orangeHeart",
-  "greenDiamond",
   "circle",
   "square",
   "triangle",
   "diamond",
-  "cross",
-  "moon",
   "heart",
   "star",
+  "moon",
   "hourglass",
   "t",
-  "equals",
-  "slash",
-  "spade",
-  "clover",
+  "squiggle",
+  "spiral",
+  "slashes",
 ] as const;
 export type ConnectionSymbol = (typeof CONNECTION_SYMBOLS)[number];
 

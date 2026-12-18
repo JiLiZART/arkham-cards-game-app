@@ -72,11 +72,14 @@ export function checkLog(
   log: Record<string, unknown>,
   c: LogCondition | undefined,
   players: number,
+  /** the chaos bag, for `bagHas` (a scenario's setup) */
+  bag: readonly string[] = [],
 ): boolean {
   if (!c) return true;
   if ("logHas" in c) return !!log[c.logHas];
-  if ("any" in c) return c.any.some((x) => checkLog(log, x, players));
-  if ("not" in c) return !checkLog(log, c.not, players);
+  if ("any" in c) return c.any.some((x) => checkLog(log, x, players, bag));
+  if ("not" in c) return !checkLog(log, c.not, players, bag);
+  if ("bagHas" in c) return bag.filter((t) => t === c.bagHas.token).length >= c.bagHas.min;
   if ("playerCount" in c) return players === c.playerCount;
   if ("playersAtLeast" in c) return players >= c.playersAtLeast;
   if ("logCount" in c) {
@@ -164,7 +167,7 @@ export function gatherSets(declared: CampaignDef["options"], chosen: readonly st
 
 function applySetupStep(game: GameContext, st: SetupStep) {
   const s = game.s;
-  if (!checkLog(s.campaignLog, st.when, s.order.length)) return;
+  if (!checkLog(s.campaignLog, st.when, s.order.length, s.chaosBag)) return;
   const take = (code: string) =>
     allCards(game).find(
       (c) =>
@@ -232,6 +235,13 @@ function applySetupStep(game: GameContext, st: SetupStep) {
         for (const c of allCards(game).filter((x) => x.code === code && x.zone !== "removed"))
           moveCard(game, c.id, ZONE.Removed);
       return;
+    case "removeSets": {
+      const codes = new Set(st.sets.flatMap((set) => game.db.encounterSets[set] ?? []));
+      for (const c of allCards(game))
+        if (codes.has(c.code) && isOneOf(c.zone, ZONE.EncounterDeck, ZONE.SetAside))
+          moveCard(game, c.id, ZONE.Removed);
+      return;
+    }
     case "startAt": {
       const loc = locByRef(game, st.code);
       if (!loc) throw new Error(`startAt: ${st.code} not in play`);

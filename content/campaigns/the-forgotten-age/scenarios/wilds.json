@@ -32,73 +32,150 @@
       ]
     },
     {
+      "do": "startAt",
+      "code": "04050"
+    },
+    {
       "do": "setAside",
       "codes": [
-        "04102",
+        "04053",
+        "04074",
+        "04075",
         "04051",
-        "04052"
+        "04052",
+        "04083",
+        "04084",
+        "04085"
       ]
     },
     {
-      "do": "startAt",
-      "code": "04050"
+      "do": "setAsidePoisoned"
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04069",
+        "04070",
+        "04071",
+        "04072",
+        "04073",
+        "04081",
+        "04076",
+        "04080",
+        "04082",
+        "04087"
+      ]
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay",
+        "xMax": 5
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMax": 5
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay",
+        "xMax": 5
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMax": 5
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory",
+        "xPlus": 1
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay"
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMin": 3
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory",
+        "xPlus": 1
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay"
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMin": 3
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       }
     }
   },
@@ -186,7 +263,39 @@
   "layout": {
     "04050": [
       0,
+      1
+    ],
+    "04069": [
+      1,
       0
+    ],
+    "04070": [
+      1,
+      1
+    ],
+    "04071": [
+      1,
+      2
+    ],
+    "04072": [
+      2,
+      0
+    ],
+    "04073": [
+      2,
+      2
+    ],
+    "04074": [
+      3,
+      0
+    ],
+    "04053": [
+      3,
+      1
+    ],
+    "04075": [
+      3,
+      2
     ]
   }
 }

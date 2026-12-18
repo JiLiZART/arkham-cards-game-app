@@ -51,58 +51,112 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay",
+        "xMax": 5
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMax": 5
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay",
+        "xMax": 5
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMax": 5
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory",
+        "xPlus": 1
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay"
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMin": 3
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "vengeanceInVictory",
+        "xPlus": 1
       },
       "cultist": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsInPlay"
       },
       "tablet": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "explorationDeckSize",
+        "xMin": 3
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       }
     }
   },

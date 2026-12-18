@@ -10308,6 +10308,1266 @@
         }
       ]
     },
+    "music:bed:wilds": {
+      "kind": "music",
+      "where": "the bed of The Untamed Wilds",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:eztli": {
+      "kind": "music",
+      "where": "the bed of The Doom of Eztli",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:threads-of-fate": {
+      "kind": "music",
+      "where": "the bed of Threads of Fate",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:the-boundary-beyond": {
+      "kind": "music",
+      "where": "the bed of The Boundary Beyond",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:heart-of-the-elders-part-1": {
+      "kind": "music",
+      "where": "the bed of Heart of the Elders, Part 1",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:heart-of-the-elders-part-2": {
+      "kind": "music",
+      "where": "the bed of Heart of the Elders, Part 2",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:the-city-of-archives": {
+      "kind": "music",
+      "where": "the bed of The City of Archives",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:the-depths-of-yoth": {
+      "kind": "music",
+      "where": "the bed of The Depths of Yoth",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:shattered-aeons": {
+      "kind": "music",
+      "where": "the bed of Shattered Aeons",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
+    "music:bed:turn-back-time": {
+      "kind": "music",
+      "where": "the bed of Turn Back Time",
+      "candidates": [
+        {
+          "original": "airy.mp3",
+          "preview": "music-bed-the-devourer-below/cbafabac.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "airy.mp3 · airy.mp3",
+          "sha256": "2880297bb0bace79448ea47732aa7db78ea526663ce2791d733e353b6f8adf87",
+          "seam": 10.4
+        },
+        {
+          "original": "cathedral.ogg",
+          "preview": "music-bed-the-devourer-below/7bfc2872.m4a",
+          "source": "https://opengameart.org/content/cathedral-in-the-forest-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "cathedral.ogg · cathedral.ogg",
+          "sha256": "b9e05a1fcd5869b63193515e2a9c1bd578906a78e628e307f19527d387262593",
+          "seam": 0.2
+        },
+        {
+          "original": "music-dark-cavern.ogg",
+          "preview": "music-bed-the-devourer-below/99222041.m4a",
+          "source": "https://opengameart.org/content/dark-cavern-ambient",
+          "author": "Paul Wortmann",
+          "license": "CC0",
+          "description": "music-dark-cavern.ogg · music-dark-cavern.ogg",
+          "sha256": "3e364b94dc1fceff13d8d067af9f034f297cfa5d15ff9cecfbe02fd857801dce",
+          "seam": 2.4
+        },
+        {
+          "original": "music-ancient-caverns.ogg",
+          "preview": "music-bed-the-devourer-below/1f0c5ae5.m4a",
+          "source": "https://opengameart.org/content/ancient-caverns-horror-ambient-loop",
+          "author": "congusbongus",
+          "license": "CC0",
+          "description": "music-ancient-caverns.ogg · music-ancient-caverns.ogg",
+          "sha256": "5c841ef1a7bacd2a038801ecee0741e200d1cf1cd08f36a6a89cce95bcfb6a8a",
+          "seam": 3.1
+        },
+        {
+          "original": "music-ambient-horror.ogg",
+          "preview": "music-bed-the-devourer-below/dfd0da29.m4a",
+          "source": "https://opengameart.org/content/ambient-horror-track-01",
+          "author": "Nerdzmasterz",
+          "license": "CC0",
+          "description": "music-ambient-horror.ogg · music-ambient-horror.ogg",
+          "sha256": "0c7ac65060abfedc63ab6cdf04ecb2fb012948b6a7dff5436e96926eeabc4785",
+          "seam": 12.3
+        },
+        {
+          "original": "music-end-of-hope.mp3",
+          "preview": "music-bed-the-devourer-below/30b1fb89.m4a",
+          "source": "https://opengameart.org/content/at-the-end-of-hope",
+          "author": "Chasersgaming",
+          "license": "CC0",
+          "description": "music-end-of-hope.mp3 · music-end-of-hope.mp3",
+          "sha256": "c5c9a612ff8650b62b4be6c9276263b7c21ec4bcf6f28d1ba73d0b29034ae12a",
+          "seam": 2.8
+        },
+        {
+          "original": "music-echoes-of-the-past.wav",
+          "preview": "music-bed-the-devourer-below/e2cfa743.m4a",
+          "source": "https://opengameart.org/content/echoes-of-the-past",
+          "author": "glitchart",
+          "license": "CC0",
+          "description": "music-echoes-of-the-past.wav · music-echoes-of-the-past.wav",
+          "sha256": "ec149d7daceb8d0d5f20816ae401d8e04ea8e5960fc558d378c2c27139835292",
+          "seam": 1.7
+        },
+        {
+          "original": "music-hallway.ogg",
+          "preview": "music-bed-the-devourer-below/ca6029f8.m4a",
+          "source": "https://opengameart.org/content/hallway",
+          "author": "thenewkgb",
+          "license": "CC0",
+          "description": "music-hallway.ogg · music-hallway.ogg",
+          "sha256": "f38b088fc7d05dc3154a6a763540eeaccab683155fe93aac44b0153ee9fb4335",
+          "seam": 17.3
+        },
+        {
+          "original": "music-orien.ogg",
+          "preview": "music-bed-the-devourer-below/285cbb5b.m4a",
+          "source": "https://opengameart.org/content/orien",
+          "author": "Snabisch",
+          "license": "CC0",
+          "description": "music-orien.ogg · music-orien.ogg",
+          "sha256": "7e9a6f28b131ddb6c19f8f0ece0eb5e391d3657007e2156de6efabd6816ed58c",
+          "seam": 2.3
+        },
+        {
+          "original": "transmission.mp3",
+          "preview": "music-bed-the-devourer-below/bba4919f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "transmission.mp3 · transmission.mp3",
+          "sha256": "ad4fee95b89809905a7a8c010759577d99cd2eb1332b339e34768d234981f857",
+          "seam": 9.4
+        },
+        {
+          "original": "drone57.wav",
+          "preview": "music-bed-the-devourer-below/088a88db.m4a",
+          "source": "https://opengameart.org/content/droning-sound-effects",
+          "author": "bretbernhoft",
+          "license": "CC0",
+          "description": "drone57.wav · drone57.wav",
+          "sha256": "414443b3716845e4b1133bbfbbdb429a7f464976ae70f6c2b6e6a1656945cb66",
+          "seam": 2.7
+        },
+        {
+          "original": "pulse.mp3",
+          "preview": "music-bed-the-devourer-below/0724f69f.m4a",
+          "source": "https://opengameart.org/content/dark-sci-fi-audio-pack",
+          "author": "SRG774",
+          "license": "CC0",
+          "description": "pulse.mp3 · pulse.mp3",
+          "sha256": "8d53270befde7be6f2e836599e8895fc22dfb76c3d851138bb17c0974794fa98",
+          "seam": 1.2
+        }
+      ]
+    },
     "music:fight": {
       "kind": "music",
       "where": "while an enemy is engaged",

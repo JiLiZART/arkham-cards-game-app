@@ -9,7 +9,18 @@ import {
   putCardIn,
 } from "./world/store";
 import type { CardInst, GameContext, InstId, InvId, PileName, Zone } from "./world/types";
-import { card, clearTokens, def, emit, inv, invName, nextId, push, shuffleDeck } from "./context";
+import {
+  card,
+  clearTokens,
+  def,
+  emit,
+  inv,
+  invName,
+  nextId,
+  placeInvestigator,
+  push,
+  shuffleDeck,
+} from "./context";
 import { EVENT } from "./events/event";
 import { STEP } from "./steps/step";
 import { ZONE, PILE } from "./world/constants";
@@ -151,6 +162,17 @@ export function moveCard(
         : null;
   const deck = kind ? (opts.deck ?? deckOf(game, id, kind)) : "a";
   const leavingPlay = isInPlay(c) && !IN_PLAY.includes(zone) && !opts.keep;
+  // a location leaving the map with a location beneath it: that one takes its place (The Boundary Beyond)
+  const restored =
+    c.zone === ZONE.Location && zone !== ZONE.Location
+      ? pileRead(game.s, `beneath:${id}`).find((u) => def(game, u).type === "location")
+      : undefined;
+  if (restored) {
+    const cell = game.s.world.tables.cell[id];
+    moveCard(game, restored, ZONE.Location);
+    if (cell) setCell(game, restored, cell);
+    shiftPlace(game, id, restored);
+  }
   removeFromPile(game, id);
   // what lies beneath it is discarded when it goes for good (not while it resolves, nor to the void)
   if (
@@ -386,6 +408,34 @@ export function becomes(game: GameContext, id: InstId, code: string) {
 /** put a card facedown beneath another (at the bottom of its pile), out of play */
 export const putBeneath = (game: GameContext, id: InstId, holder: InstId) =>
   moveCard(game, id, ZONE.Beneath, { location: holder });
+
+/** what is at one location is now at another, which takes its place: investigators, enemies, attachments, tokens */
+function shiftPlace(game: GameContext, from: InstId, to: InstId) {
+  for (const i of game.s.order) if (inv(game, i).location === from) placeInvestigator(game, i, to);
+  for (const c of allCardRecs(game)) {
+    if (c.id === from || c.id === to) continue;
+    if (c.attachedTo === from) c.attachedTo = to;
+    if (c.location === from && (c.zone === ZONE.Enemy || c.zone === ZONE.Attached)) c.location = to;
+  }
+  const [a, b] = [cardRec(game, from), cardRec(game, to)];
+  for (const k of ["clues", "doom", "resources", "damage", "horror"] as const) {
+    b[k] += a[k];
+    a[k] = 0;
+  }
+}
+
+/**
+ * A location placed on top of another in play, taking its place (The Boundary Beyond, "Replacing Locations"): it holds
+ * the other's cell, and the investigators, enemies, attachments and tokens there are at it now (they have not moved);
+ * the other lies beneath it, out of play, until it leaves play (`moveCard` puts the one beneath back).
+ */
+export function stackLocation(game: GameContext, top: InstId, under: InstId) {
+  const cell = game.s.world.tables.cell[under];
+  moveCard(game, top, ZONE.Location);
+  shiftPlace(game, under, top);
+  putBeneath(game, under, top);
+  if (cell) setCell(game, top, cell);
+}
 
 /** the pile beneath one card goes beneath another (an act's or agenda's pile passing to the next one) */
 export function passBeneath(game: GameContext, from: InstId, to: InstId) {

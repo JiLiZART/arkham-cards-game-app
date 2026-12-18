@@ -65,18 +65,22 @@ export function amt(game: GameContext, a: Amount, ctx: EffCtx): number {
                     ? Math.min(a.atMost, amt(game, a.of, ctx))
                     : "per" in a
                       ? Math.floor(amt(game, a.of, ctx) / a.per)
-                      : "base" in a
-                        ? a.base + (checkCondition(game, a.if, ctx) ? a.plus : 0)
-                        : "actionsLeft" in a
-                          ? a.actionsLeft * actionsLeft(game, ctx.you ?? null)
-                          : "eventEnemyStat" in a
-                            ? ctx.enemy && cardIf(game, ctx.enemy)
-                              ? enemyStat(game, ctx.enemy, a.eventEnemyStat)
-                              : 0
-                            : "commitSpent" in a
-                              ? a.commitSpent *
-                                (ctx.source ? (commitSpent.get(game, ctx.source)?.length ?? 0) : 0)
-                              : a.perInvestigator * playerCount(game);
+                      : "add" in a
+                        ? a.add + amt(game, a.to, ctx)
+                        : "base" in a
+                          ? a.base + (checkCondition(game, a.if, ctx) ? a.plus : 0)
+                          : "actionsLeft" in a
+                            ? a.actionsLeft * actionsLeft(game, ctx.you ?? null)
+                            : "eventEnemyStat" in a
+                              ? ctx.enemy && cardIf(game, ctx.enemy)
+                                ? enemyStat(game, ctx.enemy, a.eventEnemyStat)
+                                : 0
+                              : "commitSpent" in a
+                                ? a.commitSpent *
+                                  (ctx.source
+                                    ? (commitSpent.get(game, ctx.source)?.length ?? 0)
+                                    : 0)
+                                : a.perInvestigator * playerCount(game);
   if (a === "failBy") return ctx.failBy ?? 0;
   if (a === "succeedBy") return ctx.succeedBy ?? 0;
   if (a === "X") return ctx.x ?? 0;
@@ -84,6 +88,10 @@ export function amt(game: GameContext, a: Amount, ctx: EffCtx): number {
   if (a === "vengeanceInVictory") return vengeanceInVictory(game);
   if (a === "locationsWithDoom") return locations(game).filter((l) => l.doom > 0).length;
   if (a === "doomOnLocations") return locations(game).reduce((n, l) => n + l.doom, 0);
+  if (a === "doomOnYourLocation") {
+    const loc = ctx.you ? inv(game, ctx.you).location : null;
+    return loc ? (cardIf(game, loc)?.doom ?? 0) : 0;
+  }
   if (a === "yourShroud") {
     const loc = ctx.you ? inv(game, ctx.you).location : null;
     const x = loc ? shroud(game, loc) : 0;

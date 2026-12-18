@@ -227,6 +227,16 @@ function extraCost(game: GameContext, i: InvId, designator: string, action?: Tur
   return n;
 }
 
+/** resources an action costs beyond its own (Circuitous Trail: 3 to investigate or explore there without a compass) */
+function extraResources(game: GameContext, i: InvId, designator: string) {
+  let n = 0;
+  for (const c of [...cardsIn(game, ZONE.Location), ...cardsIn(game, ZONE.Attached)]) {
+    const fn = scriptOf(game.db, c.code)?.extraResourceCost;
+    if (fn) n += fn(game, c.id, i, designator);
+  }
+  return n;
+}
+
 function designatorOf(game: GameContext, a: TurnAction): string {
   switch (a.kind) {
     case "ability": {
@@ -333,6 +343,7 @@ export function legalTurnActions(game: GameContext, i: InvId): ChoiceOption[] {
     const designator = designatorOf(game, a);
     if (cost > actionsFor(game, i, a, designator)) return;
     if (cost > 0 && forbiddenAction(game, i, a, designator)) return;
+    if (extraResources(game, i, designator) > me.resources) return;
     const id = JSON.stringify(a);
     out.push({
       id,
@@ -514,6 +525,14 @@ export const performActionHandler: Handler<"PerformAction"> = (game, step) => {
     }
   });
   addCounter(game, me.id, "actionsLeft", -left);
+  const resources = extraResources(game, i, designator);
+  if (resources > 0) {
+    addCounter(game, me.id, "resources", -resources);
+    emit(game, EVENT.Resource, `${me.name} spends ${resources} resources`, {
+      inv: i,
+      data: { n: resources, lost: true, source: null },
+    });
+  }
   if (cost > 0) noteAction(game, i, designator);
   // an action of the investigator's turn, noted while a hand holds a card that may undo it once it is done (Time Warp)
   const undoable =
@@ -655,6 +674,12 @@ export const enemyPhaseHandler: Handler<"EnemyPhase"> = (game) => {
     { t: STEP.PatrolMoves },
     { t: STEP.HunterMoves },
     win("playerWindow", { phase: "enemy" }),
+    // "when enemies attack during the enemy phase" (Eztli Guardian), while an enemy has such an ability
+    ...(enemies(game).some((e) =>
+      abilitiesOfCard(game, e.id).some((a) => a.trigger === "enemiesAttack"),
+    )
+      ? [win("enemiesAttack", {})]
+      : []),
     { t: STEP.EnemyAttacks },
     { t: STEP.PredatorAttacks },
     win("enemyPhaseEnds", {}),
@@ -807,6 +832,10 @@ export const handlers = {
       if (!gain) return;
     }
     addCounter(game, step.inv, "resources", n);
+    emit(game, EVENT.Resource, `${invName(game, step.inv)} gains ${n} resource(s)`, {
+      inv: step.inv,
+      data: { n },
+    });
   },
   RoundCleanup: (game: GameContext) => roundCleanup(game),
   ReadyAll: (game: GameContext) => readyAll(game),

@@ -327,7 +327,10 @@ export default {
         return;
       }
       flags.servantBeneath.set(game, true);
-      for (const i of activeInvs(game)) addCounter(game, i, "clues", 1);
+      for (const i of activeInvs(game)) {
+        addCounter(game, i, "clues", 1);
+        emit(game, EVENT.Clues, `${invName(game, i)} gains 1 clue`, { inv: i, data: { n: 1 } });
+      }
       toAct(game, id);
     },
     /** Growing Flames: each investigator draws a set-aside Mark of Elokoss and becomes its bearer */

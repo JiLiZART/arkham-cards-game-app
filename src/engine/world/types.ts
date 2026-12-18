@@ -478,7 +478,10 @@ export type Step = { choice?: any } & (
       inv: InvId;
       match: Extract<Effect, { op: "explore" }>["match"];
       drawn: InstId[];
-      ended?: { ok?: boolean; location: InstId | null };
+      /** how it went, where the investigator is, and where they explored from */
+      ended?: { ok?: boolean; location: InstId | null; from?: InstId | null };
+      /** the key of the "when you attempt to explore" window, once opened */
+      would?: string;
     }
   /** `redirect`: the spawn was turned away from `at` (Barricade (3)) and the player chooses where instead */
   /** `asked`: the "would spawn" window was opened, `engage` who it engages as it spawns (if they are still there) */
@@ -740,6 +743,11 @@ export interface CardScript {
     designator: string,
     action?: TurnAction,
   ) => number;
+  /**
+   * additional resources an action costs, for an investigator, while this location (or attachment) is in play: the action
+   * is not offered without them (Circuitous Trail)
+   */
+  extraResourceCost?: (game: GameContext, cardId: InstId, inv: InvId, designator: string) => number;
   /** when doom would be placed while this card is the agenda: true replaces it (Brethren of Ash) */
   wouldPlaceDoom?: (game: GameContext, cardId: InstId, n: number) => boolean;
   /**

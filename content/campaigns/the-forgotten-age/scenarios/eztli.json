@@ -1,0 +1,286 @@
+{
+  "id": "eztli",
+  "name": "The Doom of Eztli",
+  "card": "04054",
+  "intro": "<right><fancy>Wednesday, July 8th, 1925</fancy></right>\nOur runners, José and Maria, returned several days later. They were fully stocked with food, water, aspirin, and weapons. I am curious how deep Alejandro’s connections are in Mexico. For an outcast historian, he was able to secure guns and ammunition faster than I had anticipated. But perhaps it is better if he keeps his sources undisclosed.\nWe ventured once more into the jungle. This time, we were prepared. We had learned from our previous excursion, and we made our way across the river canyon, venturing deeper south than we had dared before. Eventually we reached the ruins Alejandro sought, and soon we will enter what Alejandro believes is the main temple. Strangely, the serpent creatures we encountered earlier didn’t attack in force as we had feared. Could they have fled? Or are they simply lying in wait, preparing to ambush while we sleep at night?",
+  "encounterSets": [
+    "eztli",
+    "agents_of_yig",
+    "venom",
+    "flux",
+    "traps",
+    "ruins",
+    "poison",
+    "chilling_cold"
+  ],
+  "sideDecks": {},
+  "acts": [
+    "04057",
+    "04058",
+    "04059"
+  ],
+  "agendas": [
+    "04055",
+    "04056"
+  ],
+  "setupCards": [],
+  "setup": [
+    {
+      "do": "putIntoPlay",
+      "codes": [
+        "04060"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "replayDoom"
+    },
+    {
+      "do": "startAt",
+      "code": "04060"
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04063",
+        "04064",
+        "04065",
+        "04066",
+        "04067",
+        "04092",
+        "04094",
+        "04088",
+        "04089",
+        "01167"
+      ]
+    },
+    {
+      "do": "setAside",
+      "codes": [
+        "04062",
+        "04068",
+        "04061"
+      ]
+    },
+    {
+      "do": "setAsidePoisoned"
+    }
+  ],
+  "tokens": {
+    "easy": {
+      "skull": {
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "doomOnYourLocation"
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": "X",
+        "x": "locationsWithDoom"
+      },
+      "tablet": {
+        "modifier": "X",
+        "x": "locationsWithDoom"
+      },
+      "elderThing": {
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      }
+    },
+    "standard": {
+      "skull": {
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "doomOnYourLocation"
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": "X",
+        "x": "locationsWithDoom"
+      },
+      "tablet": {
+        "modifier": "X",
+        "x": "locationsWithDoom"
+      },
+      "elderThing": {
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      }
+    },
+    "hard": {
+      "skull": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "doomOnYourLocation"
+          },
+          "modifier": -4
+        }
+      },
+      "cultist": {
+        "modifier": "X",
+        "x": "doomOnLocations"
+      },
+      "tablet": {
+        "modifier": "X",
+        "x": "doomOnLocations"
+      },
+      "elderThing": {
+        "modifier": 0,
+        "revealAnother": true,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      }
+    },
+    "expert": {
+      "skull": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "doomOnYourLocation"
+          },
+          "modifier": -4
+        }
+      },
+      "cultist": {
+        "modifier": "X",
+        "x": "doomOnLocations"
+      },
+      "tablet": {
+        "modifier": "X",
+        "x": "doomOnLocations"
+      },
+      "elderThing": {
+        "modifier": 0,
+        "revealAnother": true,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      }
+    }
+  },
+  "resolutions": {
+    "none": {
+      "title": "No resolution was reached",
+      "text": "",
+      "effects": [
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    },
+    "R1": {
+      "title": "Resolution 1",
+      "text": "(The following is scrawled below the previous journal entry.)\nThe outside of the temple ruins appeared Aztec in origin, but once we breached the interior, it became clear that these buildings had a very different and inhuman origin. The ruins were alive. The grooves in the walls were illuminated as though powered by electricity, and a faint hum of energy reverberated throughout the halls. In spite of the serpent creatures, we were able to reach a hidden passage that led deeper underground.\nIn the central chamber of these underground halls, we found our prize: a steel orb of unknown origin, gently humming and glowing with a dim blue light. It was attached delicately to a bronze frame, appearing almost religious in its significance, and we knew it could not have been made by the Aztecs.\nWith the artifact in tow, we fled the ruins. The building had started to crumble around us, as though the orb was the only thing keeping it standing. Had it been powering the ruins, like a battery? What exactly was this device that the serpents guarded so fervently?\nMaria was waiting for us with the trucks when we finally reached the northern edge of the rainforest. We’re getting the hell out of this serpent-infested jungle while we still can.",
+      "effects": [
+        {
+          "do": "record",
+          "key": "investigatorsRecoveredRelic",
+          "value": true
+        },
+        {
+          "do": "earnCard",
+          "code": "04061",
+          "who": "choice"
+        },
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    },
+    "R2": {
+      "title": "Resolution 2",
+      "text": "(The following is scrawled below the previous journal entry.)\nIt is not in my nature to leave a thing unfinished. For the sake of my fallen comrades, I have taken it upon myself to record the remainder of our expedition in this journal.\nThe others never made it out of the temple. I convinced two of the other members of the expedition, José and Andrea, to venture in after the others…But now I fear a terrible fate has befallen them, as well.\nThankfully, my gambit was worthwhile. While José and Andrea searched for the others, I snuck into the temple and took a different route. Having seen what we have seen, knowing what we know now, I couldn’t have returned to the university without evidence of our discovery. While the serpent creatures were distracted, I was able to reach a hidden passageway that led deeper underground.\nIn the central chamber of these underground halls, I found the device. The orb was made of an unnatural steel, attached delicately to its bronze frame. It pulsed with power in my hands and glowed with a dim blue light. Any fool could tell that it was not made by the Aztecs, but the other members of the expedition could not even begin to understand its true significance. The ruins started to crumble around me as I left, but it mattered not. The relic was all that mattered now.\nWith the artifact in tow, I returned to camp and told the others it was time to depart. Maria was waiting for us with the trucks when we finally reached the northern edge of the jungle. Now we are headed to Texas, where we will cross the border into the United States.\nIt is a shame what happened to the others. Their sacrifice will not be in vain. Now, my work can continue.\n– Alejandro Vela",
+      "effects": [
+        {
+          "do": "record",
+          "key": "alejandroRecoveredRelic",
+          "section": "campaign_notes",
+          "value": true
+        },
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    },
+    "R3": {
+      "title": "Resolution 3",
+      "text": "(The following is scrawled below the previous journal entry.)\nThis was a mistake. This was all a terrible mistake. We escaped the temple with our lives, but not a moment too soon. The ruins were alive. It was as though the walls knew of our intrusion, hated us for our presence. Wanted us out. Wanted us dead.\nWe have gathered outside the temple where José is waiting for us. Alejandro, unwilling to return home empty-handed, wants us to go back inside. We must decide what to do next.",
+      "effects": [
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    }
+  },
+  "i18nId": "eztli",
+  "connections": [],
+  "oneWay": [],
+  "layout": {
+    "04060": [
+      0,
+      1
+    ],
+    "04063": [
+      1,
+      0
+    ],
+    "04064": [
+      1,
+      2
+    ],
+    "04066": [
+      2,
+      0
+    ],
+    "04065": [
+      2,
+      2
+    ],
+    "04067": [
+      3,
+      1
+    ],
+    "04068": [
+      4,
+      1
+    ]
+  }
+}

@@ -8,8 +8,11 @@ import {
   controlled,
   def,
   discard,
+  emit,
+  EVENT,
   type EffCtx,
   type GameContext,
+  invName,
   moveCard,
   queue,
   runScript,
@@ -65,7 +68,13 @@ export default {
         moveCard(game, id, ZONE.Hand);
         return;
       }
-      addCounter(game, run.you, "resources", card(game, id).uses);
+      const n = card(game, id).uses;
+      addCounter(game, run.you, "resources", n);
+      if (n > 0)
+        emit(game, EVENT.Resource, `${invName(game, run.you)} gains ${n} resource(s)`, {
+          inv: run.you,
+          data: { n },
+        });
       discard(game, id);
     },
   },

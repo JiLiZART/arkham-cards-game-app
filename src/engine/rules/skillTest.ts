@@ -23,6 +23,7 @@ import {
   checkCondition,
   controlled,
   enemyStat,
+  gainsKeyword,
   expireMods,
   hasFlag,
   invsAt,
@@ -190,7 +191,16 @@ export function startTest(game: GameContext, o: TestOpts) {
     card: o.target ?? o.source ?? null,
     data: { kind: o.kind, skill: o.skill },
   });
-  push(game, { t: STEP.Test, stage: TEST_STAGE.Commit, asked: [] });
+  // "when you initiate an attack against …" (Brotherhood Cultist): before anything is committed
+  const initiated =
+    o.kind === "fight" &&
+    !!o.target &&
+    abilitiesOf(game, o.target).some((a) => a.trigger === "attackInitiated");
+  push(game, ...(initiated ? [win("attackInitiated", { inv: o.inv, enemy: o.target! })] : []), {
+    t: STEP.Test,
+    stage: TEST_STAGE.Commit,
+    asked: [],
+  });
 }
 
 const test = (game: GameContext) => {
@@ -1278,7 +1288,7 @@ function kindResultStage(game: GameContext, step: Extract<Step, { t: "Test" }>) 
       const e = cardOfIf(game.s, t.target);
       if (e?.zone === "enemy") {
         if (!t.evadeNoExhaust) exhaustEnemy(game, e.id);
-        setEngaged(game, e.id, null);
+        if (!hasFlag(game, t.inv, "cannotDisengage")) setEngaged(game, e.id, null);
         // "until the end of your turn, that enemy cannot engage you" (Stealth)
         if (t.noEngageAfterEvade) noEngage.set(game, [e.id, t.inv], game.s.counters.turn);
         emit(game, EVENT.Evade, `${invName(game, t.inv)} evades ${def(game, t.target).name}`, {
@@ -1322,10 +1332,11 @@ function kindResultStage(game: GameContext, step: Extract<Step, { t: "Test" }>) 
     const kw = t.kind === "fight" ? "retaliate" : "alert";
     // an attack can give the enemy Retaliate (Knuckleduster) or ignore it (.45 Automatic 2)
     const has =
-      kw === "retaliate" && t.retaliate
-        ? t.retaliate === "gain"
-        : def(game, t.target).keywords.includes(kw);
-    if (e?.zone === "enemy" && !e.exhausted && has) {
+      kw === "retaliate" && t.retaliate ? t.retaliate === "gain" : gainsKeyword(game, t.target, kw);
+    // an exhausted enemy doesn't retaliate, unless its card says so (Harbinger of Valusia)
+    const ready =
+      !e?.exhausted || (kw === "retaliate" && hasFlag(game, t.target, "retaliatesWhileExhausted"));
+    if (e?.zone === "enemy" && ready && has) {
       emit(
         game,
         kw,

@@ -22,6 +22,7 @@ import {
   enemies,
   enemiesAt,
   findByCode,
+  hasFlag,
   isElite,
   locationByName,
   matchesFilter,
@@ -47,6 +48,7 @@ function disengageAllEffect(game: GameContext, run: EffectRun<EffectOf<"disengag
   const { you } = run;
   const e = run.effect;
 
+  if (hasFlag(game, you, "cannotDisengage")) return;
   for (const en of enemies(game)) {
     if (en.engagedWith === you && !(e.nonTrait && def(game, en.id).traits.includes(e.nonTrait)))
       setEngaged(game, en.id, null);

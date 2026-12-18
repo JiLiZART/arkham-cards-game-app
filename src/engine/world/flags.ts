@@ -116,6 +116,10 @@ export const rememberedFact = family<true>("fact");
 // ---------- about an enemy and an investigator ----------
 /** the round the enemy last attacked the investigator */
 export const attacked = family<number, readonly [InstId, InvId]>("attacked", "attacked");
+/** the clues an investigator discovered at a location in a round, counted while a cap applies (Deep Dark) */
+export const discoveredAt = family<{ round: number; n: number }, readonly [InvId, InstId]>(
+  "discoveredAt",
+);
 /** the round in which the enemy can't attack the investigator */
 export const noAttack = family<number, readonly [InstId, InvId]>("noAttack", "noAttack");
 
@@ -171,12 +175,23 @@ export const servantBeneath = global<true>("servantBeneath");
 export const devourer = global<true>("devourer");
 /** chaos tokens added "for the remainder of the campaign": the campaign's bag gains them as the scenario ends */
 export const campaignTokens = global<ChaosToken[]>("campaignTokens");
+/** Vengeance X a card gained in play ("place this act in the victory display. It gains Vengeance 1": Into the Ruins) */
+export const gainedVengeance = family<number, InstId>("gainedVengeance");
+/**
+ * The locations in a straight line, left to right, each connected only to its neighbours, every other connection
+ * ignored until the scenario's end (The Doom of Eztli's act 2 back, The Relic)
+ */
+export const locationLine = global<InstId[]>("locationLine");
+/** cards a scenario names and remembers (Threads of Fate: the enemy holding the Relic of Ages, "Ichtaca's prey") */
+export const namedCards = family<InstId[]>("namedCards");
 /** a named scenario counter (The Depths of Yoth's depth level, Bad Blood's memories) */
 export const scenarioCounter = family<number>("counter");
 /** the campaign's supplies, copied in at setup and written back at the end (ADR-0053) */
 export const supplies = global<SupplyTable>("supplies");
 /** the location the investigators started the scenario at, for `distanceFromStart` (The Pallid Mask's setup sets it) */
 export const startLocation = global<InstId>("startLocation");
+/** the encounter card an exploration drew, while it resolves (Pitfall: "if it was drawn from the exploration deck") */
+export const fromExploration = global<InstId>("fromExploration");
 /** The Pallid Mask's Catacombs deck, top card first: set-aside locations put into play from the top as Catacombs reveal */
 export const catacombs = global<InstId[]>("catacombs");
 /** per card in play: the base skills its controller has raised to a value while it stays (The Red-Gloved Man) */

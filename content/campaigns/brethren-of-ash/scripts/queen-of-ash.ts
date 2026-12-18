@@ -132,7 +132,10 @@ export default {
     setup(game: GameContext) {
       addChaosTokens(game, BAG[difficultyOf(game)]);
       if (campaignLogOf(game).scoured_arkham_for_answers)
-        for (const i of turnOrder(game)) addCounter(game, i, "clues", 1);
+        for (const i of turnOrder(game)) {
+          addCounter(game, i, "clues", 1);
+          emit(game, EVENT.Clues, `${inv(game, i).name} gains 1 clue`, { inv: i, data: { n: 1 } });
+        }
       if (campaignLogOf(game).stirred_up_trouble) {
         // the cult has heard of your violence: 1 Cultist per investigator, each at a different Sewer Tunnels
         const cultists = allCards(game)

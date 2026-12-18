@@ -115,6 +115,8 @@ describe("the Dunwich investigators", () => {
     const before = inv(gOf(r), JENNY).resources;
     r = inject(r, () => {}, { t: STEP.GainResource, inv: JENNY });
     expect(inv(gOf(r), JENNY).resources).toBe(before + 2);
+    // the upkeep income is told in the feed like any other gain
+    expect(r.state.log.at(-1)).toMatchObject({ type: "resource", inv: JENNY, data: { n: 2 } });
     r = effect(r, JENNY, { op: "skillTest", skill: "willpower", difficulty: 1 });
     expect(tokenMods(r)).toEqual([before + 2]);
   });

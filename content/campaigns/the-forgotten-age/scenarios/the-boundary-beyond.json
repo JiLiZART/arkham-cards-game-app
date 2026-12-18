@@ -8,99 +8,322 @@
     "flux",
     "poison",
     "pnakotic_brotherhood",
+    "pentagram",
+    "venom",
     "guardians_of_time"
   ],
   "sideDecks": {},
   "acts": [
     "04165",
-    "04166",
-    "04167"
+    "04166"
   ],
   "agendas": [
     "04162",
-    "04163",
-    "04164"
+    "04163"
   ],
   "setupCards": [],
   "setup": [
     {
       "do": "putIntoPlay",
       "codes": [
-        "04168",
-        "04170",
-        "04173",
-        "04171",
         "04169",
-        "04172"
+        "04171",
+        "04168",
+        "04172",
+        "04170",
+        "04173"
+      ]
+    },
+    {
+      "do": "startAt",
+      "code": "04171",
+      "when": {
+        "not": {
+          "logHas": "tbbStartAtCoyoacan"
+        }
+      }
+    },
+    {
+      "do": "startAt",
+      "code": "04173",
+      "when": {
+        "logHas": "tbbStartAtCoyoacan"
+      }
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04174",
+        "04175",
+        "04176",
+        "04177",
+        "04178",
+        "04179",
+        "04180",
+        "04181",
+        "04182",
+        "04183",
+        "04184",
+        "04185",
+        "04189",
+        "04190",
+        "04090",
+        "04091"
       ]
     },
     {
       "do": "setAside",
       "codes": [
-        "04186",
-        "04102"
+        "04186"
       ]
     },
     {
-      "do": "startAt",
-      "code": "04171"
+      "do": "script",
+      "fn": "setAsideFinale"
+    },
+    {
+      "do": "setAsidePoisoned"
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "pentagram"
+      ],
+      "when": {
+        "not": {
+          "bagHas": {
+            "token": "cultist",
+            "min": 2
+          }
+        }
+      }
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "venom"
+      ],
+      "when": {
+        "not": {
+          "bagHas": {
+            "token": "tablet",
+            "min": 2
+          }
+        }
+      }
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "pnakotic_brotherhood"
+      ],
+      "when": {
+        "not": {
+          "any": [
+            {
+              "bagHas": {
+                "token": "cultist",
+                "min": 2
+              }
+            },
+            {
+              "not": {
+                "bagHas": {
+                  "token": "tablet",
+                  "min": 2
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "guardians_of_time"
+      ],
+      "when": {
+        "not": {
+          "any": [
+            {
+              "bagHas": {
+                "token": "tablet",
+                "min": 2
+              }
+            },
+            {
+              "not": {
+                "bagHas": {
+                  "token": "cultist",
+                  "min": 2
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -3
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnACultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -3
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnACultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "serpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnEachCultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "eachSerpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "atAncient"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnEachCultist"
+          }
+        ]
       },
       "tablet": {
-        "modifier": -2
+        "modifier": 0,
+        "revealAnother": true,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "eachSerpentHereAttacks"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "clueOnNearestAncient"
+          }
+        ]
       }
     }
   },
@@ -117,9 +340,12 @@
         },
         {
           "do": "xp",
-          "victory": true,
           "bonus": 0,
-          "who": "each"
+          "who": "each",
+          "fromCount": {
+            "id": "pathsKnown",
+            "section": "campaign_notes"
+          }
         }
       ]
     },
@@ -135,9 +361,12 @@
         },
         {
           "do": "xp",
-          "victory": true,
           "bonus": 0,
-          "who": "each"
+          "who": "each",
+          "fromCount": {
+            "id": "pathsKnown",
+            "section": "campaign_notes"
+          }
         }
       ]
     },
@@ -153,9 +382,12 @@
         },
         {
           "do": "xp",
-          "victory": true,
           "bonus": 0,
-          "who": "each"
+          "who": "each",
+          "fromCount": {
+            "id": "pathsKnown",
+            "section": "campaign_notes"
+          }
         }
       ]
     }
@@ -165,27 +397,27 @@
   "oneWay": [],
   "layout": {
     "04168": [
-      3,
+      1,
       0
+    ],
+    "04173": [
+      1,
+      1
     ],
     "04170": [
       0,
       1
     ],
-    "04173": [
+    "04171": [
       2,
       1
     ],
-    "04171": [
-      4,
-      1
-    ],
     "04169": [
-      6,
+      3,
       1
     ],
     "04172": [
-      3,
+      2,
       2
     ]
   }

@@ -1,0 +1,431 @@
+{
+  "id": "threads-of-fate",
+  "name": "Threads of Fate",
+  "card": "04113",
+  "intro": "The night passes with Ichtaca resting in your living room. You get no sleep for the remainder of the night, your thoughts drifting between concern and disbelief. Her story is preposterous, but you feel compelled to believe it nonetheless. You’ve known that the relic from the Eztli ruins had some deeper purpose ever since you first laid eyes on it. When you emerge from your bedroom the next morning, your uninvited guest is sitting at your dining-room table, arms crossed tightly across her chest. Her piercing eyes trace your every move like a bird watching its prey. No pleasantries are exchanged. “Where is the relic now?” Ichtaca asks impatiently. “Where have you brought it?” You explain that it is safe, in good hands. She shakes her head, her knuckles white with frustration. “I assure you it is not.”",
+  "encounterSets": [
+    "threads_of_fate",
+    "pnakotic_brotherhood",
+    "arkham",
+    "locked_doors",
+    "nightgaunts",
+    "pentagram"
+  ],
+  "sideDecks": {},
+  "acts": {
+    "a": [
+      {
+        "oneOf": [
+          "04117a",
+          "04118a"
+        ],
+        "when": {
+          "not": {
+            "logHas": "gaveRelicToHarlan"
+          }
+        }
+      },
+      {
+        "oneOf": [
+          "04119",
+          "04121"
+        ],
+        "when": {
+          "not": {
+            "logHas": "gaveRelicToHarlan"
+          }
+        }
+      },
+      "04123"
+    ],
+    "c": [
+      {
+        "oneOf": [
+          "04125a",
+          "04126a"
+        ],
+        "when": {
+          "not": {
+            "logHas": "wentToPolice"
+          }
+        }
+      },
+      {
+        "oneOf": [
+          "04129",
+          "04127"
+        ],
+        "when": {
+          "not": {
+            "logHas": "wentToPolice"
+          }
+        }
+      },
+      "04131"
+    ],
+    "e": [
+      {
+        "oneOf": [
+          "04133a",
+          "04134a"
+        ],
+        "when": {
+          "not": {
+            "logHas": "listenedToIchtaca"
+          }
+        }
+      },
+      {
+        "oneOf": [
+          "04135",
+          "04137a"
+        ],
+        "when": {
+          "not": {
+            "logHas": "listenedToIchtaca"
+          }
+        }
+      },
+      "04139"
+    ]
+  },
+  "agendas": [
+    "04114",
+    "04115",
+    "04116"
+  ],
+  "setupCards": [],
+  "setup": [
+    {
+      "do": "remove",
+      "codes": [
+        "01120",
+        "01121a",
+        "01121b",
+        "01122",
+        "01123",
+        "01124",
+        "01126",
+        "01127",
+        "01128",
+        "01131",
+        "01133"
+      ]
+    },
+    {
+      "do": "putIntoPlay",
+      "codes": [
+        "01134",
+        "01130",
+        "01132",
+        "01129",
+        "01125",
+        "04142",
+        "04141"
+      ]
+    },
+    {
+      "do": "setAside",
+      "codes": [
+        "04143",
+        "04147",
+        "04148"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "setAsideRelicAndAlejandro"
+    },
+    {
+      "do": "script",
+      "fn": "actVersions"
+    },
+    {
+      "do": "startAt",
+      "code": "01125"
+    }
+  ],
+  "tokens": {
+    "easy": {
+      "skull": {
+        "modifier": "X",
+        "x": "highestDoomOnCultist"
+      },
+      "cultist": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
+      },
+      "tablet": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
+      }
+    },
+    "standard": {
+      "skull": {
+        "modifier": "X",
+        "x": "highestDoomOnCultist"
+      },
+      "cultist": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
+      },
+      "tablet": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
+      }
+    },
+    "hard": {
+      "skull": {
+        "modifier": "X",
+        "x": "totalDoomInPlay"
+      },
+      "cultist": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
+      },
+      "tablet": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
+      },
+      "elderThing": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
+      }
+    },
+    "expert": {
+      "skull": {
+        "modifier": "X",
+        "x": "totalDoomInPlay"
+      },
+      "cultist": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
+      },
+      "tablet": {
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
+      },
+      "elderThing": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
+      }
+    }
+  },
+  "resolutions": {
+    "none": {
+      "title": "No resolution was reached",
+      "text": "Each investigator resigned or was defeated",
+      "effects": [
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    },
+    "R1": {
+      "title": "Resolution 1",
+      "text": "You arrive back at your house and take stock of the situation. Your investigation throughout the city has uncovered the existence of a secret cabal within Arkham. From what you can tell, they call themselves the Brotherhood, and they seem to know more about the Eztli relic and Alejandro’s previous expedition than even you do. Their methods are secret and furtive, and their motives elude you still. However, one piece of vital information has come to light.\n“They seek a place known as the Nexus of N’kai,” Ichtaca claims. A map of Central America lies on the table before you, marked with the previous expedition’s trail. “I have heard of this place, but its exact location is not known to me.” Once again, your mysterious guide appears to know more than she lets on.\nWith no other leads to follow, you are left with no choice. Once more you must journey into uncharted territory in search of answers…but will anyone return this time?",
+      "effects": [
+        {
+          "do": "earnCard",
+          "code": "04148",
+          "who": "lead"
+        },
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    }
+  },
+  "i18nId": "threads_of_fate",
+  "connections": [
+    [
+      "04142",
+      "01134"
+    ],
+    [
+      "01134",
+      "01130"
+    ],
+    [
+      "01130",
+      "01132"
+    ],
+    [
+      "01132",
+      "04141"
+    ],
+    [
+      "01134",
+      "01129"
+    ],
+    [
+      "01129",
+      "01125"
+    ],
+    [
+      "01132",
+      "01125"
+    ],
+    [
+      "04143",
+      "01130"
+    ],
+    [
+      "04126b",
+      "01132"
+    ],
+    [
+      "04128b",
+      "01134"
+    ],
+    [
+      "04117b",
+      "01129"
+    ],
+    [
+      "04133b",
+      "01125"
+    ]
+  ],
+  "oneWay": [],
+  "layout": {
+    "04142": [
+      0,
+      1
+    ],
+    "01134": [
+      2,
+      1
+    ],
+    "01130": [
+      4,
+      1
+    ],
+    "01132": [
+      6,
+      1
+    ],
+    "04141": [
+      8,
+      1
+    ],
+    "01129": [
+      3,
+      2
+    ],
+    "01125": [
+      5,
+      2
+    ],
+    "04143": [
+      4,
+      0
+    ],
+    "04128b": [
+      1,
+      0
+    ],
+    "04126b": [
+      7,
+      2
+    ],
+    "04117b": [
+      3,
+      3
+    ],
+    "04133b": [
+      5,
+      3
+    ]
+  }
+}

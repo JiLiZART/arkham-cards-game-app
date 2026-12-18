@@ -65,58 +65,150 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "highestDoomOnCultist"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "highestDoomOnCultist"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "totalDoomInPlay"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "totalDoomInPlay"
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "cultistToken"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "tabletToken"
+            }
+          ]
+        }
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "loseClue"
+          }
+        ]
       }
     }
   },

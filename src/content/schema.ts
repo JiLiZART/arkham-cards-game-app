@@ -103,6 +103,8 @@ export const Amount = z.union([
     /** the locations in play with doom on them, and the doom on locations (The Forgotten Age) */
     "locationsWithDoom",
     "doomOnLocations",
+    /** the doom on your location (Final Mistake) */
+    "doomOnYourLocation",
   ]),
   z.object({ perInvestigator: z.number() }),
   /** the tokens on the source card itself */
@@ -146,6 +148,18 @@ export const Amount = z.union([
     .object({
       atMost: z.number(),
       of: z.union([z.number(), z.enum(["failBy", "succeedBy", "X"])]),
+    })
+    .strict(),
+  /** a number plus an amount the game counts (Curse of Yig: "(2), +1 difficulty for each vengeance point") */
+  z
+    .object({
+      add: z.number(),
+      to: z.enum([
+        "vengeanceInVictory",
+        "doomOnYourLocation",
+        "locationsWithDoom",
+        "doomOnLocations",
+      ]),
     })
     .strict(),
   /** one per `per` points of another amount, rounded down (Archaic Glyphs: "for every 2 points you succeed by") */
@@ -251,6 +265,8 @@ export const ModStat = z.enum([
   "difficulty",
   /** charges an asset with "uses (charges)" enters play with beyond its printed count (Akachi Onyele) */
   "extraCharges",
+  /** on an agenda: its doom threshold (Something Stirs…: "+1 [per_investigator] doom threshold"; Conspiracy of Blood: −1) */
+  "doomThreshold",
 ]);
 export type ModStat = z.infer<typeof ModStat>;
 
@@ -342,6 +358,12 @@ export const ModFlag = z.enum([
   "cannotExplore",
   /** on a card in play: its vengeance counts as if it were in the victory display (Underground Ruins, while the condition holds) */
   "consideredInVictory",
+  /** the investigator discovers no more than 1 clue from each location each round (Deep Dark) */
+  "oneCluePerLocationPerRound",
+  /** the investigator can't disengage from enemies: an evasion exhausts the enemy and leaves it engaged (Entombed) */
+  "cannotDisengage",
+  /** on an enemy: it makes no attacks (Search for the Ruins: "Each Eztli Guardian enemy cannot attack") */
+  "cannotMakeAttacks",
   /** on an enemy: its attacks can't be cancelled (Sebastien Moreau) */
   "attacksCannotBeCancelled",
   /** the investigator can't trigger [fast] abilities (Whispers in Your Head (Anxiety)) */
@@ -367,6 +389,8 @@ export const ModFlag = z.enum([
   /** on a location: each investigator there is as if at a copy of their own: no one commits to another's test there
    * (Recesses of Your Own Mind) */
   "separateCopies",
+  /** on an enemy: it retaliates even while exhausted (Harbinger of Valusia) */
+  "retaliatesWhileExhausted",
 ]);
 export type ModFlag = z.infer<typeof ModFlag>;
 
@@ -1097,7 +1121,11 @@ export type Effect =
    * Explore (ADR-0052): draw from the exploration deck until a location matching (connected to yours by its symbols,
    * with a trait, or any) or an encounter card is drawn
    */
-  | { op: "explore"; match: { connecting: true } | { trait: string } | { any: true } }
+  /** `stack`: a location with the same symbol as yours, placed on top of it, taking its place (The Boundary Beyond) */
+  | {
+      op: "explore";
+      match: { connecting: true } | { trait: string } | { any: true } | { stack: true };
+    }
   /**
    * look at the top cards of the exploration deck: `reorder` puts 1 on the bottom and the others on top in any order
    * (Expedition Camp); `discardTreacheries` discards the treacheries among them and shuffles the deck (Entryway)
@@ -1677,6 +1705,7 @@ export const Effect: z.ZodType<Effect> = z.lazy(() =>
           z.object({ connecting: z.literal(true) }).strict(),
           z.object({ trait: z.string() }).strict(),
           z.object({ any: z.literal(true) }).strict(),
+          z.object({ stack: z.literal(true) }).strict(),
         ]),
       })
       .strict(),
@@ -2127,6 +2156,12 @@ export const TRIGGERS = [
   "enterLocation",
   /** after an investigator explores: `ok` true, false, or absent (the deck ran out); `location` the new one or theirs */
   "explored",
+  /** an investigator initiates an attack against an enemy (`inv`, `enemy`), before committing (Brotherhood Cultist) */
+  "attackInitiated",
+  /** the enemies are about to attack in the enemy phase, after the hunters moved (Eztli Guardian) */
+  "enemiesAttack",
+  /** an investigator attempts to explore (`inv`, `location`: theirs, `key`: cancelling it cancels the exploration): Rope Bridge */
+  "wouldExplore",
   /** a location's "after you reveal this location", after its clues are placed */
   "revealed",
   /** before an investigator or an enemy is defeated: a replacement cancels it (`cancel`) and does something else */
@@ -2320,6 +2355,8 @@ export type Spawn =
       /** `investigators`: measured from the nearest investigator ("Location farthest from all investigators") */
       to?: "you" | "investigators" | { code: string } | { trait: string };
       unrevealed?: "ifAble";
+      /** of the candidates, those of this trait if there are any (Eztli Guardian: "[[Ancient]], if able") */
+      traitIfAble?: string;
       or?: Spawn[];
     };
 export const Spawn: z.ZodType<Spawn> = z.lazy(() =>
@@ -2346,6 +2383,7 @@ export const Spawn: z.ZodType<Spawn> = z.lazy(() =>
           ])
           .optional(),
         unrevealed: z.literal("ifAble").optional(),
+        traitIfAble: z.string().optional(),
         or: z.array(Spawn).optional(),
       })
       .strict(),
@@ -2503,6 +2541,8 @@ export const CardDef = z
     actAdvance: z.enum([EVENT.Turn, "script"]).optional(),
     /** only the investigators at a location of this name may spend the clues to advance this act (Saracenic Script) */
     actSpendAt: z.string().optional(),
+    /** and only once no clues remain on that location (The Cave of Darkness: "no clues remaining on the Black Cave") */
+    actSpendAtCleared: z.literal(true).optional(),
     /** clues the group spends, per investigator, to enter it while unrevealed (Underground Cistern) */
     enterCluesPerInvestigator: z.number().optional(),
     /** only the investigators at the location moved from spend those clues (Abbey Church: "investigators at Broken Steps") */
@@ -2660,7 +2700,9 @@ export type LogCondition =
   | { playersAtLeast: number }
   | { logCount: { key: string; min?: number; max?: number } }
   /** one count of the log against another, `a` `op` `b` (Conviction against Doubt: A Phantom of Truth, Dim Carcosa) */
-  | { logCompare: { a: string; b: string; op: "gt" | "gte" | "lt" | "lte" | "eq" } };
+  | { logCompare: { a: string; b: string; op: "gt" | "gte" | "lt" | "lte" | "eq" } }
+  /** the chaos bag the scenario starts with holds at least `min` of this token (The Boundary Beyond's encounter sets) */
+  | { bagHas: { token: ChaosToken; min: number } };
 export const LogCondition: z.ZodType<LogCondition> = z.lazy(() =>
   z.union([
     z.object({ logHas: z.string() }).strict(),
@@ -2686,6 +2728,11 @@ export const LogCondition: z.ZodType<LogCondition> = z.lazy(() =>
             op: z.enum(["gt", "gte", "lt", "lte", "eq"]),
           })
           .strict(),
+      })
+      .strict(),
+    z
+      .object({
+        bagHas: z.object({ token: ChaosToken, min: z.number().int().positive() }).strict(),
       })
       .strict(),
   ]),
@@ -2787,6 +2834,15 @@ export const SetupStep = z.discriminatedUnion("do", [
     })
     .strict(),
   z.object({ do: z.literal("startAt"), code: z.string(), when: LogCondition.optional() }).strict(),
+  /** every card of these encounter sets still in the encounter deck or set aside leaves the game (a set the guide
+   * gathers only under a condition: The Boundary Beyond's sets by the chaos bag) */
+  z
+    .object({
+      do: z.literal("removeSets"),
+      sets: z.array(z.string()).min(1),
+      when: LogCondition.optional(),
+    })
+    .strict(),
   z
     .object({
       do: z.literal(EVENT.Spawn),

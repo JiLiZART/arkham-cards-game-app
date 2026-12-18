@@ -6,16 +6,26 @@
   "cultists": "cult_of_umordoth",
   "decay": "decay_and_filth",
   "essex_county_express": "the_essex_county_express",
+  "eztli": "the_doom_of_eztli",
   "flood": "the_flood_below",
+  "flux": "temporal_flux",
+  "heart_of_the_elders_part_1": "heart_of_the_elders",
+  "heart_of_the_elders_part_2": "heart_of_the_elders",
   "pentagram": "dark_cult",
+  "pillars_of_judgment": "pillars_of_judgement",
   "return_to_a_phantom_of_truth": "a_phantom_of_truth",
   "return_to_essex_county_express": "return_to_the_essex_county_express",
   "return_to_extracurricular_activity": "return_to_extracurricular_activities",
+  "ruins": "forgotten_ruins",
   "stranger": "the_stranger",
   "tentacles": "the_devourer_below",
+  "the_city_of_archives": "city_of_archives",
   "the_midnight_masks": "midnight_masks",
   "torch": "the_gathering",
-  "vortex": "the_vortex_above"
+  "traps": "deadly_traps",
+  "venom": "yigs_venom",
+  "vortex": "the_vortex_above",
+  "wilds": "the_untamed_wilds"
  },
  "symbols": {
   "a_light_in_the_fog": {
@@ -670,6 +680,10 @@
    "file": "extracurricular_activity.svg",
    "set": "extra"
   },
+  "eztli": {
+   "file": "the_doom_of_eztli.svg",
+   "set": "extra"
+  },
   "fatal_mirage": {
    "file": "fatal_mirage.svg",
    "set": "extra"
@@ -708,6 +722,10 @@
   },
   "flood": {
    "file": "the_flood_below.svg",
+   "set": "extra"
+  },
+  "flux": {
+   "file": "temporal_flux.svg",
    "set": "extra"
   },
   "flying_terrors": {
@@ -1314,6 +1332,10 @@
    "file": "pilgrims.svg",
    "set": "extra"
   },
+  "pillars_of_judgment": {
+   "file": "pillars_of_judgement.svg",
+   "set": "extra"
+  },
   "plan_in_shambles": {
    "file": "plan_in_shambles.svg",
    "set": "standalone"
@@ -1581,6 +1603,10 @@
   "roulette": {
    "file": "roulette.svg",
    "set": "standalone"
+  },
+  "ruins": {
+   "file": "forgotten_ruins.svg",
+   "set": "extra"
   },
   "sands_of_egypt": {
    "file": "sands_of_egypt.svg",
@@ -1976,6 +2002,10 @@
   },
   "the_boundary_beyond": {
    "file": "the_boundary_beyond.svg",
+   "set": "extra"
+  },
+  "the_city_of_archives": {
+   "file": "city_of_archives.svg",
    "set": "extra"
   },
   "the_crash": {
@@ -2406,6 +2436,10 @@
    "file": "trapped_spirits.svg",
    "set": "extra"
   },
+  "traps": {
+   "file": "deadly_traps.svg",
+   "set": "extra"
+  },
   "tunguska": {
    "file": "tunguska.svg",
    "set": "extra"
@@ -2445,6 +2479,10 @@
   "venice": {
    "file": "venice.svg",
    "set": "standalone"
+  },
+  "venom": {
+   "file": "yigs_venom.svg",
+   "set": "extra"
   },
   "venomous_hate": {
    "file": "venomous_hate.svg",
@@ -2517,6 +2555,10 @@
   "wild_beasts": {
    "file": "wild_beasts.svg",
    "set": "standalone"
+  },
+  "wilds": {
+   "file": "the_untamed_wilds.svg",
+   "set": "extra"
   },
   "willpower": {
    "file": "willpower.svg",

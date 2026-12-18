@@ -1118,7 +1118,11 @@
           "do": "xp",
           "bonus": 0,
           "who": "each",
-          "victory": true
+          "victory": false,
+          "fromCount": {
+            "id": "threadsAct1Completed",
+            "section": "hidden"
+          }
         }
       ]
     },
@@ -1377,7 +1381,14 @@
         {
           "id": "police",
           "text": "If you wish to go to the police to inform them about Alejandro’s disappearance.",
-          "effects": [],
+          "effects": [
+            {
+              "do": "record",
+              "key": "wentToPolice",
+              "section": "hidden",
+              "value": true
+            }
+          ],
           "steps": [
             "threads-of-fate:go_to_police:text"
           ]

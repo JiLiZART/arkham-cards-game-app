@@ -1,5 +1,6 @@
 import {
   aside as asideFlag,
+  discoveredAt,
   dying,
   extraClues,
   killed as killedFlag,
@@ -27,6 +28,7 @@ import {
   modsFor,
   spendableGroupClues,
   isHidden,
+  POISONED,
 } from "../queries";
 import {
   activeInvestigator,
@@ -529,6 +531,8 @@ export const defeatedHandler: Handler<"Defeated"> = (game, step) => {
   else if (leadInvestigator(game) === step.inv) push(game, { t: STEP.ChooseLead });
   // cards leave play: owned cards out of the game, encounter cards to encounter discard
   for (const c of allCards(game)) {
+    // a Poisoned weakness stays with them: it goes into their deck as the scenario ends (The Forgotten Age)
+    if (c.code === POISONED && c.zone === ZONE.Threat && c.controller === step.inv) continue;
     if (c.owner === step.inv && c.zone !== "removed" && c.zone !== "investigator")
       moveCard(game, c.id, ZONE.Removed);
     else if (!c.owner && c.controller === step.inv && (c.zone === "threat" || c.zone === "play"))
@@ -741,7 +745,13 @@ export function checkEngagement(game: GameContext, i: InvId) {
 export const discoverCluesHandler: Handler<"DiscoverClues"> = (game, step) => {
   const loc = card(game, step.location);
   const n = Math.min(step.n, loc.clues);
-  if (n <= 0 || hasFlag(game, step.inv, "cannotDiscoverClues")) return;
+  // the investigator can't, or no clue can be discovered from the location (Padma Amrita: each Ancient location)
+  if (
+    n <= 0 ||
+    hasFlag(game, step.inv, "cannotDiscoverClues") ||
+    hasFlag(game, step.location, "cannotDiscoverClues")
+  )
+    return;
   // "you cannot discover clues here except by investigating" (Schoolhouse)
   const t = currentTest(game);
   if (
@@ -767,7 +777,15 @@ export const gainCluesHandler: Handler<"GainClues"> = (game, step) => {
   if (isCancelled(game, step.key)) return;
   const loc = card(game, step.location);
   // more than it said, added in its window (Newspaper 2)
-  const n = Math.min(step.n + (extraClues.take(game, step.key) ?? 0), loc.clues);
+  let n = Math.min(step.n + (extraClues.take(game, step.key) ?? 0), loc.clues);
+  // "no more than 1 clue may be discovered from each location by each investigator each round" (Deep Dark)
+  if (hasFlag(game, step.inv, "oneCluePerLocationPerRound")) {
+    const round = currentRound(game);
+    const prev = discoveredAt.get(game, [step.inv, loc.id]);
+    const already = prev?.round === round ? prev.n : 0;
+    n = Math.min(n, Math.max(0, 1 - already));
+    discoveredAt.set(game, [step.inv, loc.id], { round, n: already + n });
+  }
   addCounter(game, loc.id, "clues", -n);
   addCounter(game, step.inv, "clues", n);
   if (n > 0)

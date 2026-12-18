@@ -1,0 +1,326 @@
+{
+  "id": "heart-of-the-elders-part-1",
+  "name": "Heart of the Elders, Part 1",
+  "card": "04205",
+  "intro": "It has been several days since your party ventured forth into the rainforest once more, and each day, the hazards you face grow more dangerous and frequent. Securing enough food and supplies for the journey is a constant struggle, and you are harrassed at every turn by the jungle’s inhabitants. Fortunately, you have seen no sign yet of the serpent people who attacked the previous expedition, but you’re positive they are out there. Watching. Waiting.\nOn the morning of the sixth day, you find the entrance. It is a huge cave opening, partially obscured by trees, brush, and vines. You nearly missed the great cavern maw altogether, despite its enormity. Surrounding the cavern’s entrance are six stone pillars, each covered in strange grooves and carvings that glow with a dim red hue. Perhaps one of your guides will understand what this means?",
+  "encounterSets": [
+    "pillars_of_judgment",
+    "heart_of_the_elders",
+    "rainforest",
+    "serpents",
+    "expedition",
+    "poison"
+  ],
+  "sideDecks": {},
+  "acts": [
+    "04209",
+    "04210"
+  ],
+  "agendas": [
+    "04207",
+    "04208"
+  ],
+  "setupCards": [],
+  "setup": [
+    {
+      "do": "putIntoPlay",
+      "codes": [
+        "04206"
+      ]
+    },
+    {
+      "do": "startAt",
+      "code": "04206"
+    },
+    {
+      "do": "setAside",
+      "codes": [
+        "04209b"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "pillarsKnown"
+    },
+    {
+      "do": "script",
+      "fn": "replayAfterAct2",
+      "when": {
+        "logHas": "hoteReachedAct2"
+      }
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04069",
+        "04070",
+        "04071",
+        "04072",
+        "04073",
+        "04217",
+        "04215",
+        "04221",
+        "04081",
+        "04082"
+      ],
+      "pick": [
+        {
+          "from": [
+            "04074",
+            "04075",
+            "04218"
+          ],
+          "count": 1,
+          "rest": "remove"
+        }
+      ],
+      "when": {
+        "not": {
+          "logHas": "mappedWayForward"
+        }
+      }
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04069",
+        "04070",
+        "04071",
+        "04072",
+        "04073",
+        "04217",
+        "04215",
+        "04221",
+        "04081",
+        "04082"
+      ],
+      "when": {
+        "logHas": "mappedWayForward"
+      }
+    },
+    {
+      "do": "chooseRandom",
+      "from": [
+        "04074",
+        "04075",
+        "04218"
+      ],
+      "n": 1,
+      "then": "putIntoPlay",
+      "rest": "remove",
+      "when": {
+        "logHas": "mappedWayForward"
+      }
+    },
+    {
+      "do": "setAsidePoisoned"
+    }
+  ],
+  "tokens": {
+    "easy": {
+      "skull": {
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "yourLocationIs": {
+              "trait": "Cave"
+            }
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      },
+      "tablet": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
+      },
+      "elderThing": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "standard": {
+      "skull": {
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "yourLocationIs": {
+              "trait": "Cave"
+            }
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      },
+      "tablet": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
+      },
+      "elderThing": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "hard": {
+      "skull": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "yourLocationIs": {
+              "trait": "Cave"
+            }
+          },
+          "modifier": -4
+        }
+      },
+      "cultist": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      },
+      "tablet": {
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
+      },
+      "elderThing": {
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    "expert": {
+      "skull": {
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "yourLocationIs": {
+              "trait": "Cave"
+            }
+          },
+          "modifier": -4
+        }
+      },
+      "cultist": {
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
+      },
+      "tablet": {
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
+      },
+      "elderThing": {
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "takeHorror",
+            "amount": 1
+          }
+        ]
+      }
+    }
+  },
+  "resolutions": {
+    "none": {
+      "title": "No resolution was reached",
+      "text": "The hazards of the jungle are too dangerous for you to continue exploring. If you remain any longer, these odd pillars will mark your grave. You decide to flee for now, returning to a familiar clearing several miles away where you can recuperate. You know that you must eventually return to the pillars and figure out the pattern that will open the way forward…but for now, at least you are safe.",
+      "effects": [
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    },
+    "R1": {
+      "title": "Resolution 1",
+      "text": "Swallowing your fear, you enter the cavern…",
+      "effects": [
+        {
+          "do": "xp",
+          "victory": true,
+          "bonus": 0,
+          "who": "each"
+        }
+      ]
+    }
+  },
+  "i18nId": "heart_of_the_elders_part_1",
+  "connections": [],
+  "oneWay": [],
+  "layout": {
+    "04206": [
+      0,
+      1
+    ]
+  }
+}

@@ -393,7 +393,10 @@ function triggered(game: GameContext, trigger: Trigger, data: EventData): Abilit
       if (a.kind === "reaction" && you && offRole(game, you, cardId)) return;
       if (!triggerMatches(game, cardId, a, you, data)) return;
       if (!withinLimit(game, cardId, index, a, data.inv)) return;
-      if (a.condition && !checkCondition(game, a.condition, ctxFor(data, cardId, you))) return;
+      // an encounter card's forced ability is about the investigator of the event, who resolves it (windowHandler)
+      const about =
+        you ?? (a.kind === "forced" && data.inv && invIf(game, data.inv) ? data.inv : null);
+      if (a.condition && !checkCondition(game, a.condition, ctxFor(data, cardId, about))) return;
       if (you && a.kind === "reaction" && !canPay(game, you, cardId, a.cost)) return;
       if (fromHand && you && a.kind === "reaction" && !a.revealOnly) {
         const cost = playCost(game, you, cardId);

@@ -2,6 +2,9 @@ import type { ContentDb } from "../engine/world/types";
 import { keywordName, TokenEffect, type CardDef, type Spawn } from "./schema";
 import { hasScript } from "../engine/world/scripts";
 
+/** the Poisoned weakness (engine/queries.ts `POISONED`) */
+const POISONED = "04102";
+
 /** the keywords the engine acts on by themselves (CardDef.keywords) */
 const KEYWORD =
   /^(hunter|retaliate|aloof|alert|massive|surge|peril|fast|exceptional|doomed|elusive|vehicle|hidden|relentless|veiled|exile|predator)(\s*\(\d+\))?$/i;
@@ -80,6 +83,10 @@ const LINE_RULES: [RegExp, (c: CardDef, db: ContentDb) => boolean][] = [
     () => true,
   ],
   [/^You get \+\d+ deck size\.$/, () => true],
+  // the Poisoned weakness (The Forgotten Age): one per investigator, put into play by the `poison` effect, and what
+  // "poisoned" means read by the engine (queries.ts `poisoned`)
+  [/^Limit 1 per investigator\. Limit 1 per deck\.$/, (c) => c.code === POISONED],
+  [/^You are poisoned\.$/, (c) => c.code === POISONED],
   // Adaptable's swaps between scenarios, read by the upgrade (engine/campaign/upgrade.ts)
   [
     /^In between each game of a campaign, you may swap up to two level 0 cards out of your deck/,
@@ -165,10 +172,10 @@ function tokenNeeds(rest: string): TokenNeed[] {
     } else if (
       failing &&
       !/^(If |Reveal )/.test(sentence) &&
-      !/reveal another token/i.test(sentence)
+      !/reveal another (chaos )?token/i.test(sentence)
     )
       continue;
-    else if (/reveal another token/i.test(sentence)) needs.add("revealAnother");
+    else if (/reveal another (chaos )?token/i.test(sentence)) needs.add("revealAnother");
     else needs.add("effect");
   }
   return [...needs];
@@ -199,41 +206,44 @@ export function tokensReal(db: ContentDb, scenarioId: string): boolean {
       .replace(/<br\s*\/?>/g, "\n")
       .replace(/<[^>]+>/g, "")
       .split("\n")) {
-      const m = line.trim().match(/^\[(skull|cultist|tablet|elder_thing)\]\s*:?\s*(.*)$/);
+      // one symbol, or several sharing the line ("[cultist] [tablet]: -X": The Doom of Eztli)
+      const m = line.trim().match(/^((?:\[(?:skull|cultist|tablet|elder_thing)\]\s*)+):?\s*(.*)$/);
       if (!m) continue;
-      for (const d of DIFFICULTIES[side]) {
-        const e = scenario.tokens[d]?.[SYMBOLS[m[1]] as "skull"];
-        if (!e) return false;
-        for (const need of tokenNeeds(m[2])) {
-          const ok =
-            need === "x"
-              ? engineX(e.x)
-              : need === "xMax"
-                ? e.xMax !== undefined
-                : need === "instead"
-                  ? e.instead !== undefined || engineX(e.x)
-                  : need === "onFail"
-                    ? !!e.onFail?.length || !!e.afterTest?.ifFailed
-                    : need === "onSuccess"
-                      ? !!e.onSuccess?.length
-                      : need === "payToZero"
-                        ? !!e.payToZero
-                        : need === "either"
-                          ? !!e.either
-                          : need === "revealAnother"
-                            ? !!e.revealAnother
-                            : !!(
-                                e.onReveal?.length ||
-                                e.condition ||
-                                e.cancelCommitted ||
-                                // "After this skill test, …"
-                                e.afterTest ||
-                                // "If it is Agenda 2, you automatically fail instead"
-                                e.instead?.autoFail
-                              );
-          if (!ok) return false;
+      const symbols = [...m[1].matchAll(/\[(\w+)\]/g)].map((x) => x[1]);
+      for (const d of DIFFICULTIES[side])
+        for (const symbol of symbols) {
+          const e = scenario.tokens[d]?.[SYMBOLS[symbol] as "skull"];
+          if (!e) return false;
+          for (const need of tokenNeeds(m[2])) {
+            const ok =
+              need === "x"
+                ? engineX(e.x)
+                : need === "xMax"
+                  ? e.xMax !== undefined
+                  : need === "instead"
+                    ? e.instead !== undefined || engineX(e.x)
+                    : need === "onFail"
+                      ? !!e.onFail?.length || !!e.afterTest?.ifFailed
+                      : need === "onSuccess"
+                        ? !!e.onSuccess?.length
+                        : need === "payToZero"
+                          ? !!e.payToZero
+                          : need === "either"
+                            ? !!e.either
+                            : need === "revealAnother"
+                              ? !!e.revealAnother
+                              : !!(
+                                  e.onReveal?.length ||
+                                  e.condition ||
+                                  e.cancelCommitted ||
+                                  // "After this skill test, …"
+                                  e.afterTest ||
+                                  // "If it is Agenda 2, you automatically fail instead"
+                                  e.instead?.autoFail
+                                );
+            if (!ok) return false;
+          }
         }
-      }
     }
   }
   return true;

@@ -2,6 +2,8 @@ import {
   attacked,
   baseRaised,
   explored,
+  gainedVengeance,
+  locationLine,
   named,
   rememberedFact,
   role,
@@ -189,6 +191,16 @@ export function actSpenders(game: GameContext, deck = "a"): InvId[] {
     return !hasFlag(game, x, "cannotSpendClues") && (!at || (!!loc && def(game, loc).name === at));
   });
 }
+/** an act that waits for its place to be cleared: no clues remain on the locations of that name (The Cave of Darkness) */
+const actPlaceCleared = (game: GameContext, act: InstId) => {
+  const d = def(game, act);
+  return (
+    !d.actSpendAtCleared ||
+    locations(game)
+      .filter((l) => def(game, l.id).name === d.actSpendAt)
+      .every((l) => l.clues === 0)
+  );
+};
 /** the act decks the group can advance by spending clues, in deck order (Grimoire, Act Deck and Agenda Deck) */
 export const advanceableActs = (game: GameContext): string[] =>
   Object.entries(currentActs(game))
@@ -196,6 +208,7 @@ export const advanceableActs = (game: GameContext): string[] =>
       ([deck, act]) =>
         !!act &&
         (def(game, act).actAdvance ?? "turn") === "turn" &&
+        actPlaceCleared(game, act) &&
         actSpenders(game, deck).reduce((n, x) => n + invRec(game, x).clues, 0) >=
           actClueCost(game, deck),
     )
@@ -240,6 +253,16 @@ export function matchesFilter(game: GameContext, code: string, f: CardFilter): b
  * side with its cell. Only locations in play.
  */
 export function connections(game: GameContext, loc: InstId, enemy: EnemyMove = false): InstId[] {
+  // a line of locations: each connected to its neighbours only (The Doom of Eztli's The Relic)
+  const line = locationLine.get(game);
+  if (line) {
+    const k = line.indexOf(loc);
+    if (k < 0) return [];
+    const near = new Set([line[k - 1], line[k + 1]]);
+    return locations(game)
+      .filter((l) => near.has(l.id))
+      .map((l) => l.id);
+  }
   const scen = game.db.scenarios[game.s.scenarioId];
   const code = card(game, loc).code;
   const codes = new Set<string>();
@@ -286,20 +309,41 @@ export function connectsBySymbol(game: GameContext, a: InstId, b: InstId): boole
  * (`consideredInVictory`), and at the scenario's end (`atEnd`) the revealed locations with no clues, which join it then
  */
 export function vengeanceInVictory(game: GameContext, atEnd = false): number {
-  return vengeanceCards(game, atEnd).reduce((n, id) => n + (def(game, id).vengeance ?? 0), 0);
+  return vengeanceCards(game, atEnd).reduce((n, id) => n + (vengeanceOf(game, id) ?? 0), 0);
 }
+
+/** a card's Vengeance X: printed, or gained in play (Into the Ruins in the victory display) */
+export const vengeanceOf = (game: GameContext, id: InstId): number | undefined =>
+  def(game, id).vengeance ?? gainedVengeance.get(game, id);
 
 /** the cards whose vengeance counts: see `vengeanceInVictory` */
 export function vengeanceCards(game: GameContext, atEnd = false): InstId[] {
   return allCardRecs(game)
     .filter((c) => {
-      if (def(game, c.id).vengeance === undefined) return false;
+      if (vengeanceOf(game, c.id) === undefined) return false;
       if (c.zone === ZONE.Victory) return true;
-      if (isInPlayZone(c.zone) && hasFlag(game, c.id, "consideredInVictory")) return true;
+      if (
+        isInPlayZone(c.zone) &&
+        (gathering ? consideredByData(game, c.id) : hasFlag(game, c.id, "consideredInVictory"))
+      )
+        return true;
       return atEnd && c.zone === ZONE.Location && c.revealed && c.clues === 0;
     })
     .map((c) => c.id);
 }
+
+/** the card's own constant "considered in the victory display", its condition holding (Underground Ruins) */
+const consideredByData = (game: GameContext, id: InstId) =>
+  def(game, id).abilities.some(
+    (a) =>
+      a.kind === "constant" &&
+      !!a.modifiers?.some((m) => m.flag === "consideredInVictory" && m.scope === "self") &&
+      (!a.condition ||
+        checkCondition(game, a.condition, {
+          source: id,
+          you: cardRecIf(game, id)?.controller ?? null,
+        })),
+  );
 
 /** the Poisoned weakness (The Forgotten Age) */
 export const POISONED = "04102";
@@ -493,8 +537,24 @@ export const isHidden = (game: GameContext, id: InstId) => {
 export const hiddenCards = (game: GameContext) =>
   cardsIn(game, ZONE.Hand).filter((c) => isHidden(game, c.id));
 
+/**
+ * While the modifiers are being gathered, a modifier that counts vengeance (Brood of Yig, Serpent from Yoth) can't ask
+ * for the modifiers again: `vengeanceCards` then reads "considered in the victory display" off the cards' own data
+ */
+let gathering = false;
+
 /** all modifiers currently in effect */
 export function allMods(game: GameContext): AppliedMod[] {
+  if (gathering) return gatherMods(game);
+  gathering = true;
+  try {
+    return gatherMods(game);
+  } finally {
+    gathering = false;
+  }
+}
+
+function gatherMods(game: GameContext): AppliedMod[] {
   const out: AppliedMod[] = [];
   const blanked = blankedCards(game);
   for (const c of [...cardsInAny(game, MOD_ZONES), ...hiddenCards(game)]) {
@@ -717,6 +777,10 @@ export function enemyStat(
   if (stat === "health" && e.healthPerInvestigator) base *= playerCount(game);
   return Math.max(0, base + modSum(game, id, modStat));
 }
+
+/** an agenda's doom threshold: printed, with its modifiers (Something Stirs…, Conspiracy of Blood) */
+export const doomThreshold = (game: GameContext, agenda: InstId): number =>
+  Math.max(0, (def(game, agenda).doom ?? Infinity) + modSum(game, agenda, "doomThreshold"));
 
 export function shroud(game: GameContext, loc: InstId): number {
   const base = def(game, loc).shroud;
@@ -1127,6 +1191,9 @@ export function spawnTargets(
     const most = Math.max(...out.map((l) => l.clues));
     out = out.filter((l) => l.clues === most);
   }
+  const t = expr.traitIfAble;
+  if (t && out.some((l) => def(game, l.id).traits.includes(t)))
+    out = out.filter((l) => def(game, l.id).traits.includes(t));
   if (expr.unrevealed === "ifAble" && out.some((l) => !l.revealed))
     out = out.filter((l) => !l.revealed);
   if ((expr.nearest || expr.farthest) && out.length) {

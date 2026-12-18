@@ -102,7 +102,13 @@ export default {
     },
     /** Jordan's Information: each investigator begins with 3 additional resources */
     jordansInformation(game: GameContext) {
-      for (const i of turnOrder(game)) addCounter(game, i, "resources", 3);
+      for (const i of turnOrder(game)) {
+        addCounter(game, i, "resources", 3);
+        emit(game, EVENT.Resource, `${inv(game, i).name} gains 3 resources`, {
+          inv: i,
+          data: { n: 3 },
+        });
+      }
     },
   },
   hooks: {

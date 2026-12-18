@@ -339,6 +339,7 @@ describe("what api.ts exports", () => {
       "playCard",
       "playCost",
       "playerCount",
+      "poisoned",
       "putBeneath",
       "putOnTop",
       "queue",
@@ -386,6 +387,7 @@ describe("what api.ts exports", () => {
       "spawn",
       "spawnTargets",
       "spendableGroupClues",
+      "stackLocation",
       "startTest",
       "stepsToward",
       "swarmOf",
@@ -399,6 +401,7 @@ describe("what api.ts exports", () => {
       "unlink",
       "unreveal",
       "useAbility",
+      "vengeanceInVictory",
     ]);
   });
 

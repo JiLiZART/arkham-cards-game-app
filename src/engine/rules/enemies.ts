@@ -393,6 +393,7 @@ export const resolveAttackHandler: Handler<"ResolveAttack"> = (game, step) => {
     return;
   }
   if (!isElite(game, step.enemy) && hasFlag(game, step.inv, "nonEliteCannotAttack")) return;
+  if (hasFlag(game, step.enemy, "cannotMakeAttacks")) return;
   // "she cannot attack you for the remainder of the round" (Elokoss)
   if (noAttack.get(game, [step.enemy, step.inv]) === currentRound(game)) return;
   const bonus = attackBonus.take(game, step.key) ?? 0;
