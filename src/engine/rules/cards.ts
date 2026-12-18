@@ -195,7 +195,8 @@ function usersOf(game: GameContext, cardId: InstId, a: Ability): InvId[] {
         ? c.location
         : c.controller
           ? inv(game, c.controller).location
-          : null;
+          : // an asset in play that nobody controls is at a location of its own (The Custodian)
+            (c.location ?? null);
   if (c.zone === "act" || c.zone === "agenda") return activeInvs(game);
   return invsAt(game, loc);
 }
@@ -233,6 +234,13 @@ export function activatable(
         a.kind === "action" &&
         c.zone === ZONE.Location &&
         hasFlag(game, i, "cannotUseLocationActions")
+      )
+        return;
+      // "You cannot trigger [action] abilities on encounter cards" (Yithian Presence)
+      if (
+        a.kind === "action" &&
+        def(game, c.id).encounterSet &&
+        hasFlag(game, i, "cannotUseEncounterActions")
       )
         return;
       if (!usersOf(game, c.id, a).includes(i)) return;

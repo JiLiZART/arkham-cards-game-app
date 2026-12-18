@@ -1313,23 +1313,15 @@
   "tcoa": {
    "encounter": {
     "total": 25,
-    "works": 0,
-    "rest": {
-     "act": 3,
-     "agenda": 3,
-     "enemy": 3,
-     "location": 11,
-     "scenario": 1,
-     "treachery": 4
-    }
+    "works": 25,
+    "rest": {}
    },
    "player": {
     "total": 10,
-    "works": 0,
+    "works": 2,
     "rest": {
-     "asset": 6,
-     "event": 3,
-     "treachery": 1
+     "asset": 5,
+     "event": 3
     }
    }
   },
@@ -2034,17 +2026,16 @@
   "return-to-the-forgotten-age": {
    "cards": {
     "total": 342,
-    "works": 189,
+    "works": 217,
     "rest": {
-     "act": 23,
-     "agenda": 13,
-     "asset": 6,
-     "enemy": 19,
-     "investigator": 1,
-     "location": 63,
-     "scenario": 6,
+     "act": 20,
+     "agenda": 10,
+     "asset": 5,
+     "enemy": 16,
+     "location": 52,
+     "scenario": 5,
      "story": 2,
-     "treachery": 20
+     "treachery": 15
     }
    },
    "unscripted": [
@@ -2546,22 +2537,20 @@
   },
   "the-forgotten-age": {
    "cards": {
-    "total": 275,
-    "works": 184,
+    "total": 273,
+    "works": 210,
     "rest": {
-     "act": 13,
-     "agenda": 13,
-     "asset": 3,
-     "enemy": 10,
-     "investigator": 1,
-     "location": 32,
-     "scenario": 4,
+     "act": 10,
+     "agenda": 10,
+     "asset": 2,
+     "enemy": 7,
+     "location": 21,
+     "scenario": 3,
      "story": 2,
-     "treachery": 13
+     "treachery": 8
     }
    },
    "unscripted": [
-    "the-city-of-archives",
     "the-depths-of-yoth",
     "shattered-aeons",
     "turn-back-time"
@@ -4141,19 +4130,14 @@
    "campaign": "return-to-the-forgotten-age",
    "cards": {
     "total": 42,
-    "works": 9,
+    "works": 37,
     "rest": {
-     "act": 4,
-     "agenda": 3,
-     "asset": 1,
-     "enemy": 4,
-     "investigator": 1,
-     "location": 14,
-     "scenario": 1,
-     "treachery": 5
+     "act": 1,
+     "enemy": 1,
+     "location": 3
     }
    },
-   "tokens": false,
+   "tokens": true,
    "scripted": false,
    "complete": false
   },
@@ -4590,22 +4574,13 @@
   "the-city-of-archives": {
    "campaign": "the-forgotten-age",
    "cards": {
-    "total": 36,
-    "works": 8,
-    "rest": {
-     "act": 3,
-     "agenda": 3,
-     "asset": 1,
-     "enemy": 3,
-     "investigator": 1,
-     "location": 11,
-     "scenario": 1,
-     "treachery": 5
-    }
+    "total": 34,
+    "works": 34,
+    "rest": {}
    },
-   "tokens": false,
-   "scripted": false,
-   "complete": false
+   "tokens": true,
+   "scripted": true,
+   "complete": true
   },
   "the-depths-of-yoth": {
    "campaign": "the-forgotten-age",

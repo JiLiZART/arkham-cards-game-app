@@ -391,6 +391,8 @@ export const ModFlag = z.enum([
   "separateCopies",
   /** on an enemy: it retaliates even while exhausted (Harbinger of Valusia) */
   "retaliatesWhileExhausted",
+  /** the investigator can't trigger [action] abilities on encounter cards (Yithian Presence) */
+  "cannotUseEncounterActions",
 ]);
 export type ModFlag = z.infer<typeof ModFlag>;
 
@@ -2283,6 +2285,8 @@ export const Ability = z
         EVENT.Move,
         EVENT.Engage,
         "explore",
+        /** a draw action from a card (Repossession: "Draw. Draw 2 cards instead of 1") */
+        EVENT.Draw,
       ])
       .optional(),
     actionCost: z.number().optional(), // default 1 for kind=action

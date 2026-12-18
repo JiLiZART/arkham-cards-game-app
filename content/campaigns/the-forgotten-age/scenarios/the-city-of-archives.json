@@ -24,12 +24,25 @@
   "setupCards": [],
   "setup": [
     {
+      "do": "remove",
+      "codes": [
+        "04244",
+        "04264"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "outOfTime"
+    },
+    {
       "do": "putIntoPlay",
       "codes": [
-        "04248",
         "04245",
-        "04250",
-        "04249"
+        "04246",
+        "04247",
+        "04248",
+        "04249",
+        "04250"
       ]
     },
     {
@@ -40,40 +53,194 @@
     },
     {
       "do": "startAt",
-      "code": "04245"
+      "code": "04246",
+      "when": {
+        "logHas": "resistedCaptivity"
+      }
+    },
+    {
+      "do": "startAt",
+      "code": "04245",
+      "when": {
+        "not": {
+          "logHas": "resistedCaptivity"
+        }
+      }
+    },
+    {
+      "do": "script",
+      "fn": "yithianObserver"
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "cardsInHand": {
+              "min": 5
+            }
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "discardFromHand",
+            "amount": 1,
+            "random": true
+          }
+        ]
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -1
+        "modifier": -1,
+        "instead": {
+          "when": {
+            "cardsInHand": {
+              "min": 5
+            }
+          },
+          "modifier": -3
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "onFail": [
+          {
+            "op": "discardFromHand",
+            "amount": 1,
+            "random": true
+          }
+        ]
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "cardsInHand": {
+              "min": 5
+            }
+          },
+          "autoFail": true
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onReveal": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "discardFromHand",
+              "amount": "failBy",
+              "random": true
+            }
+          ],
+          "ifFailed": true
+        }
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onReveal": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "cardsInHand": {
+              "min": 5
+            }
+          },
+          "autoFail": true
+        }
+      },
+      "cultist": {
+        "modifier": -2,
+        "onReveal": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "discardFromHand",
+              "amount": "failBy",
+              "random": true
+            }
+          ],
+          "ifFailed": true
+        }
+      },
+      "elderThing": {
+        "modifier": -2,
+        "onReveal": [
+          {
+            "op": "dropClues",
+            "amount": 1
+          }
+        ]
       }
     }
   },
@@ -115,29 +282,52 @@
     }
   },
   "i18nId": "the_city_of_archives",
-  "connections": [
-    [
-      "04249",
-      "04245"
-    ]
-  ],
+  "connections": [],
   "oneWay": [],
   "layout": {
-    "04248": [
-      1,
-      0
-    ],
-    "04245": [
-      3,
-      0
-    ],
-    "04250": [
+    "04251": [
       0,
       1
     ],
-    "04249": [
+    "04255": [
+      0,
+      3
+    ],
+    "04252": [
+      1,
+      0
+    ],
+    "04250": [
+      1,
+      2
+    ],
+    "04253": [
+      2,
+      0
+    ],
+    "04248": [
       2,
       1
+    ],
+    "04254": [
+      3,
+      0
+    ],
+    "04249": [
+      3,
+      2
+    ],
+    "04245": [
+      4,
+      1
+    ],
+    "04246": [
+      4,
+      2
+    ],
+    "04247": [
+      4,
+      3
     ]
   }
 }

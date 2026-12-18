@@ -206,8 +206,11 @@ export function tokensReal(db: ContentDb, scenarioId: string): boolean {
       .replace(/<br\s*\/?>/g, "\n")
       .replace(/<[^>]+>/g, "")
       .split("\n")) {
-      // one symbol, or several sharing the line ("[cultist] [tablet]: -X": The Doom of Eztli)
-      const m = line.trim().match(/^((?:\[(?:skull|cultist|tablet|elder_thing)\]\s*)+):?\s*(.*)$/);
+      // one symbol, or several sharing the line ("[cultist] [tablet]: -X": The Doom of Eztli; "[cultist] or
+      // [elder_thing]: -2": The City of Archives)
+      const m = line
+        .trim()
+        .match(/^((?:\[(?:skull|cultist|tablet|elder_thing)\]\s*(?:or\s+)?)+):?\s*(.*)$/);
       if (!m) continue;
       const symbols = [...m[1].matchAll(/\[(\w+)\]/g)].map((x) => x[1]);
       for (const d of DIFFICULTIES[side])

@@ -477,5 +477,92 @@
     { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "chooseOne", "options": [{ "label": "Place 1 doom on Descent to Yoth", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }, { "label": "Draw the top 2 cards of the encounter deck", "effects": [{ "op": "drawEncounterCard" }, { "op": "drawEncounterCard" }] }] }] }] },
     { "kind": "reaction", "trigger": "wouldDiscoverClues", "label": "Descent to Yoth: flip 1 doom to its clue side instead of discovering clues", "condition": { "all": [{ "testKind": "investigate" }, { "eventAtThisLocation": true }, { "selfHasDoom": true }, { "eventInvestigatorIsYou": true }] }, "effects": [{ "op": "cancel" }, { "op": "script", "fn": "flipDoomToClue" }] }
   ] },
-  "04228": { "script": true }
+  "04228": { "script": true },
+  "04237": { "script": true },
+  "04238": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "forInvestigator", "target": "each", "effects": [{ "op": "script", "fn": "theReplicator" }] }, { "op": "script", "fn": "encounterDiscardAndCustodian" }] }
+  ] },
+  "04239": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "encounterDiscardAndCustodian" }, { "op": "script", "fn": "finalRecollection" }] }
+  ] },
+  "04240": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "alienExistence" }] }
+  ] },
+  "04241": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "findingYourWay" }] }
+  ] },
+  "04242": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "theProcess" }] }
+  ] },
+  "04243": { "script": true, "abilities": [
+    { "kind": "action", "designator": "draw", "label": "Repossession: spend 1 clue to draw 2 cards, 1 more over your maximum hand size", "usableBy": "anyone", "cost": { "clues": 1 }, "effects": [{ "op": "drawCards", "amount": 2 }, { "op": "script", "fn": "drawPastTheLimit" }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R1" }] }
+  ] },
+  "04244": { "script": true, "abilities": [
+    { "kind": "reaction", "trigger": "cardCommitted", "label": "Body of a Yithian: double the skill icons on the card", "limit": { "per": "test", "count": 1 }, "condition": { "all": [{ "yourSkillTest": true }, { "eventInvestigatorIsYou": true }] }, "effects": [{ "op": "script", "fn": "doubleIcons" }] },
+    { "kind": "elderSign", "tokenValue": 2, "effects": [{ "op": "drawCards", "amount": 1 }] }
+  ] },
+  "04245": { "symbol": "spiral", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "reaction", "trigger": "turnBegins", "label": "Interview Room: draw 1 card", "usableBy": "atLocation", "condition": { "all": [{ "eventInvestigatorIsYou": true }, { "enemyAtYourLocation": { "trait": "Yithian" } }] }, "effects": [{ "op": "drawCards", "amount": 1 }] }
+  ] },
+  "04246": { "symbol": "spiral", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "action", "designator": "parley", "label": "Interview Room: test intellect or combat (4) to interrogate the captive mind", "effects": [{ "op": "skillTest", "skill": ["intellect", "combat"], "difficulty": 4, "onSuccess": [{ "op": "remember", "key": "interviewedASubject" }], "onFail": [{ "op": "takeHorror", "amount": 2 }] }] }
+  ] },
+  "04247": { "symbol": "spiral", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "perPointFailed": [{ "op": "takeHorror", "amount": 1 }] }] }
+  ] },
+  "04248": { "symbol": "squiggle", "connectsTo": ["diamond", "square", "triangle"], "abilities": [
+    { "kind": "fast", "label": "Halls of Pnakotus: discard a card from your hand to move to another copy of Halls of Pnakotus", "limit": { "per": "turn", "count": 1 }, "cost": { "discardFromHand": 1 }, "condition": { "all": [{ "yourTurn": true }, { "script": "anotherHall" }] }, "effects": [{ "op": "script", "fn": "toAnotherHall" }] }
+  ] },
+  "04249": { "symbol": "diamond", "connectsTo": ["squiggle", "square", "spiral"], "abilities": [
+    { "kind": "fast", "label": "Halls of Pnakotus: discard a card from your hand to move to another copy of Halls of Pnakotus", "limit": { "per": "turn", "count": 1 }, "cost": { "discardFromHand": 1 }, "condition": { "all": [{ "yourTurn": true }, { "script": "anotherHall" }] }, "effects": [{ "op": "script", "fn": "toAnotherHall" }] }
+  ] },
+  "04250": { "symbol": "square", "connectsTo": ["squiggle", "diamond", "circle", "star"], "abilities": [
+    { "kind": "fast", "label": "Halls of Pnakotus: discard a card from your hand to move to another copy of Halls of Pnakotus", "limit": { "per": "turn", "count": 1 }, "cost": { "discardFromHand": 1 }, "condition": { "all": [{ "yourTurn": true }, { "script": "anotherHall" }] }, "effects": [{ "op": "script", "fn": "toAnotherHall" }] }
+  ] },
+  "04251": { "symbol": "circle", "connectsTo": ["square"], "abilities": [
+    { "kind": "action", "label": "Great Library: spend 1 clue per investigator and test intellect (3) to decipher what you found", "cost": { "cluesPerInvestigator": 1 }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 3, "onSuccess": [{ "op": "remember", "key": "foundTheProcess" }] }] },
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "script", "fn": "refillTheLibrary" }] }
+  ] },
+  "04252": { "symbol": "moon", "connectsTo": ["triangle"], "abilities": [
+    { "kind": "action", "actionCost": 2, "label": "Yithian Orrery: realize what year it is", "condition": { "cluesOnYourLocation": "none" }, "effects": [{ "op": "remember", "key": "realizedWhatYearItIs" }] },
+    { "kind": "constant", "modifiers": [{ "stat": "handSize", "value": 2, "scope": "investigatorsAtLocation" }] }
+  ] },
+  "04253": { "symbol": "triangle", "connectsTo": ["squiggle", "moon", "slashes"], "abilities": [
+    { "kind": "action", "label": "Laboratory of the Great Race: test agility (3) to work the device", "condition": { "cluesOnYourLocation": "none" }, "effects": [{ "op": "skillTest", "skill": "agility", "difficulty": 3, "onSuccess": [{ "op": "remember", "key": "activatedTheDevice" }], "onFail": [{ "op": "placeTokens", "on": "self", "clues": 1 }] }] }
+  ] },
+  "04254": { "symbol": "slashes", "connectsTo": ["triangle"], "abilities": [
+    { "kind": "action", "label": "Deconstruction Room: test combat (4, +1 per clue here) to retrieve an organ", "effects": [{ "op": "script", "fn": "dissect" }] }
+  ] },
+  "04255": { "symbol": "star", "connectsTo": ["square"], "abilities": [
+    { "kind": "action", "label": "Towers of Pnakotus: discard any number of cards, shuffle your discard pile into your deck and draw 1 more than you discarded", "limit": { "per": "turn", "count": 1 }, "effects": [{ "op": "script", "fn": "towers" }] }
+  ] },
+  "04256": { "script": true, "abilities": [
+    { "kind": "reaction", "trigger": "phaseBegins", "label": "The Custodian: each investigator at its location draws 1 card", "condition": { "all": [{ "phase": "investigation" }, { "controlled": true }] }, "effects": [{ "op": "forInvestigator", "target": "eachAtLocation", "effects": [{ "op": "drawCards", "amount": 1 }] }] },
+    { "kind": "action", "designator": "parley", "label": "The Custodian: test intellect (3) to converse with it", "usableBy": "atLocation", "condition": { "controlled": false }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 3, "onSuccess": [{ "op": "script", "fn": "familiarMannerisms" }] }] }
+  ] },
+  "04257": { "script": true },
+  "04258": { "script": true },
+  "04259": { "prey": { "highest": "cardsInHand" }, "abilities": [
+    { "kind": "forced", "trigger": "enemyAttacks", "condition": { "eventInvestigatorIsYou": true }, "effects": [{ "op": "discardFromHand", "amount": 2, "random": true }] },
+    { "kind": "action", "designator": "parley", "label": "Scholar from Yith: test intellect (3) to pass as one of its race", "usableBy": "engaged", "condition": { "exhausted": false }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 3, "onSuccess": [{ "op": "drawCards", "amount": 1 }, { "op": "evade", "auto": true }], "onFail": [{ "op": "enemyAttack" }] }] }
+  ] },
+  "04260": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "putInThreatArea" }] },
+    { "kind": "action", "label": "Yithian Presence: discard 2 cards from your hand to discard it", "cost": { "discardFromHand": 2 }, "effects": [{ "op": "discardSelf" }] }
+  ] },
+  "04261": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "putInThreatArea" }, { "op": "script", "fn": "cruelInterrogations" }] },
+    { "kind": "constant", "modifiers": [{ "flag": "cannotDrawAction", "scope": "controller" }] },
+    { "kind": "action", "label": "Cruel Interrogations: test willpower (2) to discard it", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 2, "onSuccess": [{ "op": "discardSelf" }] }] }
+  ] },
+  "04262": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 5, "perPointFailed": [{ "op": "script", "fn": "forgetTopCard" }] }, { "op": "script", "fn": "lostHumanity" }] }
+  ] },
+  "04263": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 0, "onSuccess": [{ "op": "script", "fn": "captiveMind" }], "onFail": [{ "op": "script", "fn": "captiveMind" }] }] }
+  ] },
+  "04264": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "outOfBody" }, { "op": "shuffleSelfIntoDeck" }] }
+  ] }
 }

@@ -93,7 +93,7 @@ export { canPlay, playCost } from "./rules/cards";
 export { attackKey, canEnemyEnter, exhaustEnemy, randomLocation } from "./rules/enemies";
 export { canCommit, difficultyOf as testDifficulty } from "./rules/skillTest";
 export { repeatPhase, skipPhase } from "./rules/round";
-export { resolvesOnDraw } from "./rules/investigators";
+export { handLimit, resolvesOnDraw } from "./rules/investigators";
 
 // ---------- changing the game ----------
 export {
