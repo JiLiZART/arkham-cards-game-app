@@ -1,7 +1,7 @@
 /**
  * Every ability of a Forgotten Age encounter card that a player uses ([action], [fast] or a reaction, from the card's data
  * or its script) has its label in both locales, `ability.<code>.<index>` (campaign-the-forgotten-age, task 12.1; the
- * cards done so far: groups 1–6, 04043–04228). Without one the option shows the engine's English label
+ * cards done so far: groups 1–7, 04043–04264). Without one the option shows the engine's English label
  * (`src/ui/game/optionText.ts`).
  */
 import { beforeAll, describe, expect, it } from "vitest";
@@ -21,7 +21,7 @@ describe("The Forgotten Age's ability labels", () => {
     const missing: string[] = [];
     for (const [code, d] of Object.entries(content.cards)) {
       const ours = d.pack === "tfa" || d.pack === "tbb" || d.pack === "hote";
-      if (!ours || !d.encounterSet || code < "04043" || code > "04228z") continue;
+      if (!ours || !d.encounterSet || code < "04043" || code > "04264z") continue;
       const abilities = [...d.abilities, ...(scriptOf(content, code)?.abilities ?? [])];
       abilities.forEach((a, k) => {
         if (!USED.has(a.kind)) return;
