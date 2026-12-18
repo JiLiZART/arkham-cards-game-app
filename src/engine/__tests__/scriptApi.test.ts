@@ -363,6 +363,7 @@ describe("what api.ts exports", () => {
       "resolveStory",
       "resolveWeakness",
       "resolvesOnDraw",
+      "revealAnotherToken",
       "revealBeneath",
       "revealExplorationUntil",
       "revealLocation",

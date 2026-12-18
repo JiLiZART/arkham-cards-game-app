@@ -49,58 +49,176 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "nearest"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "nearest"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -5
+        }
       },
       "cultist": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "each"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -5
+        }
       },
       "cultist": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "each"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     }
   },

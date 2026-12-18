@@ -41,6 +41,8 @@ export type Zone = (typeof ZONE)[keyof typeof ZONE];
 
 /** the scenario reference card's instance id: fixed, outside the card sequence */
 export const SCENARIO_CARD = "scenario";
+/** the key prefix of the move an exploration makes: its enter and leave windows say `via: "explore"` */
+export const EXPLORE_MOVE = "exploreMove:";
 
 /** The scenario's phase: the setup, the four phases of a round, and the end. */
 export const PHASE = {

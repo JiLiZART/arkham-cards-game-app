@@ -8,6 +8,7 @@
     "pnakotic_brotherhood",
     "flux",
     "ancient_evils",
+    "pentagram",
     "agents_of_yig"
   ],
   "sideDecks": {},
@@ -31,73 +32,254 @@
       ]
     },
     {
+      "do": "startAt",
+      "code": "04324"
+    },
+    {
       "do": "setAside",
       "codes": [
+        "04325",
+        "04326",
         "04337",
         "04343",
-        "04330"
+        "04330",
+        "04331",
+        "04332",
+        "04333",
+        "04334",
+        "04335",
+        "04336"
       ]
     },
     {
-      "do": "startAt",
-      "code": "04324"
+      "do": "script",
+      "fn": "setAsideActs"
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04327",
+        "04328",
+        "04329",
+        "04341",
+        "04340",
+        "01166"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "yigsFury"
+    },
+    {
+      "do": "fewerOpeningCards",
+      "amount": 2,
+      "when": {
+        "logHas": "braziersRemainUnlit"
+      }
+    },
+    {
+      "do": "setAsidePoisoned"
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "pentagram"
+      ],
+      "when": {
+        "bagCompare": {
+          "a": "tablet",
+          "b": "cultist",
+          "op": "gt"
+        }
+      }
+    },
+    {
+      "do": "removeSets",
+      "sets": [
+        "agents_of_yig"
+      ],
+      "when": {
+        "bagCompare": {
+          "a": "cultist",
+          "b": "tablet",
+          "op": "gt"
+        }
+      }
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "nearest"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -4
+        }
       },
       "cultist": {
-        "modifier": -2
+        "modifier": -2,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "nearest"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -2
+        "modifier": -2,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        }
       },
       "elderThing": {
-        "modifier": -2
+        "modifier": -2,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -5
+        }
       },
       "cultist": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "each"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "script": "relicAtYourLocation"
+          },
+          "modifier": -5
+        }
       },
       "cultist": {
-        "modifier": -3
+        "modifier": -3,
+        "afterTest": {
+          "effects": [
+            {
+              "op": "script",
+              "fn": "doomUnlessByOne",
+              "args": "each"
+            }
+          ]
+        }
       },
       "tablet": {
-        "modifier": -3
+        "modifier": -3,
+        "instead": {
+          "when": {
+            "poisoned": true
+          },
+          "autoFail": true
+        },
+        "onFail": [
+          {
+            "op": "poison"
+          }
+        ]
       },
       "elderThing": {
-        "modifier": -3
+        "modifier": -3,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "hexIntoExploration"
+          }
+        ]
       }
     }
   },
@@ -213,20 +395,11 @@
     }
   },
   "i18nId": "shattered_aeons",
-  "connections": [
-    [
-      "04324",
-      "04330"
-    ]
-  ],
+  "connections": [],
   "oneWay": [],
   "layout": {
     "04324": [
       0,
-      0
-    ],
-    "04330": [
-      1,
       0
     ]
   }

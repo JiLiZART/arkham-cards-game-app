@@ -2706,7 +2706,9 @@ export type LogCondition =
   /** one count of the log against another, `a` `op` `b` (Conviction against Doubt: A Phantom of Truth, Dim Carcosa) */
   | { logCompare: { a: string; b: string; op: "gt" | "gte" | "lt" | "lte" | "eq" } }
   /** the chaos bag the scenario starts with holds at least `min` of this token (The Boundary Beyond's encounter sets) */
-  | { bagHas: { token: ChaosToken; min: number } };
+  | { bagHas: { token: ChaosToken; min: number } }
+  /** how many of one token that bag holds against another, `a` `op` `b` (Shattered Aeons' sets: cultists against tablets) */
+  | { bagCompare: { a: ChaosToken; b: ChaosToken; op: "gt" | "lt" | "eq" } };
 export const LogCondition: z.ZodType<LogCondition> = z.lazy(() =>
   z.union([
     z.object({ logHas: z.string() }).strict(),
@@ -2737,6 +2739,13 @@ export const LogCondition: z.ZodType<LogCondition> = z.lazy(() =>
     z
       .object({
         bagHas: z.object({ token: ChaosToken, min: z.number().int().positive() }).strict(),
+      })
+      .strict(),
+    z
+      .object({
+        bagCompare: z
+          .object({ a: ChaosToken, b: ChaosToken, op: z.enum(["gt", "lt", "eq"]) })
+          .strict(),
       })
       .strict(),
   ]),
@@ -2877,6 +2886,14 @@ export const SetupStep = z.discriminatedUnion("do", [
     .object({
       do: z.literal("discardRandomFromHands"),
       amount: z.number(),
+      when: LogCondition.optional(),
+    })
+    .strict(),
+  /** each investigator's opening hand holds `amount` fewer cards (Shattered Aeons with the braziers unlit) */
+  z
+    .object({
+      do: z.literal("fewerOpeningCards"),
+      amount: z.number().int().positive(),
       when: LogCondition.optional(),
     })
     .strict(),

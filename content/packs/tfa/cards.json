@@ -564,5 +564,116 @@
   ] },
   "04264": { "abilities": [
     { "kind": "revelation", "effects": [{ "op": "script", "fn": "outOfBody" }, { "op": "shuffleSelfIntoDeck" }] }
+  ] },
+  "04314": { "script": true },
+  "04315": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "spawnOfNkai" }] }
+  ] },
+  "04316": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "nexusFalters" }] }
+  ] },
+  "04317": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R4" }] }
+  ] },
+  "04318": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "returnToAnotherTime" }] }
+  ] },
+  "04319": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "gatewaysToOtherTimes" }] }
+  ] },
+  "04320": { "abilities": [
+    { "kind": "action", "usableBy": "anyone", "label": "The Yithian Relic: search your deck and discard pile for the Relic of Ages", "condition": { "script": "relicInYourDeckOrDiscard" }, "effects": [{ "op": "script", "fn": "searchForRelic" }] },
+    { "kind": "action", "usableBy": "anyone", "label": "The Yithian Relic: take control of the Relic of Ages", "condition": { "script": "relicAttachedHereNoClues" }, "effects": [{ "op": "script", "fn": "takeRelic" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "relicIsTheKey" }] }
+  ] },
+  "04321": { "abilities": [
+    { "kind": "action", "usableBy": "anyone", "label": "Mend the Shatter: attach your Shattered location facedown to the Relic of Ages (test willpower or intellect (3))", "condition": { "all": [{ "yourLocationIs": { "trait": "Shattered" } }, { "cluesOnYourLocation": "none" }] }, "effects": [{ "op": "skillTest", "skill": ["willpower", "intellect"], "difficulty": 3, "onSuccess": [{ "op": "script", "fn": "attachToRelic" }] }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "itIsDone" }] }
+  ] },
+  "04322": { "script": true, "abilities": [
+    { "kind": "action", "usableBy": "anyone", "label": "Paradise Lost: attach your Shattered location facedown to the Relic of Ages (test willpower or intellect (3))", "condition": { "all": [{ "yourLocationIs": { "trait": "Shattered" } }, { "cluesOnYourLocation": "none" }] }, "effects": [{ "op": "skillTest", "skill": ["willpower", "intellect"], "difficulty": 3, "onSuccess": [{ "op": "script", "fn": "attachToRelic" }] }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R2" }] }
+  ] },
+  "04323": { "script": true, "abilities": [
+    { "kind": "action", "usableBy": "anyone", "label": "Timelock: attach your Shattered location facedown to the Relic of Ages (test willpower or intellect (3))", "condition": { "all": [{ "yourLocationIs": { "trait": "Shattered" } }, { "cluesOnYourLocation": "none" }] }, "effects": [{ "op": "skillTest", "skill": ["willpower", "intellect"], "difficulty": 3, "onSuccess": [{ "op": "script", "fn": "attachToRelic" }] }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R3" }] }
+  ] },
+  "04324": { "symbol": "diamond", "connectsTo": ["moon", "star"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "script": "otherworldMove" }, "effects": [{ "op": "script", "fn": "horrorPerClue" }] },
+    { "kind": "forced", "trigger": "leftLocation", "condition": { "script": "otherworldMove" }, "effects": [{ "op": "script", "fn": "horrorPerClue" }] },
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] }
+  ] },
+  "04325": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Ichtaca: parley (test intellect (5) to plead for your life)", "condition": { "script": "mayParley" }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 5, "onSuccess": [{ "op": "resolveStory", "flip": true }], "onFail": [{ "op": "enemyAttack", "enemy": "self" }] }] },
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "all": [{ "tokenIs": ["cultist"] }, { "testSourceIsSelf": true }] }, "effects": [{ "op": "forceResult", "result": "succeed" }] }
+  ] },
+  "04325b": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "yigsMercy" }] }
+  ] },
+  "04326": { "abilities": [
+    { "kind": "action", "designator": "parley", "usableBy": "atLocation", "label": "Alejandro Vela: parley (test intellect (5) to plead for your life)", "condition": { "script": "mayParley" }, "effects": [{ "op": "skillTest", "skill": "intellect", "difficulty": 5, "onSuccess": [{ "op": "resolveStory", "flip": true }], "onFail": [{ "op": "enemyAttack", "enemy": "self" }] }] },
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "all": [{ "tokenIs": ["tablet"] }, { "testSourceIsSelf": true }] }, "effects": [{ "op": "forceResult", "result": "succeed" }] }
+  ] },
+  "04326b": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "anotherWay" }] }
+  ] },
+  "04327": { "symbol": "moon", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "action", "label": "Yuggoth: flip a clue on it to its doom side and draw 1 card", "condition": { "cluesOnYourLocation": "some" }, "effects": [{ "op": "flipClueToDoom", "at": "self" }, { "op": "drawCards", "amount": 1 }] }
+  ] },
+  "04328": { "symbol": "moon", "connectsTo": ["diamond"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }
+  ] },
+  "04329": { "symbol": "moon", "connectsTo": ["diamond"], "abilities": [
+    { "kind": "forced", "trigger": "doomPlaced", "condition": { "script": "cultistHere" }, "effects": [{ "op": "script", "fn": "additionalDoom" }] }
+  ] },
+  "04330": { "symbol": "star", "connectsTo": ["diamond", "slashes"], "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "script": "shatteredMove" }, "effects": [{ "op": "script", "fn": "damagePerClue" }] },
+    { "kind": "forced", "trigger": "leftLocation", "condition": { "script": "shatteredMove" }, "effects": [{ "op": "script", "fn": "damagePerClue" }] },
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] }
+  ] },
+  "04331": { "symbol": "slashes", "connectsTo": ["star"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "script", "fn": "flyingPolyps" }] }
+  ] },
+  "04332": { "symbol": "slashes", "connectsTo": ["star"], "abilities": [
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "all": [{ "eventAtThisLocation": true }, { "tokenIs": ["skull", "cultist", "tablet", "elderThing"] }, { "script": "firstSymbolThisTest" }] }, "effects": [{ "op": "script", "fn": "muRevealsAnother" }] }
+  ] },
+  "04333": { "symbol": "slashes", "connectsTo": ["star"], "abilities": [
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "tokenIs": ["autoFail"] }, "effects": [{ "op": "script", "fn": "atlantisSinks" }] }
+  ] },
+  "04334": { "symbol": "slashes", "connectsTo": ["star"], "abilities": [
+    { "kind": "action", "label": "Pnakotus: discover all of its clues and draw that many cards", "limit": { "per": "game", "count": 1, "group": true }, "condition": { "script": "threeTablets" }, "effects": [{ "op": "script", "fn": "pnakotusArchives" }] }
+  ] },
+  "04335": { "symbol": "slashes", "connectsTo": ["star"], "script": true, "abilities": [
+    { "kind": "action", "label": "Valusia: heal 2 damage and 2 horror; its shroud is 0", "limit": { "per": "game", "count": 1, "group": true }, "condition": { "script": "threeCultists" }, "effects": [{ "op": "heal", "damage": 2, "horror": 2 }, { "op": "script", "fn": "valusiaRestored" }] }
+  ] },
+  "04336": { "symbol": "slashes", "connectsTo": ["star"], "abilities": [
+    { "kind": "forced", "trigger": "tokenRevealed", "condition": { "all": [{ "tokenIs": ["elderThing"] }, { "eventAtThisLocation": true }] }, "effects": [{ "op": "takeHorror", "amount": 1 }] }
+  ] },
+  "04337": { "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "flag": "cannotMove", "scope": "self" }] }
+  ] },
+  "04338": { "script": true, "abilities": [
+    { "kind": "forced", "trigger": "enemyEntersLocation", "condition": { "script": "intoShatteredOrExtradimensional" }, "effects": [{ "op": "script", "fn": "clueFromThePool" }] }
+  ] },
+  "04339": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 4, "onFail": [{ "op": "script", "fn": "shatteredAges" }] }] }
+  ] },
+  "04340": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "betweenWorlds" }] },
+    { "kind": "forced", "trigger": "roundEnds", "condition": { "script": "betweenWorldsInPlay" }, "effects": [{ "op": "script", "fn": "betweenWorldsEnds" }] }
+  ] },
+  "04341": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "wrackedByTime" }] }
+  ] },
+  "04342": { "script": true, "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "creepingDarkness" }] },
+    { "kind": "action", "actionCost": 2, "usableBy": "atLocation", "label": "Creeping Darkness: test willpower (3) or check your supplies (torches) to discard it", "effects": [{ "op": "chooseOne", "options": [
+      { "label": "Check your supplies: torches", "condition": { "hasSupply": { "supply": "torches", "who": "you" } }, "effects": [{ "op": "discardSelf" }] },
+      { "label": "Test willpower (3)", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": 3, "onSuccess": [{ "op": "discardSelf" }] }] }
+    ] }] }
+  ] },
+  "04343": { "script": true, "abilities": [
+    { "kind": "forced", "trigger": "treacheryDrawn", "condition": { "all": [{ "eventInvestigatorIsYou": true }, { "script": "treacheryFromExploration" }] }, "effects": [{ "op": "script", "fn": "markExploredTreachery" }] },
+    { "kind": "forced", "trigger": "explored", "condition": { "eventInvestigatorIsYou": true }, "effects": [{ "op": "script", "fn": "treacheryBackToExploration" }] }
   ] }
 }
