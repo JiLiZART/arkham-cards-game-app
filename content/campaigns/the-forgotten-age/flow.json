@@ -370,7 +370,6 @@
     ],
     "turn-back-time": [
       "turn-back-time:cross_off_everything",
-      "turn-back-time:remove_relic_from_deck",
       "turn-back-time:add_elder_thing_token"
     ]
   },
@@ -3979,15 +3978,6 @@
           "do": "crossOut",
           "key": "resistedCaptivity",
           "section": "campaign_notes"
-        }
-      ]
-    },
-    "turn-back-time:remove_relic_from_deck": {
-      "kind": "effects",
-      "effects": [
-        {
-          "do": "removeCard",
-          "code": "04303"
         }
       ]
     },

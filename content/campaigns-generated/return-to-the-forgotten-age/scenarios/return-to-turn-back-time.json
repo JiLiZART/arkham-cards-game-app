@@ -57,34 +57,62 @@
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsWithDoom"
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsWithDoom"
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "doomOnLocations"
       },
       "elderThing": {
-        "modifier": -6
+        "modifier": -6,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "doomOnLocations"
       },
       "elderThing": {
-        "modifier": -6
+        "modifier": -6,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     }
   },

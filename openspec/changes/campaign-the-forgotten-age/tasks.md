@@ -84,11 +84,11 @@
 
 ## 10. Turn Back Time (04344)
 
-- [ ] 10.1 Setup: Eztli's agendas 04055, 04056 and acts 04345–04347; Relic 04061 removed from the game and the owner's 04303 set aside from their deck; one elder thing token added for the scenario; the exploration deck as Eztli's; the log entries after Scenario I crossed off (a bulk `crossOut` by scenario, `src/engine/campaign/log.ts`); `turn_back_time` listed once in the sets; tests.
-- [ ] 10.2 Token table from 04344: Easy/Standard skull −X (locations with doom), elder thing −4 and doom on your location on a failure; Hard/Expert skull −X (doom on locations), elder thing −6 doom always; no cultist or tablet line (they resolve as 0); tests.
-- [ ] 10.3 Cards: scripts 04345, 04346, 04347 (Moment of Doom: the Relic flips clues to doom).
-- [ ] 10.4 `scripts/turn-back-time.ts` reusing Eztli's hooks for the Harbinger and the defeat check; R1 and the campaign's end; `flow.json`: reached from `tfa-epilogue:proceed_secret_scenario`; tests.
-- [ ] 10.5 `pnpm coverage`: `turn-back-time` complete and listed under the campaign.
+- [x] 10.1 Setup: Eztli's agendas 04055, 04056 and acts 04345–04347; Relic 04061 removed from the game and the owner's 04303 set aside from their deck; one elder thing token added for the scenario; the exploration deck as Eztli's; the log entries after Scenario I crossed off (a bulk `crossOut` by scenario, `src/engine/campaign/log.ts`); `turn_back_time` listed once in the sets; tests.
+- [x] 10.2 Token table from 04344: Easy/Standard skull −X (locations with doom), elder thing −4 and doom on your location on a failure; Hard/Expert skull −X (doom on locations), elder thing −6 doom always; no cultist or tablet line (they resolve as 0); tests.
+- [x] 10.3 Cards: scripts 04345, 04346, 04347 (Moment of Doom: the Relic flips clues to doom).
+- [x] 10.4 `scripts/turn-back-time.ts` reusing Eztli's hooks for the Harbinger and the defeat check; R1 and the campaign's end; `flow.json`: reached from `tfa-epilogue:proceed_secret_scenario`; tests.
+- [x] 10.5 `pnpm coverage`: `turn-back-time` complete and listed under the campaign.
 
 ## 11. Flow, interludes and the campaign bag
 

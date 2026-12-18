@@ -564,5 +564,18 @@
   ] },
   "04264": { "abilities": [
     { "kind": "revelation", "effects": [{ "op": "script", "fn": "outOfBody" }, { "op": "shuffleSelfIntoDeck" }] }
+  ] },
+  "04344": { "script": true },
+  "04345": { "script": true, "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "sleepingCorridors" }] }
+  ] },
+  "04346": { "script": true, "actSpendAt": "Chamber of Time", "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "reversal" }] }
+  ] },
+  "04347": { "script": true, "abilities": [
+    { "kind": "action", "label": "Relic of Ages: test willpower or intellect (4) to flip a clue to doom here and deal 3 damage to Yig", "usableBy": "anyone", "condition": { "controlsCard": "04303" }, "effects": [{ "op": "skillTest", "skill": ["willpower", "intellect"], "difficulty": 4, "onSuccess": [{ "op": "script", "fn": "momentOfDoom" }] }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R1" }] }
   ] }
 }

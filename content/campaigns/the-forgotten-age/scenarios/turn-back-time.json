@@ -12,8 +12,7 @@
     "traps",
     "ruins",
     "poison",
-    "chilling_cold",
-    "turn_back_time"
+    "chilling_cold"
   ],
   "sideDecks": {},
   "acts": [
@@ -34,50 +33,104 @@
       ]
     },
     {
-      "do": "setAside",
-      "codes": [
-        "04061",
-        "04062",
-        "04068",
-        "04102"
+      "do": "startAt",
+      "code": "04060"
+    },
+    {
+      "do": "buildExploration",
+      "cards": [
+        "04063",
+        "04064",
+        "04065",
+        "04066",
+        "04067",
+        "04092",
+        "04094",
+        "04088",
+        "04089",
+        "01167"
       ]
     },
     {
-      "do": "startAt",
-      "code": "04060"
+      "do": "setAside",
+      "codes": [
+        "04062",
+        "04068"
+      ]
+    },
+    {
+      "do": "remove",
+      "codes": [
+        "04061"
+      ]
+    },
+    {
+      "do": "script",
+      "fn": "relicSetAside"
+    },
+    {
+      "do": "setAsidePoisoned"
     }
   ],
   "tokens": {
     "easy": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsWithDoom"
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "standard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "locationsWithDoom"
       },
       "elderThing": {
-        "modifier": -4
+        "modifier": -4,
+        "onFail": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "hard": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "doomOnLocations"
       },
       "elderThing": {
-        "modifier": -6
+        "modifier": -6,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     },
     "expert": {
       "skull": {
-        "modifier": -2
+        "modifier": "X",
+        "x": "doomOnLocations"
       },
       "elderThing": {
-        "modifier": -6
+        "modifier": -6,
+        "onReveal": [
+          {
+            "op": "script",
+            "fn": "doomOnYourLocation"
+          }
+        ]
       }
     }
   },
@@ -124,21 +177,12 @@
     }
   },
   "i18nId": "turn_back_time",
-  "connections": [
-    [
-      "04060",
-      "04068"
-    ]
-  ],
+  "connections": [],
   "oneWay": [],
   "layout": {
     "04060": [
       0,
-      0
-    ],
-    "04068": [
-      1,
-      0
+      1
     ]
   }
 }
