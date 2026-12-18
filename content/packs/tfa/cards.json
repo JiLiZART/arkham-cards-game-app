@@ -564,5 +564,73 @@
   ] },
   "04264": { "abilities": [
     { "kind": "revelation", "effects": [{ "op": "script", "fn": "outOfBody" }, { "op": "shuffleSelfIntoDeck" }] }
+  ] },
+  "04278": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "pursuit" }] }
+  ] },
+  "04279": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "fountainOfVenom" }] }
+  ] },
+  "04280": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "deepBelow" }] }
+  ] },
+  "04281": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "sleepersPursuit" }] }
+  ] },
+  "04282": { "abilities": [
+    { "kind": "forced", "trigger": "doomPlaced", "condition": { "eventCardIsSelf": true }, "effects": [{ "op": "script", "fn": "thirdDoom" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "yigEmerges" }] }
+  ] },
+  "04283": { "abilities": [
+    { "kind": "forced", "trigger": "doomPlaced", "condition": { "eventCardIsSelf": true }, "effects": [{ "op": "script", "fn": "pursuit" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "serpentsFinalBite" }] }
+  ] },
+  "04284": { "abilities": [
+    { "kind": "forced", "trigger": "doomPlaced", "condition": { "all": [{ "eventCardIsSelf": true }, { "phase": "mythos" }] }, "effects": [{ "op": "script", "fn": "vengeanceDraws" }] },
+    { "kind": "forced", "trigger": "doomPlaced", "condition": { "all": [{ "eventCardIsSelf": true }, { "script": "finalBite" }] }, "effects": [{ "op": "script", "fn": "pursuit" }] },
+    { "kind": "revelation", "effects": [{ "op": "resolution", "id": "R1" }] }
+  ] },
+  "04285": { "script": true, "actAdvance": "script", "abilities": [
+    { "kind": "action", "designator": "explore", "label": "Explore", "condition": { "cluesOnYourLocation": "none" }, "effects": [{ "op": "explore", "match": { "connecting": true } }] },
+    { "kind": "forced", "trigger": "roundEnds", "effects": [{ "op": "script", "fn": "journeyOn" }] },
+    { "kind": "revelation", "effects": [{ "op": "script", "fn": "oneLevelDeeper" }] }
+  ] },
+  "04286": { "symbol": "slashes", "connectsTo": ["hourglass", "square", "triangle", "diamond", "heart"], "script": true },
+  "04287": { "symbol": "diamond", "connectsTo": ["slashes", "spiral", "triangle", "t", "square"], "abilities": [
+    { "kind": "constant", "condition": { "not": { "selfHasClues": true } }, "modifiers": [{ "flag": "consideredInVictory", "scope": "self" }] }
+  ] },
+  "04288": { "symbol": "triangle", "connectsTo": ["slashes", "diamond", "circle", "square", "t"], "abilities": [
+    { "kind": "constant", "condition": { "investigatorsAtThisLocation": { "min": 1 } }, "modifiers": [{ "flag": "consideredInVictory", "scope": "self" }] }
+  ] },
+  "04289": { "symbol": "hourglass", "connectsTo": ["slashes", "squiggle", "heart", "t", "spiral"], "script": true },
+  "04290": { "symbol": "spiral", "connectsTo": ["circle", "hourglass", "heart", "diamond", "squiggle"], "abilities": [
+    { "kind": "forced", "trigger": "revealed", "effects": [{ "op": "placeTokens", "on": "self", "clues": { "counter": "depth" } }] }
+  ] },
+  "04291": { "symbol": "t", "connectsTo": ["circle", "diamond", "hourglass", "square", "triangle"], "script": true },
+  "04292": { "symbol": "heart", "connectsTo": ["slashes", "circle", "spiral", "hourglass", "squiggle"], "script": true },
+  "04293": { "symbol": "squiggle", "connectsTo": ["circle", "spiral", "hourglass", "square", "heart"], "abilities": [
+    { "kind": "forced", "trigger": "wouldExplore", "condition": { "all": [{ "eventAtThisLocation": true }, { "not": { "hasSupply": { "supply": "pickaxe", "who": "you" } } }] }, "effects": [{ "op": "placeDoom", "amount": 1, "on": "self" }] }
+  ] },
+  "04294": { "symbol": "square", "connectsTo": ["slashes", "diamond", "triangle", "t", "squiggle"], "shroud": 0, "script": true },
+  "04295": { "symbol": "circle", "connectsTo": ["spiral", "squiggle", "t", "heart", "triangle"], "script": true, "abilities": [
+    { "kind": "forced", "trigger": "enterLocation", "condition": { "poisoned": true }, "effects": [{ "op": "takeDamage", "amount": 1 }] },
+    { "kind": "action", "label": "Bright Canyon: discover 2 clues here (binoculars)", "condition": { "all": [{ "hasSupply": { "supply": "binoculars", "who": "you" } }, { "script": "canyonUnused" }] }, "effects": [{ "op": "script", "fn": "canyonUsed" }, { "op": "discoverClues", "amount": 2, "at": "yourLocation" }] }
+  ] },
+  "04296": { "script": true, "abilities": [
+    { "kind": "constant", "modifiers": [{ "stat": "enemyHealth", "value": 6, "perInvestigator": true, "scope": "self" }] },
+    { "kind": "constant", "condition": { "script": "readySerpentWithYig" }, "modifiers": [{ "flag": "cannotBeDamaged", "scope": "self" }] }
+  ] },
+  "04297": { "script": true },
+  "04298": { "script": true, "enemy": { "fight": 5, "health": 6, "healthPerInvestigator": false, "evade": 0, "damage": 3, "horror": 2 } },
+  "04299": { "script": true },
+  "04300": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "agility", "difficulty": { "counter": "depth", "plus": 1 }, "onFail": [{ "op": "takeDamage", "amount": 2 }] }] }
+  ] },
+  "04301": { "abilities": [
+    { "kind": "revelation", "effects": [{ "op": "skillTest", "skill": "willpower", "difficulty": { "counter": "depth", "plus": 1 }, "onFail": [{ "op": "takeHorror", "amount": 2 }] }] }
+  ] },
+  "04302": { "script": true },
+  "04303": { "script": true, "abilities": [
+    { "kind": "fast", "label": "Relic of Ages: test willpower or intellect (4) to remove 1 doom", "cost": { "exhaust": true }, "condition": { "script": "relicUnused" }, "effects": [{ "op": "skillTest", "skill": ["willpower", "intellect"], "difficulty": 4, "onSuccess": [{ "op": "script", "fn": "removeDoom" }] }] }
   ] }
 }

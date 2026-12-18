@@ -258,7 +258,6 @@
     "the-depths-of-yoth": {
       "none": [
         "the-depths-of-yoth:fell_into_depths",
-        "the-depths-of-yoth:record_final_depth",
         "the-depths-of-yoth:check_final_depth",
         "the-depths-of-yoth:maybe_check_harbinger",
         "the-depths-of-yoth:record_yigs_fury",
@@ -267,7 +266,6 @@
       ],
       "R1": [
         "the-depths-of-yoth:fell_into_depths",
-        "the-depths-of-yoth:record_final_depth",
         "the-depths-of-yoth:check_final_depth",
         "the-depths-of-yoth:maybe_check_harbinger",
         "the-depths-of-yoth:record_yigs_fury",
@@ -2466,21 +2464,6 @@
         }
       ]
     },
-    "the-depths-of-yoth:record_final_depth": {
-      "kind": "counter",
-      "text": "Depth level when the scenario ended:",
-      "min": 0,
-      "effects": [
-        {
-          "do": "count",
-          "id": "finalDepth",
-          "section": "hidden",
-          "op": "set",
-          "value": "input"
-        }
-      ],
-      "steps": []
-    },
     "the-depths-of-yoth:check_final_depth:default:fx": {
       "kind": "effects",
       "effects": [
@@ -2578,9 +2561,11 @@
     "the-depths-of-yoth:check_all_killed": {
       "kind": "branch",
       "condition": {
-        "kind": "unsupported",
-        "name": "trauma",
-        "take": false
+        "kind": "not",
+        "condition": {
+          "kind": "trauma",
+          "inv": "any"
+        }
       },
       "then": [
         "the-depths-of-yoth:lose:text",
@@ -2800,21 +2785,6 @@
         }
       ]
     },
-    "the-depths-of-yoth:record_win_depth": {
-      "kind": "counter",
-      "text": "Depth level when the scenario ended:",
-      "min": 0,
-      "effects": [
-        {
-          "do": "count",
-          "id": "finalDepth",
-          "section": "hidden",
-          "op": "set",
-          "value": "input"
-        }
-      ],
-      "steps": []
-    },
     "the-depths-of-yoth:earn_depth_6_xp": {
       "kind": "effects",
       "effects": [
@@ -2847,7 +2817,6 @@
         "take": true
       },
       "then": [
-        "the-depths-of-yoth:record_win_depth",
         "the-depths-of-yoth:check_win_depth"
       ],
       "else": []

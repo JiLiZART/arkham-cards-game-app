@@ -829,13 +829,14 @@ export interface ScriptHooks {
   /**
    * scenario: where an enemy with no spawn location of its own spawns, if the scenario says; `inv`: who drew it (The
    * Pallid Mask's Corpse Dweller gains surge); a list: the drawer chooses among those locations, and with none the enemy
-   * is discarded (Return to The Pallid Mask's Corpse Dweller: The Man in the Pallid Mask is no Humanoid to it)
+   * is discarded (Return to The Pallid Mask's Corpse Dweller: The Man in the Pallid Mask is no Humanoid to it); `false`:
+   * it does not spawn, the scenario has put it elsewhere (The Depths of Yoth's Pit Warden, into the pursuit area)
    */
   spawnRedirect(
     game: GameContext,
     enemy: InstId,
     inv?: InvId | null,
-  ): InstId | readonly InstId[] | null | undefined;
+  ): InstId | readonly InstId[] | null | undefined | false;
   /** card: "when the game ends" (Cover Up, Hospital Debts) */
   gameEnd(game: GameContext, run: HookRun): void;
   /** card: an event its controller played finished resolving (Wendy's Amulet) */

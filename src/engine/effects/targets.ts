@@ -32,12 +32,14 @@ import {
   vengeanceInVictory,
 } from "../queries";
 import type { EffCtx, InstId, InvId } from "../world/types";
-import { commitSpent } from "../world/flags";
+import { commitSpent, scenarioCounter } from "../world/flags";
 import type { EffStep } from "./types";
 import { CHOICE } from "../world/constants";
 
 export function amt(game: GameContext, a: Amount, ctx: EffCtx): number {
   if (typeof a === "number") return a;
+  if (typeof a === "object" && "counter" in a)
+    return (scenarioCounter.get(game, a.counter) ?? 0) + (a.plus ?? 0);
   if (typeof a === "object")
     return "onSelf" in a
       ? ctx.source

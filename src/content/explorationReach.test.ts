@@ -46,4 +46,25 @@ describe("exploration reach", () => {
       `${TRAIL} in the exploration deck is reached from no start location by connection symbols`,
     ]);
   });
+
+  it("a start picked at random: the deck is walked from each candidate", () => {
+    const random: ScenarioDef = {
+      ...scenario,
+      setup: [
+        { do: "putRandomIntoPlay", from: [CAMP, THORNS], count: 1, removeRest: false },
+        { do: "buildExploration", cards: [CAMP, THORNS, TRAIL] },
+      ],
+    };
+    const of = () => explorationReach(db, random, "x.json").map((e) => e.message);
+    patch(CAMP, { symbol: "circle", connectsTo: ["square", "diamond"] });
+    patch(THORNS, { symbol: "square", connectsTo: ["circle"] });
+    patch(TRAIL, { symbol: "diamond", connectsTo: ["circle"] });
+    expect(of()).toEqual([]);
+    // from the Camp both are reached; from Thorns, with no link back, nothing is
+    patch(THORNS, { symbol: "square", connectsTo: [] });
+    expect(of()).toEqual([
+      `${CAMP} in the exploration deck is reached from no start location by connection symbols`,
+      `${TRAIL} in the exploration deck is reached from no start location by connection symbols`,
+    ]);
+  });
 });

@@ -162,6 +162,8 @@ export const Amount = z.union([
       ]),
     })
     .strict(),
+  /** a named scenario counter, plus a number (The Depths of Yoth: "+X difficulty, where X is the current depth level") */
+  z.object({ counter: z.string(), plus: z.number().optional() }).strict(),
   /** one per `per` points of another amount, rounded down (Archaic Glyphs: "for every 2 points you succeed by") */
   z
     .object({
