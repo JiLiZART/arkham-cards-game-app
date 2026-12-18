@@ -622,4 +622,23 @@ export const UNRUN_SCRIPTS: string[] = [
   "04228",
   "heart-of-the-elders-part-1",
   "heart-of-the-elders-part-2",
+  // The City of Archives (group 7): src/engine/__tests__/tfa-city-of-archives.test.ts
+  "04237",
+  "04238",
+  "04239",
+  "04240",
+  "04241",
+  "04243",
+  "04244",
+  "04256",
+  "04257",
+  "04258",
+  "04260",
+  "the-city-of-archives",
+  // Turn Back Time (group 10): src/engine/__tests__/tfa-turn-back-time.test.ts
+  "04344",
+  "04345",
+  "04346",
+  "04347",
+  "turn-back-time",
 ];

@@ -108,6 +108,8 @@ export function test(
       const b = logCount(c.log, cond.b.id, cond.b.section ?? NOTES);
       return { gt: a > b, gte: a >= b, lt: a < b, lte: a <= b, eq: a === b }[cond.op];
     }
+    case "bagCount":
+      return within(c.chaosBag.filter((t) => t === cond.token).length, cond.min, cond.max);
     case "logCards": {
       const cards = c.log[cond.section ?? NOTES]?.cards[cond.id] ?? [];
       return cond.card ? cards.includes(cond.card) : cards.length > 0;
@@ -595,6 +597,19 @@ function run(db: ContentDb, c: CampaignState) {
           break;
         case "effects":
           runEffects(db, c, st.effects, {}, rng);
+          break;
+        case "revealTokens":
+          for (const i of active(c)) {
+            let worst = -1;
+            for (let k = 0; k < st.count && c.chaosBag.length; k++) {
+              const t = c.chaosBag[randInt(rng, c.chaosBag.length)];
+              worst = Math.max(
+                worst,
+                st.outcomes.findIndex((o) => o.tokens.includes(t)),
+              );
+            }
+            if (worst >= 0) runEffects(db, c, st.outcomes[worst].effects, { inv: i.code }, rng);
+          }
           break;
         case "branch":
           f.queue.unshift(...(test(db, c, st.condition) ? st.then : st.else));

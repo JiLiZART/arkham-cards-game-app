@@ -3291,6 +3291,8 @@ export type FlowCondition =
       op: "gt" | "gte" | "lt" | "lte" | "eq";
     }
   | { kind: "logCards"; id: string; section?: string; card?: string }
+  /** how many of a token the campaign's chaos bag holds (Ichtaca's faith, Alejandro's mind) */
+  | { kind: "bagCount"; token: ChaosToken; min?: number; max?: number }
   | {
       kind: "investigatorCount";
       id: string;
@@ -3341,6 +3343,14 @@ export const FlowCondition: z.ZodType<FlowCondition> = z.lazy(() =>
         a: z.object({ id: z.string(), section: z.string().optional() }).strict(),
         b: z.object({ id: z.string(), section: z.string().optional() }).strict(),
         op: z.enum(["gt", "gte", "lt", "lte", "eq"]),
+      })
+      .strict(),
+    z
+      .object({
+        kind: z.literal("bagCount"),
+        token: ChaosToken,
+        min: z.number().optional(),
+        max: z.number().optional(),
       })
       .strict(),
     z
@@ -3441,6 +3451,21 @@ export const CampaignStep = z.discriminatedUnion("kind", [
     .object({ kind: z.literal("branch"), condition: FlowCondition, then: StepIds, else: StepIds })
     .strict(),
   z.object({ kind: z.literal("effects"), effects: z.array(FlowEffect) }).strict(),
+  /**
+   * each investigator reveals `count` random tokens from the campaign's chaos bag (all returned) and resolves the
+   * outcome of the one lowest on the list, with them as the input (Interlude IV's mishap); a token no outcome lists
+   * resolves nothing
+   */
+  z
+    .object({
+      kind: z.literal("revealTokens"),
+      text: z.string().optional(),
+      count: z.number().int().min(1),
+      outcomes: z.array(
+        z.object({ tokens: z.array(ChaosToken).min(1), effects: z.array(FlowEffect) }).strict(),
+      ),
+    })
+    .strict(),
   z
     .object({
       kind: z.literal("chooseOne"),
