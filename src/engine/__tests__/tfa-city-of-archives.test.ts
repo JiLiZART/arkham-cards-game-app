@@ -173,9 +173,9 @@ describe("setup", () => {
 
 // ---------- 7.4 connections ----------
 describe("connections (the printed symbols)", () => {
-  const linked = (g: GameContext, a: string, b: string) =>
-    connections(g, loc(g, a)!).includes(loc(g, b)!) &&
-    connections(g, loc(g, b)!).includes(loc(g, a)!);
+  const linked = (game: GameContext, a: string, b: string) =>
+    connections(game, loc(game, a)!).includes(loc(game, b)!) &&
+    connections(game, loc(game, b)!).includes(loc(game, a)!);
 
   it("the Eastern Corridors are the centre: each Interview Room and both other Halls; those two Halls to each other", () => {
     const g = gOf(city());
@@ -209,9 +209,9 @@ describe("connections (the printed symbols)", () => {
 describe("chaos tokens", () => {
   const withHand =
     (n: number, clues = 0) =>
-    (g: GameContext) => {
-      handOf(g, n);
-      setCounter(g, R, "clues", clues);
+    (game: GameContext) => {
+      handOf(game, n);
+      setCounter(game, R, "clues", clues);
     };
 
   for (const d of ["easy", "standard"] as const)
@@ -297,7 +297,10 @@ describe("chaos tokens", () => {
 // ---------- 7.5 locations ----------
 const turn = (r: Result) => toTurn(r, R);
 /** the game with the investigator at a location, the bag rigged */
-const there = (code: string, o: Opts & { clues?: number; more?: (g: GameContext) => void } = {}) =>
+const there = (
+  code: string,
+  o: Opts & { clues?: number; more?: (game: GameContext) => void } = {},
+) =>
   city({
     ...o,
     prep: (g) => {
@@ -421,12 +424,12 @@ describe("locations", () => {
 });
 
 // ---------- 7.5 The Custodian, enemies, treacheries, the Body ----------
-const custodianAt = (g: GameContext, code: string) => {
-  const c = findByCode(g, CUSTODIAN, [ZONE.SetAside])!;
-  moveCard(g, c.id, ZONE.Play, { location: loc(g, code)! });
+const custodianAt = (game: GameContext, code: string) => {
+  const c = findByCode(game, CUSTODIAN, [ZONE.SetAside])!;
+  moveCard(game, c.id, ZONE.Play, { location: loc(game, code)! });
   return c.id;
 };
-const revelation = (code: string, o: Opts & { more?: (g: GameContext) => void } = {}) => {
+const revelation = (code: string, o: Opts & { more?: (game: GameContext) => void } = {}) => {
   let id = "";
   const r = city({
     ...o,
@@ -671,16 +674,16 @@ describe("Body of a Yithian", () => {
 
 // ---------- 7.5 / 7.6 agendas, acts, the end ----------
 const advanceAgendaStep: Step = { t: STEP.AdvanceAgenda };
-const toAgenda = (g: GameContext, code: string) => {
-  while (card(g, currentAgenda(g)!).code !== code) {
-    moveCard(g, currentAgenda(g)!, ZONE.Removed);
-    moveCard(g, cardsIn(g, ZONE.AgendaDeck)[0].id, ZONE.Agenda);
+const toAgenda = (game: GameContext, code: string) => {
+  while (card(game, currentAgenda(game)!).code !== code) {
+    moveCard(game, currentAgenda(game)!, ZONE.Removed);
+    moveCard(game, cardsIn(game, ZONE.AgendaDeck)[0].id, ZONE.Agenda);
   }
 };
-const toAct = (g: GameContext, code: string) => {
-  while (card(g, currentAct(g)!).code !== code) {
-    moveCard(g, currentAct(g)!, ZONE.Removed);
-    moveCard(g, cardsIn(g, ZONE.ActDeck)[0].id, ZONE.Act);
+const toAct = (game: GameContext, code: string) => {
+  while (card(game, currentAct(game)!).code !== code) {
+    moveCard(game, currentAct(game)!, ZONE.Removed);
+    moveCard(game, cardsIn(game, ZONE.ActDeck)[0].id, ZONE.Act);
   }
 };
 

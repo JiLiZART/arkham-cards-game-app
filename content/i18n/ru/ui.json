@@ -1303,6 +1303,7 @@
   "mod.flag.noUpkeepResources": "не получает ресурс в фазе передышки",
   "mod.flag.cannotGainResources": "не может получать ресурсы",
   "mod.flag.cannotInvestigate": "не может исследовать",
+  "mod.flag.cannotUseEncounterActions": "не может использовать способности карт контактов",
   "mod.flag.cannotMoveWhileEngaged": "сыщик в схватке с ним не может перемещаться",
   "mod.flag.cannotMove": "не может перемещаться",
   "mod.flag.cannotPlayEvents": "не может разыгрывать события",

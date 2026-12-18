@@ -58,7 +58,7 @@ const tbt = ({ invs = [R], bag = ["0"], difficulty = "standard", prep, relicIn =
     },
   });
 
-const loc = (g: GameContext, code: string) => findByCode(g, code, [ZONE.Location])?.id;
+const loc = (game: GameContext, code: string) => findByCode(game, code, [ZONE.Location])?.id;
 const run = (r: Result, ...steps: Step[]) =>
   toTurn(
     inject(r, () => {}, ...steps),
@@ -71,19 +71,19 @@ const testOf = (difficulty = 0): Step => ({
 });
 const mods = (r: Result) =>
   (r.state.log.findLast((e) => e.type === "testResult")!.data as { tokenMods: number[] }).tokenMods;
-const toAct = (g: GameContext, code: string) => {
-  while (card(g, currentAct(g)!).code !== code) {
-    moveCard(g, currentAct(g)!, ZONE.Removed);
-    moveCard(g, cardsIn(g, ZONE.ActDeck)[0].id, ZONE.Act);
+const toAct = (game: GameContext, code: string) => {
+  while (card(game, currentAct(game)!).code !== code) {
+    moveCard(game, currentAct(game)!, ZONE.Removed);
+    moveCard(game, cardsIn(game, ZONE.ActDeck)[0].id, ZONE.Act);
   }
 };
 /** the Chamber of Time in play, revealed, the investigator in it */
-const inChamber = (g: GameContext, who: InvId = R) => {
-  const c = findByCode(g, CHAMBER, [ZONE.SetAside])!;
-  moveCard(g, c.id, ZONE.Location);
-  reveal(g, c.id);
-  setCounter(g, c.id, "clues", 0);
-  placeInvestigator(g, who, c.id);
+const inChamber = (game: GameContext, who: InvId = R) => {
+  const c = findByCode(game, CHAMBER, [ZONE.SetAside])!;
+  moveCard(game, c.id, ZONE.Location);
+  reveal(game, c.id);
+  setCounter(game, c.id, "clues", 0);
+  placeInvestigator(game, who, c.id);
   return c.id;
 };
 
@@ -113,13 +113,13 @@ describe("setup", () => {
 });
 
 describe("chaos tokens", () => {
-  const doomOn = (n: number[]) => (g: GameContext) => {
-    const e = loc(g, ENTRYWAY)!;
-    setCounter(g, e, "doom", n[0]);
+  const doomOn = (n: number[]) => (game: GameContext) => {
+    const e = loc(game, ENTRYWAY)!;
+    setCounter(game, e, "doom", n[0]);
     if (n.length > 1) {
-      const c = inChamber(g);
-      setCounter(g, c, "doom", n[1]);
-      placeInvestigator(g, R, e);
+      const c = inChamber(game);
+      setCounter(game, c, "doom", n[1]);
+      placeInvestigator(game, R, e);
     }
   };
   for (const d of ["easy", "standard"] as const)

@@ -1319,6 +1319,7 @@
   "mod.flag.noUpkeepResources": "gains no resource in the upkeep phase",
   "mod.flag.cannotGainResources": "can't gain resources",
   "mod.flag.cannotInvestigate": "can't investigate",
+  "mod.flag.cannotUseEncounterActions": "can't use encounter card abilities",
   "mod.flag.cannotMoveWhileEngaged": "the engaged investigator can't move",
   "mod.flag.cannotMove": "can't move",
   "mod.flag.cannotPlayEvents": "can't play events",

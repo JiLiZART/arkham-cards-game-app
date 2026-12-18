@@ -304,6 +304,7 @@ describe("what api.ts exports", () => {
       "forceResult",
       "freeCellsAround",
       "fromVoid",
+      "handLimit",
       "hideInHand",
       "ignoreSymbol",
       "ignoreToken",
